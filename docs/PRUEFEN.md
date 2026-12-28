@@ -44,6 +44,7 @@ Die letzten zwei brauchen die Einrichtungsdateien der WoltLab Suite 6.2. Sie sin
 
 ## Bekannte Grenzen
 
+- Mit PHP 8.1 und eingeschaltetem JIT (`opcache.jit`) stürzt PHP ab. Ab Werk ist JIT aus. Lass es bei PHP 8.1 so.
 - Niemand außerhalb des Projekts hat die Sicherheit geprüft. Die eigenen Angriffstests stehen in `lib/tests/Attacks`.
 - Echte Handys und Vorleseprogramme sind nicht geprüft.
 - Aktualisierungen tragen keine Unterschrift eines Herausgebers. Das ist Absicht: Die Software soll ohne ihn auskommen. Geprüft wird die Prüfsumme.

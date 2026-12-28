@@ -28,6 +28,8 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: pdo_sqlite, pdo_mysql, sodium, gd, intl, mbstring, zip
+          # Mit JIT stürzt PHP 8.1 in den Tests der Anwendung ab.
+          ini-values: opcache.jit=disable, opcache.jit_buffer_size=0
           coverage: none
       - run: composer install --working-dir=lib --no-interaction --prefer-dist
       - run: composer install --working-dir=app --no-interaction --prefer-dist

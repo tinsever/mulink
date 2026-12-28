@@ -23,12 +23,14 @@ final class Server
         $process = \proc_open([\PHP_BINARY, '-S', '127.0.0.1:' . $port, '-t', $root, \dirname(__DIR__, 2) . '/bin/router.php'], [['pipe', 'r'], ['file', '/dev/null', 'w'], ['file', $data . '.log', 'a']], $pipes, $root, $environment);
         \assert($process !== false);
         $this->process = $process;
-        for ($i = 0; $i < 250; $i++) {
-            // Keine Probeverbindung: Schließt sie sich sofort wieder, verwirft PHP 8.1 manchmal auch die nächste Anfrage.
-            if (\str_contains((string)@\file_get_contents($data . '.log'), "127.0.0.1:{$port}) started")) {
+        for ($i = 0; $i < 100; $i++) {
+            $connection = @\fsockopen('127.0.0.1', $port, $code, $message, 0.2);
+            if ($connection !== false) {
+                \fclose($connection);
+
                 return;
             }
-            \usleep(20000);
+            \usleep(50000);
         }
         throw new \RuntimeException('Der Testserver startet nicht: ' . \file_get_contents($data . '.log'));
     }
