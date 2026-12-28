@@ -1,0 +1,70 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "application.general",
+  "version": 1,
+  "title": "Allgemeiner Antrag",
+  "description": "Ein formloser Antrag an eine Behörde, wenn keine besondere Vorgangsart passt.",
+  "category": "administration",
+  "subject": "subject",
+  "roles": {
+    "applicant": { "title": "Antragsteller", "kinds": ["person", "company", "institution", "organization", "state"] },
+    "authority": { "title": "Behörde", "kinds": ["institution", "state"] }
+  },
+  "opener": "applicant",
+  "host": "authority",
+  "states": {
+    "submitted": { "title": "Eingereicht", "tone": "info" },
+    "question": { "title": "Rückfrage", "tone": "warning" },
+    "granted": { "title": "Bewilligt", "tone": "success", "final": true },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Antrag stellen",
+      "to": "submitted",
+      "fields": [
+        { "name": "subject", "type": "text", "title": "Betreff", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Antrag", "required": true, "max": 50000 },
+        { "name": "documents", "type": "files", "title": "Unterlagen" }
+      ]
+    },
+    "ask": {
+      "title": "Rückfrage stellen",
+      "by": ["authority"],
+      "from": ["submitted"],
+      "to": "question",
+      "fields": [{ "name": "question", "type": "longtext", "title": "Frage", "required": true, "max": 5000 }]
+    },
+    "answer": {
+      "title": "Rückfrage beantworten",
+      "by": ["applicant"],
+      "from": ["question"],
+      "to": "submitted",
+      "fields": [{ "name": "answer", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 }, { "name": "documents", "type": "files", "title": "Unterlagen" }]
+    },
+    "grant": {
+      "title": "Antrag bewilligen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "granted",
+      "style": "primary",
+      "fields": [{ "name": "decision", "type": "longtext", "title": "Bescheid", "required": true, "max": 20000 }, { "name": "attachments", "type": "files", "title": "Anlagen" }]
+    },
+    "refuse": {
+      "title": "Antrag ablehnen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["applicant"],
+      "from": ["submitted", "question"],
+      "to": "withdrawn",
+      "style": "danger"
+    }
+  }
+}

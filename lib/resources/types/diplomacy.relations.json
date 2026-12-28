@@ -1,0 +1,89 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "diplomacy.relations",
+  "version": 1,
+  "title": "Diplomatische Beziehungen",
+  "description": "Zwei Staaten nehmen diplomatische Beziehungen auf, passen sie an, setzen sie aus oder brechen sie ab.",
+  "category": "diplomacy",
+  "roles": { "proposer": { "title": "Vorschlagender Staat", "kinds": ["state", "organization"] }, "partner": { "title": "Partnerstaat", "kinds": ["state", "organization"] } },
+  "opener": "proposer",
+  "host": "partner",
+  "states": {
+    "proposed": { "title": "Vorgeschlagen", "tone": "info" },
+    "established": { "title": "Aufgenommen", "tone": "success" },
+    "suspended": { "title": "Ausgesetzt", "tone": "warning" },
+    "declined": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "ended": { "title": "Abgebrochen", "tone": "danger", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Beziehungen vorschlagen",
+      "to": "proposed",
+      "fields": [
+        {
+          "name": "level",
+          "type": "choice",
+          "title": "Vertretung durch",
+          "required": true,
+          "options": [
+            { "value": "embassy", "title": "Botschaften" },
+            { "value": "legation", "title": "Gesandtschaften" },
+            { "value": "consulate", "title": "Konsulate" },
+            { "value": "contact", "title": "Ständiger Kontakt" }
+          ]
+        },
+        { "name": "note", "type": "longtext", "title": "Note an die Regierung", "max": 20000 }
+      ]
+    },
+    "accept": {
+      "title": "Beziehungen aufnehmen",
+      "by": ["partner"],
+      "from": ["proposed"],
+      "to": "established",
+      "style": "primary",
+      "fields": [{ "name": "reply", "type": "longtext", "title": "Antwortnote", "max": 20000 }]
+    },
+    "decline": {
+      "title": "Vorschlag ablehnen",
+      "by": ["partner"],
+      "from": ["proposed"],
+      "to": "declined",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": { "title": "Vorschlag zurückziehen", "by": ["proposer"], "from": ["proposed"], "to": "withdrawn", "style": "danger" },
+    "note": {
+      "title": "Note übermitteln",
+      "by": ["proposer", "partner"],
+      "from": ["established", "suspended"],
+      "concurrent": true,
+      "fields": [{ "name": "message", "type": "longtext", "title": "Note", "required": true, "max": 20000 }, { "name": "attachments", "type": "files", "title": "Anlagen" }]
+    },
+    "suspend": {
+      "title": "Beziehungen aussetzen",
+      "by": ["proposer", "partner"],
+      "from": ["established"],
+      "to": "suspended",
+      "style": "danger",
+      "resets": ["resume"],
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "resume": {
+      "title": "Wiederaufnahme zustimmen",
+      "by": ["proposer", "partner"],
+      "from": ["suspended"],
+      "to": "established",
+      "when": "all",
+      "style": "primary"
+    },
+    "end": {
+      "title": "Beziehungen abbrechen",
+      "by": ["proposer", "partner"],
+      "from": ["established", "suspended"],
+      "to": "ended",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    }
+  }
+}

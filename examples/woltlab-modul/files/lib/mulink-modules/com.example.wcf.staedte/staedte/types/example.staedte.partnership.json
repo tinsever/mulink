@@ -1,0 +1,41 @@
+{
+  "type": "example.staedte:partnership",
+  "version": 1,
+  "title": "Städtepartnerschaft",
+  "description": "Zwei Orte vereinbaren eine Partnerschaft.",
+  "category": "administration",
+  "subject": "occasion",
+  "roles": {
+    "proposer": { "title": "Vorschlagender Ort", "kinds": ["institution"] },
+    "partner": { "title": "Partnerort", "kinds": ["institution"] }
+  },
+  "opener": "proposer",
+  "host": "opener",
+  "states": {
+    "proposed": { "title": "Vorgeschlagen", "tone": "info" },
+    "active": { "title": "Besteht", "tone": "success" },
+    "declined": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "ended": { "title": "Beendet", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Partnerschaft vorschlagen",
+      "to": "proposed",
+      "fields": [
+        { "name": "occasion", "type": "text", "title": "Anlass", "required": true, "max": 200 },
+        { "name": "plans", "type": "longtext", "title": "Gemeinsame Vorhaben", "max": 5000 }
+      ]
+    },
+    "accept": { "title": "Annehmen", "by": ["partner"], "from": ["proposed"], "to": "active", "style": "primary" },
+    "decline": {
+      "title": "Ablehnen", "by": ["partner"], "from": ["proposed"], "to": "declined", "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "max": 2000 }]
+    },
+    "withdraw": { "title": "Zurückziehen", "by": ["proposer"], "from": ["proposed"], "to": "withdrawn" },
+    "end": {
+      "title": "Partnerschaft beenden", "by": ["proposer", "partner"], "from": ["active"], "to": "ended", "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "max": 2000 }]
+    }
+  }
+}

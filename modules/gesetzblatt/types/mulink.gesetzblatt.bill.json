@@ -1,0 +1,101 @@
+{
+  "$schema": "../../../spec/schemas/case-type.schema.json",
+  "type": "mulink.gesetzblatt:bill",
+  "version": 1,
+  "title": "Gesetzgebung",
+  "description": "Vom Entwurf über die Abstimmung bis zur Verkündung. Verkündete Gesetze stehen danach im Gesetzblatt.",
+  "category": "administration",
+  "subject": "name",
+  "roles": {
+    "sponsor": { "title": "Einbringer", "kinds": ["person", "institution", "organization"] },
+    "parliament": { "title": "Parlament", "kinds": ["institution", "state"] }
+  },
+  "opener": "sponsor",
+  "host": "parliament",
+  "states": {
+    "introduced": { "title": "In Beratung", "tone": "info" },
+    "passed": { "title": "Beschlossen", "tone": "warning" },
+    "promulgated": { "title": "Verkündet", "tone": "success" },
+    "repealed": { "title": "Aufgehoben", "final": true },
+    "rejected": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Gesetzentwurf einbringen",
+      "to": "introduced",
+      "fields": [
+        { "name": "name", "type": "text", "title": "Name des Gesetzes", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Gesetzestext", "required": true },
+        { "name": "motive", "type": "longtext", "title": "Begründung", "max": 20000 }
+      ]
+    },
+    "amend": {
+      "title": "Fassung ändern",
+      "by": ["sponsor", "parliament"],
+      "from": ["introduced"],
+      "clears": ["change"],
+      "fields": [
+        { "name": "name", "type": "text", "title": "Name des Gesetzes", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Gesetzestext", "required": true },
+        { "name": "change", "type": "longtext", "title": "Was sich ändert", "max": 5000 }
+      ]
+    },
+    "comment": {
+      "title": "Stellung nehmen",
+      "by": ["sponsor", "parliament"],
+      "from": ["introduced", "passed"],
+      "concurrent": true,
+      "fields": [{ "name": "comment", "type": "longtext", "title": "Stellungnahme", "required": true, "max": 10000 }]
+    },
+    "pass": {
+      "title": "Gesetz beschließen",
+      "by": ["parliament"],
+      "from": ["introduced"],
+      "to": "passed",
+      "pins": ["name", "text"],
+      "style": "primary",
+      "fields": [
+        { "name": "yes", "type": "integer", "title": "Ja-Stimmen", "required": true, "min": 0, "max": 100000 },
+        { "name": "no", "type": "integer", "title": "Nein-Stimmen", "required": true, "min": 0, "max": 100000 },
+        { "name": "abstain", "type": "integer", "title": "Enthaltungen", "min": 0, "max": 100000 }
+      ]
+    },
+    "reject": {
+      "title": "Gesetz ablehnen",
+      "by": ["parliament"],
+      "from": ["introduced"],
+      "to": "rejected",
+      "style": "danger",
+      "fields": [
+        { "name": "yes", "type": "integer", "title": "Ja-Stimmen", "min": 0, "max": 100000 },
+        { "name": "no", "type": "integer", "title": "Nein-Stimmen", "min": 0, "max": 100000 },
+        { "name": "abstain", "type": "integer", "title": "Enthaltungen", "min": 0, "max": 100000 },
+        { "name": "reason", "type": "longtext", "title": "Begründung", "max": 5000 }
+      ]
+    },
+    "promulgate": {
+      "title": "Gesetz verkünden",
+      "by": ["parliament"],
+      "from": ["passed"],
+      "to": "promulgated",
+      "pins": ["name", "text"],
+      "style": "primary",
+      "fields": [{ "name": "effective", "type": "date", "title": "Tritt in Kraft am", "required": true }]
+    },
+    "repeal": {
+      "title": "Gesetz aufheben",
+      "by": ["parliament"],
+      "from": ["promulgated"],
+      "to": "repealed",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Entwurf zurückziehen",
+      "by": ["sponsor"],
+      "from": ["introduced"],
+      "to": "withdrawn"
+    }
+  }
+}

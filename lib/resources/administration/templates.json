@@ -1,0 +1,136 @@
+{
+  "services": {
+    "visa.application": "Für Reisen und Aufenthalte in unserem Land.",
+    "citizenship.application": "Für alle, die dauerhaft zu uns gehören möchten.",
+    "identity.application": "Der Ausweis für unsere Staatsangehörigen.",
+    "passport.application": "Für Reisen in andere Staaten.",
+    "licence.application": "Für Vorhaben, die eine Erlaubnis brauchen.",
+    "application.general": "Für alle Anliegen, für die es keinen eigenen Antrag gibt.",
+    "information.request": "Für Fragen von Behörden an uns."
+  },
+  "sizes": {
+    "klein": {
+      "title": "Klein",
+      "text": "Eine Behörde für alles. Passt, wenn eine oder zwei Personen das Land führen.",
+      "gather": true,
+      "bodies": [
+        {
+          "key": "kanzlei", "name": "Staatskanzlei", "text": "Regierung und Verwaltung unter einem Dach.", "state": true,
+          "offices": [
+            { "template": "leitung", "title": "Leitung der Staatskanzlei" },
+            {
+              "key": "sachbearbeitung", "title": "Sachbearbeitung", "text": { "citizens|visa|permits": "bearbeitet alle Anträge", "registers": "führt Register", "mail": "schreibt Post" },
+              "scopes": ["visa.application.*", "citizenship.application.*", "identity.application.*", "passport.application.*", "licence.application.*", "application.general.*", "information.request.*", "register.manage", "mail.send"]
+            },
+            { "template": "finanzamt" },
+            { "template": "staatskasse" }
+          ],
+          "services": ["visa.application", "citizenship.application", "identity.application", "passport.application", "licence.application", "application.general", "information.request"]
+        },
+        { "key": "zentralbank", "name": "Zentralbank", "aliases": ["Zentralbank {staat}"], "text": "Führt Währung, Geldmenge und Wechselkurse.", "offices": [{ "template": "zentralbank" }] }
+      ]
+    },
+    "mittel": {
+      "title": "Mittel",
+      "text": "Eine Staatskanzlei und wenige Ämter mit klaren Aufgaben. Passt für drei bis zehn Mitwirkende.",
+      "bodies": [
+        {
+          "key": "kanzlei", "name": "Staatskanzlei", "text": { "": "führt die Regierungsgeschäfte", "news": "informiert die Öffentlichkeit" }, "state": true,
+          "offices": [{ "template": "leitung", "title": "Leitung der Staatskanzlei" }, { "template": "pressestelle" }],
+          "services": ["application.general", "information.request"]
+        },
+        { "key": "aussen", "name": "Außenministerium", "text": "Pflegt die Beziehungen zu anderen Staaten.", "state": true, "offices": [{ "template": "aussenministerium" }] },
+        { "key": "visastelle", "name": "Visastelle", "text": "Entscheidet über Reisen und Aufenthalte.", "offices": [{ "template": "visastelle" }], "services": ["visa.application"] },
+        {
+          "key": "buergeramt", "name": "Bürgeramt", "text": "Stellt Ausweise aus und führt das Verzeichnis der Staatsangehörigen.",
+          "offices": [{ "template": "buergeramt" }], "services": ["citizenship.application", "identity.application", "passport.application"]
+        },
+        { "key": "ordnungsamt", "name": "Ordnungsamt", "text": "Erteilt Genehmigungen.", "offices": [{ "template": "genehmigungen", "title": "Leitung des Ordnungsamts" }], "services": ["licence.application"] },
+        { "key": "finanzamt", "when": "wisim", "name": "Finanzamt", "text": "Führt Steuern, Zölle und die Staatskasse.", "state": true, "offices": [{ "template": "finanzamt" }, { "template": "staatskasse" }] },
+        { "key": "finanzamt", "when": "!wisim", "name": "Schatzamt", "text": "Führt die Staatskasse.", "state": true, "offices": [{ "template": "staatskasse" }] },
+        { "key": "zentralbank", "name": "Zentralbank", "aliases": ["Zentralbank {staat}"], "text": "Führt Währung, Geldmenge und Wechselkurse.", "offices": [{ "template": "zentralbank" }] }
+      ]
+    },
+    "gross": {
+      "title": "Groß",
+      "text": "Eine Regierung mit Ministerien und eigenen Ämtern darunter. Passt für viele Mitwirkende oder ein Land, das noch wachsen soll.",
+      "bodies": [
+        {
+          "key": "kanzlei", "name": "Staatskanzlei", "text": "Führt die Regierungsgeschäfte und stimmt die Ministerien ab.", "state": true,
+          "offices": [{ "template": "leitung", "title": "Leitung der Staatskanzlei" }, { "template": "pressestelle" }],
+          "services": ["information.request"]
+        },
+        {
+          "key": "aussen", "name": "Außenministerium", "text": "Pflegt die Beziehungen zu anderen Staaten.", "state": true,
+          "offices": [
+            { "template": "aussenministerium" },
+            { "key": "protokoll", "area": "diplomacy", "title": "Protokollabteilung", "text": "Empfängt und entsendet Vertreter.", "scopes": ["accreditation.*", "mail.send"] }
+          ]
+        },
+        { "key": "visastelle", "name": "Visastelle", "text": "Entscheidet über Reisen und Aufenthalte.", "offices": [{ "template": "visastelle" }], "services": ["visa.application"] },
+        {
+          "key": "innen", "name": "Innenministerium", "text": { "": "verantwortet Verwaltung und öffentliche Ordnung", "citizens": "überwacht das Ausweiswesen" },
+          "offices": [{
+            "key": "leitung", "title": "Leitung des Innenministeriums", "text": { "permits": "bearbeitet allgemeine Anträge", "news": "veröffentlicht Bekanntmachungen", "mail": "beantwortet Post" },
+            "scopes": ["application.general.*", "events.publish", "mail.send"]
+          }],
+          "services": ["application.general"]
+        },
+        {
+          "key": "buergeramt", "name": "Bürgeramt", "text": "Stellt Ausweise aus und führt das Verzeichnis der Staatsangehörigen.",
+          "offices": [
+            { "template": "buergeramt" },
+            { "key": "ausweise", "area": "citizens", "title": "Ausweisstelle", "text": "Stellt Personalausweise und Reisepässe aus.", "scopes": ["identity.application.*", "passport.application.*", "mail.send"] }
+          ],
+          "services": ["citizenship.application", "identity.application", "passport.application"]
+        },
+        { "key": "ordnungsamt", "name": "Ordnungsamt", "text": "Erteilt Genehmigungen.", "offices": [{ "template": "genehmigungen", "title": "Leitung des Ordnungsamts" }], "services": ["licence.application"] },
+        {
+          "key": "justiz", "name": "Justizministerium", "text": { "registers": "führt Register", "": "wacht über Gesetze und Nachweise" }, "state": true,
+          "offices": [{
+            "key": "leitung", "title": "Leitung des Justizministeriums", "text": { "registers": "führt Register", "": "stellt Nachweise aus", "news": "veröffentlicht Bekanntmachungen" },
+            "scopes": ["register.manage", "credential.issue", "events.publish", "mail.send"]
+          }]
+        },
+        {
+          "key": "finanzen", "name": "Finanzministerium", "text": { "": "plant den Haushalt", "wisim": "gibt die Linie für Steuern und Zölle vor" },
+          "offices": [{ "key": "leitung", "title": "Leitung des Finanzministeriums", "text": { "news": "veröffentlicht Bekanntmachungen", "mail": "beantwortet Post" }, "scopes": ["events.publish", "mail.send"] }]
+        },
+        { "key": "finanzamt", "when": "wisim", "name": "Finanzamt", "text": "Führt Steuern, Zölle und die Staatskasse.", "state": true, "offices": [{ "template": "finanzamt" }, { "template": "staatskasse" }] },
+        { "key": "finanzamt", "when": "!wisim", "name": "Schatzamt", "text": "Führt die Staatskasse.", "state": true, "offices": [{ "template": "staatskasse" }] },
+        { "key": "zentralbank", "name": "Zentralbank", "aliases": ["Zentralbank {staat}"], "text": "Führt Währung, Geldmenge und Wechselkurse.", "offices": [{ "template": "zentralbank" }] },
+        {
+          "key": "wirtschaft", "name": "Wirtschaftsministerium", "text": "Fördert Handel und Gewerbe.",
+          "offices": [{
+            "key": "leitung", "title": "Leitung des Wirtschaftsministeriums", "text": { "permits": "entscheidet über Gewerbeerlaubnisse", "news": "veröffentlicht Bekanntmachungen", "mail": "beantwortet Post" },
+            "scopes": ["licence.application.*", "events.publish", "mail.send"]
+          }],
+          "services": [{ "type": "licence.application", "title": "Gewerbeerlaubnis", "text": "Für alle, die ein Geschäft eröffnen möchten." }]
+        },
+        {
+          "key": "verkehr", "name": "Verkehrsministerium", "text": "Verantwortet Straßen, Schienen, Häfen und Luftverkehr.",
+          "offices": [{
+            "key": "leitung", "title": "Leitung des Verkehrsministeriums", "text": { "permits": "entscheidet über Verkehrsgenehmigungen", "news": "veröffentlicht Bekanntmachungen", "mail": "beantwortet Post" },
+            "scopes": ["licence.application.*", "events.publish", "mail.send"]
+          }],
+          "services": [{ "type": "licence.application", "title": "Verkehrsgenehmigung", "text": "Für Fahrzeuge, Schiffe und Transporte." }]
+        },
+        {
+          "key": "bildung", "name": "Bildungsministerium", "text": "Verantwortet Schulen, Wissenschaft und Kultur.",
+          "offices": [{
+            "key": "leitung", "title": "Leitung des Bildungsministeriums", "text": { "": "stellt Nachweise wie Zeugnisse aus", "news": "veröffentlicht Bekanntmachungen" },
+            "scopes": ["credential.issue", "events.publish", "mail.send"]
+          }]
+        },
+        {
+          "key": "umwelt", "name": "Umweltministerium", "text": "Schützt Natur, Umwelt und Gesundheit.",
+          "offices": [{ "key": "leitung", "title": "Leitung des Umweltministeriums", "text": { "news": "veröffentlicht Bekanntmachungen", "mail": "beantwortet Post" }, "scopes": ["events.publish", "mail.send"] }]
+        },
+        {
+          "key": "verteidigung", "name": "Verteidigungsministerium", "text": "Verantwortet die Sicherheit des Landes.",
+          "offices": [{ "key": "leitung", "title": "Leitung des Verteidigungsministeriums", "text": { "news": "veröffentlicht Bekanntmachungen", "mail": "beantwortet Post" }, "scopes": ["events.publish", "mail.send"] }]
+        }
+      ]
+    }
+  }
+}

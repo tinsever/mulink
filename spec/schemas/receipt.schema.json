@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quittung",
+  "description": "Inhalt eines JWS vom Typ mulink-receipt+jws. Welche Form result hat, hängt vom Typ der beantworteten Nachricht ab und steht unter $defs.",
+  "type": "object",
+  "required": ["mulink", "message", "digest", "from", "to", "time", "status", "result"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "message": { "$ref": "common.schema.json#/$defs/uuid", "description": "Kennung der Nachricht" },
+    "digest": { "$ref": "common.schema.json#/$defs/digest", "description": "Prüfsumme der Nachricht in Kompaktform" },
+    "from": { "$ref": "common.schema.json#/$defs/stateId" },
+    "to": { "$ref": "common.schema.json#/$defs/stateId" },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "status": { "enum": ["accepted", "rejected"] },
+    "result": { "type": "object" },
+    "error": { "$ref": "error.schema.json" }
+  },
+  "if": { "properties": { "status": { "const": "rejected" } } },
+  "then": { "required": ["error"] },
+  "else": { "not": { "required": ["error"] } },
+  "$defs": {
+    "link.request": { "type": "object", "required": ["link"], "properties": { "link": { "enum": ["pending", "connected"] } } },
+    "link.accept": { "type": "object", "required": ["link"], "properties": { "link": { "const": "connected" } } },
+    "link.decline": { "type": "object" },
+    "link.end": { "type": "object" },
+    "state.updated": { "type": "object", "required": ["revision"], "properties": { "revision": { "type": "integer" } } },
+    "case.step": {
+      "type": "object",
+      "required": ["entry"],
+      "properties": { "entry": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-entry+jws" } }
+    },
+    "case.step.conflict": {
+      "type": "object",
+      "required": ["entries", "head"],
+      "properties": {
+        "entries": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/jws" } },
+        "head": {
+          "type": "object",
+          "required": ["seq", "digest"],
+          "properties": { "seq": { "type": "integer", "minimum": 0 }, "digest": { "anyOf": [{ "$ref": "common.schema.json#/$defs/digest" }, { "const": "" }] } }
+        }
+      },
+      "description": "Bei Ablehnung mit conflict: die Einträge, die dem Absender fehlen"
+    },
+    "case.entry": { "type": "object", "required": ["seq"], "properties": { "seq": { "type": "integer", "minimum": 1 } } },
+    "case.sync": {
+      "type": "object",
+      "required": ["known", "entries"],
+      "properties": {
+        "known": { "type": "boolean" },
+        "entries": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/jws" } },
+        "head": {
+          "type": "object",
+          "required": ["seq", "digest"],
+          "properties": { "seq": { "type": "integer", "minimum": 0 }, "digest": { "anyOf": [{ "$ref": "common.schema.json#/$defs/digest" }, { "const": "" }] } }
+        },
+        "withdrawn": { "type": "boolean" }
+      },
+      "if": { "properties": { "known": { "const": true } } },
+      "then": { "required": ["head"] }
+    },
+    "case.list": {
+      "type": "object",
+      "required": ["cases"],
+      "properties": {
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["case", "seq", "digest", "host"],
+            "properties": {
+              "case": { "$ref": "common.schema.json#/$defs/uuid" },
+              "seq": { "type": "integer", "minimum": 1 },
+              "digest": { "$ref": "common.schema.json#/$defs/digest" },
+              "host": { "$ref": "common.schema.json#/$defs/stateId" }
+            }
+          },
+          "maxItems": 500
+        },
+        "next": { "$ref": "common.schema.json#/$defs/uuid" }
+      }
+    },
+    "mail.send": {
+      "type": "object",
+      "required": ["delivered"],
+      "properties": {
+        "delivered": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/entityId" } },
+        "unknown": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "event.publish": { "type": "object" },
+    "event.subscribe": {
+      "type": "object",
+      "required": ["denied"],
+      "properties": { "denied": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/topicPattern" } } }
+    },
+    "event.unsubscribe": { "type": "object" },
+    "credential.issue": { "type": "object" },
+    "credential.status": { "type": "object", "required": ["known"], "properties": { "known": { "type": "boolean" } } }
+  }
+}

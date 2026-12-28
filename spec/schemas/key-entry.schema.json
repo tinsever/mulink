@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Eintrag der Schlüsselakte",
+  "description": "Inhalt eines JWS vom Typ mulink-keys+jws.",
+  "type": "object",
+  "required": ["mulink", "state", "seq", "time", "prev", "root", "keys"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "state": { "$ref": "common.schema.json#/$defs/stateId" },
+    "seq": { "type": "integer", "minimum": 0, "maximum": 499 },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "prev": {
+      "anyOf": [{ "$ref": "common.schema.json#/$defs/digest" }, { "type": "null" }],
+      "description": "Prüfsumme des vorigen Eintrags, null beim ersten"
+    },
+    "root": { "$ref": "common.schema.json#/$defs/key32", "description": "Öffentlicher Stammschlüssel, mit dem der nächste Eintrag unterschrieben wird" },
+    "keys": { "type": "array", "items": { "$ref": "#/$defs/key" } }
+  },
+  "if": { "properties": { "seq": { "const": 0 } } },
+  "then": { "properties": { "prev": { "type": "null" } } },
+  "else": { "properties": { "prev": { "$ref": "common.schema.json#/$defs/digest" } } },
+  "$defs": {
+    "key": {
+      "type": "object",
+      "required": ["kid", "public", "status", "since"],
+      "properties": {
+        "kid": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$", "not": { "const": "root" } },
+        "public": { "$ref": "common.schema.json#/$defs/key32" },
+        "status": { "enum": ["active", "retired", "revoked"] },
+        "since": { "$ref": "common.schema.json#/$defs/time" },
+        "until": { "$ref": "common.schema.json#/$defs/time" }
+      },
+      "if": { "properties": { "status": { "const": "active" } } },
+      "then": { "not": { "required": ["until"] } },
+      "else": { "required": ["until"] }
+    }
+  }
+}

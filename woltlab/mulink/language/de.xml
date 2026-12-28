@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/6.0/language.xsd" languagecode="de" languagename="Deutsch" countrycode="de">
+	<import>
+		<category name="wcf.acp.group">
+			<item name="wcf.acp.group.option.admin.mulink.canManage"><![CDATA[Kann µLink betreiben]]></item>
+			<item name="wcf.acp.group.option.admin.mulink.canManage.description"><![CDATA[Darf Staaten einrichten und Partner, Module, Schlüssel und Sicherungen verwalten.]]></item>
+			<item name="wcf.acp.group.option.category.admin.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.group.option.category.mod.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.group.option.category.user.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.group.option.mod.mulink.canManageState"><![CDATA[Gehört zur Spielleitung]]></item>
+			<item name="wcf.acp.group.option.mod.mulink.canManageState.description"><![CDATA[Darf Behörden, Ämter, Leistungen und Register aller Staaten dieses Forums führen und bei Figuren eingreifen.]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canCreateFigure"><![CDATA[Kann Figuren anlegen]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canCreateFigure.description"><![CDATA[Mit einer Figur schreiben Mitglieder Post, stellen Anträge und übernehmen Ämter.]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canUse"><![CDATA[Kann die Seiten des Staates sehen]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canUse.description"><![CDATA[Gäste sehen nur, was öffentlich ist, etwa Nachrichten und Register.]]></item>
+			<item name="wcf.acp.group.option.user.mulink.maxFigures"><![CDATA[Höchstzahl eigener Figuren]]></item>
+			<item name="wcf.acp.group.option.user.mulink.maxFigures.description"><![CDATA[Archivierte Figuren zählen nicht mit. -1 bedeutet unbegrenzt.]]></item>
+		</category>
+		<category name="wcf.acp.menu">
+			<item name="wcf.acp.menu.link.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.menu.link.mulink.overview"><![CDATA[Übersicht]]></item>
+			<item name="wcf.acp.menu.link.mulink.selfTest"><![CDATA[Selbsttest]]></item>
+		</category>
+		<category name="wcf.acp.mulink">
+			<item name="wcf.acp.mulink.backgroundQuiet"><![CDATA[{if $lastRun}Der Hintergrundlauf war zuletzt {time time=$lastRun} aktiv.{else}Der Hintergrundlauf war noch nie aktiv.{/if} Ohne ihn bleiben Nachrichten an andere Staaten liegen. Der <a href="{link controller='MulinkSelfTest'}{/link}">Selbsttest</a> zeigt, was jetzt hilft.]]></item>
+			<item name="wcf.acp.mulink.cli.canceled"><![CDATA[Abgebrochen. Es wurde nichts geändert.]]></item>
+			<item name="wcf.acp.mulink.cli.checked"><![CDATA[Die Datei ist vollständig. Sie stammt vom {$time} und hat {#$count} Zeilen.]]></item>
+			<item name="wcf.acp.mulink.cli.saved"><![CDATA[Die Sicherung ist geschrieben.]]></item>
+			<item name="wcf.acp.mulink.cli.sure"><![CDATA[Alle heutigen Daten von µLink werden ersetzt. Weiter mit „ja“]]></item>
+			<item name="wcf.acp.mulink.cli.usage"><![CDATA[Verwendung: mulink sichern DATEI oder mulink einspielen DATEI]]></item>
+			<item name="wcf.acp.mulink.done.moved"><![CDATA[Der Umzug ist bestätigt. Alle Partner bekommen die neue Adresse.]]></item>
+			<item name="wcf.acp.mulink.done.new"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Staat ist angelegt. {if LANGUAGE_USE_INFORMAL_VARIANT}Lade{else}Laden Sie{/if} jetzt die Wiederherstellungsdatei herunter.]]></item>
+			<item name="wcf.acp.mulink.done.restored"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Staat ist zurück. Offene Vorgänge werden jetzt mit den Partnern abgeglichen.]]></item>
+			<item name="wcf.acp.mulink.empty"><![CDATA[Noch kein Staat eingerichtet]]></item>
+			<item name="wcf.acp.mulink.empty.text"><![CDATA[<p>Die Einrichtung dauert etwa fünf Minuten:</p><ol><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Du gibst deinem{else}Sie geben Ihrem{/if} Staat einen Namen und {if LANGUAGE_USE_INFORMAL_VARIANT}wählst{else}wählen{/if} Module.</li><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Du lädst{else}Sie laden{/if} die Wiederherstellungsdatei herunter und {if LANGUAGE_USE_INFORMAL_VARIANT}bewahrst{else}bewahren{/if} sie auf.</li><li>Der Selbsttest prüft, ob andere Staaten {if LANGUAGE_USE_INFORMAL_VARIANT}dich{else}Sie{/if} erreichen.</li></ol><p>{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Staat ist danach unter der Adresse <kbd>{$newAddress}</kbd> zu finden.</p><p>{if LANGUAGE_USE_INFORMAL_VARIANT}Hattest du{else}Hatten Sie{/if} µLink schon an einem anderen Ort? Dann {if LANGUAGE_USE_INFORMAL_VARIANT}spiel{else}spielen Sie{/if} die Sicherung ein.</p>]]></item>
+			<item name="wcf.acp.mulink.error"><![CDATA[{$message}]]></item>
+			<item name="wcf.acp.mulink.file"><![CDATA[Datei .well-known/mulink.json]]></item>
+			<item name="wcf.acp.mulink.file.apache"><![CDATA[Regel für Apache]]></item>
+			<item name="wcf.acp.mulink.file.apache.description"><![CDATA[Für die Datei .htaccess im Hauptverzeichnis der Domain. Nur nötig, wenn die Datei nicht abrufbar ist.]]></item>
+			<item name="wcf.acp.mulink.file.content"><![CDATA[Inhalt der Datei]]></item>
+			<item name="wcf.acp.mulink.file.content.description"><![CDATA[Der Inhalt ändert sich mit dem Profil und den Schlüsseln des Staates. Dauerhaft besser ist eine der beiden Regeln darunter.]]></item>
+			<item name="wcf.acp.mulink.file.description"><![CDATA[{if $fileCurrent}Die Datei liegt unter {$filePath} und wird automatisch aktuell gehalten.{else}Die Datei gehört nach {$filePath}. µLink hält sie aktuell, sobald der Ordner beschreibbar ist.{/if}{if $inSubfolder} Das Forum liegt im Unterordner {$forumPath}. Andere Staaten suchen zuerst im Hauptverzeichnis der Domain und danach dort.{/if}]]></item>
+			<item name="wcf.acp.mulink.file.nginx"><![CDATA[Regel für nginx]]></item>
+			<item name="wcf.acp.mulink.file.nginx.description"><![CDATA[Für den server-Block der Domain. Nur nötig, wenn die Datei nicht abrufbar ist.]]></item>
+			<item name="wcf.acp.mulink.moduleError"><![CDATA[Das Modul „{$id}“ lässt sich nicht laden: {$message}]]></item>
+			<item name="wcf.acp.mulink.moved"><![CDATA[Dieses Forum hat eine neue Adresse. µLink ist angehalten, bis {if LANGUAGE_USE_INFORMAL_VARIANT}du dich entscheidest{else}Sie sich entscheiden{/if}.]]></item>
+			<item name="wcf.acp.mulink.moved.confirm"><![CDATA[Umzug bestätigen]]></item>
+			<item name="wcf.acp.mulink.moved.text"><![CDATA[<p>Bisher: <kbd>{$oldAddress}</kbd><br>Jetzt: <kbd>{$newAddress}</kbd></p><ul><li><strong>Das Forum ist umgezogen.</strong> {if LANGUAGE_USE_INFORMAL_VARIANT}Bestätige{else}Bestätigen Sie{/if} den Umzug. Alle Partner bekommen die neue Adresse, Vorgänge und Belege bleiben gültig.</li><li><strong>Das ist eine Testkopie.</strong> {if LANGUAGE_USE_INFORMAL_VARIANT}Tu{else}Tun Sie{/if} nichts. So verschickt die Kopie keine Nachrichten im Namen des echten Staates.</li></ul>]]></item>
+			<item name="wcf.acp.mulink.moved.title"><![CDATA[Umzug oder Kopie?]]></item>
+			<item name="wcf.acp.mulink.next"><![CDATA[Nächste Schritte]]></item>
+			<item name="wcf.acp.mulink.next.text"><![CDATA[<ol><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Starte{else}Starten Sie{/if} den <a href="{link controller='MulinkSelfTest'}{/link}">Selbsttest</a>.</li><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Prüfe{else}Prüfen Sie{/if} die <a href="{link controller='UserGroupList'}{/link}">Benutzergruppen</a>: Wer gehört zur Spielleitung, und wer darf Figuren anlegen?</li><li><a href="{$administrationUrl}">{if LANGUAGE_USE_INFORMAL_VARIANT}Baue{else}Bauen Sie{/if} die Verwaltung auf.</a> Das legt Behörden, Ämter und Leistungen in einem Schritt an.</li><li><a href="{$peersUrl}">{if LANGUAGE_USE_INFORMAL_VARIANT}Verbinde dich{else}Verbinden Sie sich{/if} mit einem anderen Staat.</a> Dafür genügt dessen Adresse.</li></ol>]]></item>
+			<item name="wcf.acp.mulink.overview"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.mulink.overview.description"><![CDATA[Verbindet {if LANGUAGE_USE_INFORMAL_VARIANT}deinen{else}Ihren{/if} Staat mit anderen Micronationen.]]></item>
+			<item name="wcf.acp.mulink.overview.open"><![CDATA[Seiten im Forum]]></item>
+			<item name="wcf.acp.mulink.pages"><![CDATA[Technik und Verwaltung]]></item>
+			<item name="wcf.acp.mulink.pages.description"><![CDATA[Diese Seiten öffnen sich im Forum.]]></item>
+			<item name="wcf.acp.mulink.recovery"><![CDATA[Wiederherstellungsdatei für {$state[name]}]]></item>
+			<item name="wcf.acp.mulink.recovery.download"><![CDATA[Datei herunterladen]]></item>
+			<item name="wcf.acp.mulink.recovery.text"><![CDATA[<p>Nur mit dieser Datei {if LANGUAGE_USE_INFORMAL_VARIANT}holst du deinen{else}holen Sie Ihren{/if} Staat nach einem Einbruch oder Datenverlust zurück. {if LANGUAGE_USE_INFORMAL_VARIANT}Bewahre{else}Bewahren Sie{/if} sie außerhalb des Servers auf, am besten an zwei Orten. {if LANGUAGE_USE_INFORMAL_VARIANT}Gib{else}Geben Sie{/if} sie niemandem: Wer sie hat, kann sich als {if LANGUAGE_USE_INFORMAL_VARIANT}dein{else}Ihr{/if} Staat ausgeben.</p>]]></item>
+			<item name="wcf.acp.mulink.restore"><![CDATA[Staat wiederherstellen]]></item>
+			<item name="wcf.acp.mulink.restore.backup"><![CDATA[Sicherung einspielen]]></item>
+			<item name="wcf.acp.mulink.restore.backup.description"><![CDATA[Die Sicherung kann aus einem Forum oder aus der eigenständigen Anwendung stammen. Figuren finden ihre Konten über die E-Mail-Adresse, wenn dieses Forum sich Adressen bestätigen lässt. Alle anderen ordnet die Spielleitung zu.]]></item>
+			<item name="wcf.acp.mulink.restore.file"><![CDATA[Sicherung]]></item>
+			<item name="wcf.acp.mulink.restore.file.error.size"><![CDATA[Die Datei ist größer, als der Server erlaubt. {if LANGUAGE_USE_INFORMAL_VARIANT}Erhöhe{else}Erhöhen Sie{/if} in PHP upload_max_filesize und post_max_size.]]></item>
+			<item name="wcf.acp.mulink.restore.intro"><![CDATA[Bringt einen Staat an diesen Ort zurück.]]></item>
+			<item name="wcf.acp.mulink.restore.password"><![CDATA[Kennwort der Sicherung]]></item>
+			<item name="wcf.acp.mulink.restore.secret"><![CDATA[Schlüsseldatei hochladen]]></item>
+			<item name="wcf.acp.mulink.restore.secret.description"><![CDATA[Die Datei heißt {$secretFile} und liegt im Hauptordner des alten Forums. Mit ihr bleiben alle heutigen Daten erhalten.]]></item>
+			<item name="wcf.acp.mulink.restore.secret.error.wrong"><![CDATA[Diese Datei passt nicht zur Datenbank dieses Forums.]]></item>
+			<item name="wcf.acp.mulink.restore.secret.file"><![CDATA[Schlüsseldatei]]></item>
+			<item name="wcf.acp.mulink.restore.secret.submit"><![CDATA[Hochladen]]></item>
+			<item name="wcf.acp.mulink.restore.submit"><![CDATA[Einspielen]]></item>
+			<item name="wcf.acp.mulink.restore.sure"><![CDATA[Die heutigen Daten von µLink dürfen ersetzt werden]]></item>
+			<item name="wcf.acp.mulink.restore.sure.error"><![CDATA[Bitte {if LANGUAGE_USE_INFORMAL_VARIANT}bestätige{else}bestätigen Sie{/if}, dass die heutigen Daten ersetzt werden.]]></item>
+			<item name="wcf.acp.mulink.secret"><![CDATA[Die Schlüsseldatei fehlt oder gehört zu einem anderen Forum. µLink ist angehalten.]]></item>
+			<item name="wcf.acp.mulink.secret.text"><![CDATA[<p>Die Schlüssel des Staates liegen verschlüsselt in der Datenbank. Zum Öffnen braucht µLink diese Datei:</p><p><kbd>{$secretFile}</kbd></p><p>Bei einem Umzug geht sie oft verloren, wenn nur die Datenbank mitkommt. Es gibt zwei Wege:</p><ol><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Kopiere{else}Kopieren Sie{/if} die Datei vom alten Server an dieselbe Stelle, oder {if LANGUAGE_USE_INFORMAL_VARIANT}lade{else}laden Sie{/if} sie auf der nächsten Seite hoch.</li><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Spiel{else}Spielen Sie{/if} eine Sicherung ein.</li></ol>]]></item>
+			<item name="wcf.acp.mulink.secret.title"><![CDATA[So geht es weiter]]></item>
+			<item name="wcf.acp.mulink.selfTest.address"><![CDATA[Adresse und HTTPS]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.local"><![CDATA[<kbd>{$host}</kbd> gibt es nur auf diesem Rechner. Andere Staaten brauchen eine öffentliche Domain.]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.ok"><![CDATA[<kbd>{$address}</kbd> ist verschlüsselt erreichbar.]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.status"><![CDATA[Das Forum antwortet mit dem Fehler {$status}. Der Grund steht im Fehlerprotokoll des Forums.]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.tls"><![CDATA[Das Zertifikat für <kbd>{$host}</kbd> ist ungültig. Andere Staaten verbinden sich deshalb nicht. Meldung: {$error}]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.unreachable"><![CDATA[<kbd>{$host}</kbd> antwortet dem eigenen Server nicht. {if LANGUAGE_USE_INFORMAL_VARIANT}Öffne{else}Öffnen Sie{/if} die Adresse im Browser. Klappt es dort, blockiert der Anbieter nur Aufrufe an sich selbst, und Partner erreichen das Forum trotzdem. Meldung: {$error}]]></item>
+			<item name="wcf.acp.mulink.selfTest.again"><![CDATA[Erneut prüfen]]></item>
+			<item name="wcf.acp.mulink.selfTest.authorization"><![CDATA[Zugang für Anwendungen]]></item>
+			<item name="wcf.acp.mulink.selfTest.authorization.missing"><![CDATA[Der Webserver entfernt den Kopf „Authorization“. Bots und eigene Programme können sich nicht anmelden. Bei Apache hilft diese Zeile in der Datei .htaccess: <kbd>SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1</kbd>. Für die Verbindung mit Staaten ist das nicht nötig.]]></item>
+			<item name="wcf.acp.mulink.selfTest.authorization.ok"><![CDATA[Zugangsschlüssel kommen an.]]></item>
+			<item name="wcf.acp.mulink.selfTest.background"><![CDATA[Hintergrundlauf]]></item>
+			<item name="wcf.acp.mulink.selfTest.background.never"><![CDATA[Er lief noch nie. Das Forum startet ihn bei Seitenaufrufen. {if LANGUAGE_USE_INFORMAL_VARIANT}Warte eine Minute und prüfe{else}Warten Sie eine Minute und prüfen Sie{/if} erneut. {if LANGUAGE_USE_INFORMAL_VARIANT}Richte bei deinem{else}Richten Sie bei Ihrem{/if} Anbieter einen Cronjob ein, der jede Minute diese Adresse aufruft: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.background.ok"><![CDATA[Zuletzt aktiv: {time time=$time}. Das Forum startet ihn bei Seitenaufrufen. Für ruhige Foren empfiehlt sich ein Cronjob beim Anbieter, der jede Minute diese Adresse aufruft: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.background.old"><![CDATA[Zuletzt aktiv: {time time=$time}. Das Forum startet ihn nur bei Seitenaufrufen. {if LANGUAGE_USE_INFORMAL_VARIANT}Richte bei deinem{else}Richten Sie bei Ihrem{/if} Anbieter einen Cronjob ein, der jede Minute diese Adresse aufruft: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.description"><![CDATA[Fragt dieses Forum über seine öffentliche Adresse ab, so wie andere Staaten es tun.]]></item>
+			<item name="wcf.acp.mulink.selfTest.fine"><![CDATA[Alles in Ordnung. Andere Staaten erreichen dieses Forum.]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox"><![CDATA[Posteingang des Staates]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox.blocked"><![CDATA[Der Webserver oder eine Schutzfunktion weist Nachrichten ab (Status {$status}). {if LANGUAGE_USE_INFORMAL_VARIANT}Gib{else}Geben Sie{/if} diese Adresse frei: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox.broken"><![CDATA[Unter <kbd>{$url}</kbd> kommt keine Antwort von µLink{if $status} (Status {$status}){/if}. {$error}]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox.ok"><![CDATA[Nachrichten anderer Staaten kommen an.]]></item>
+			<item name="wcf.acp.mulink.selfTest.module"><![CDATA[Module]]></item>
+			<item name="wcf.acp.mulink.selfTest.module.error"><![CDATA[„{$id}“ lässt sich nicht laden: {$message}]]></item>
+			<item name="wcf.acp.mulink.selfTest.problems"><![CDATA[{if $problems == 1}Ein Punkt ist{else}{$problems} Punkte sind{/if} noch zu klären.]]></item>
+			<item name="wcf.acp.mulink.selfTest.results"><![CDATA[Ergebnisse]]></item>
+			<item name="wcf.acp.mulink.selfTest.secret"><![CDATA[Schlüsseldatei]]></item>
+			<item name="wcf.acp.mulink.selfTest.secret.ok"><![CDATA[{$file} ist von außen nicht lesbar.]]></item>
+			<item name="wcf.acp.mulink.selfTest.secret.open"><![CDATA[{$file} ist von außen lesbar. Der Webserver führt PHP nicht aus. {if LANGUAGE_USE_INFORMAL_VARIANT}Schalte{else}Schalten Sie{/if} das Forum ab und {if LANGUAGE_USE_INFORMAL_VARIANT}bitte deinen{else}bitten Sie Ihren{/if} Anbieter um Hilfe. {if LANGUAGE_USE_INFORMAL_VARIANT}Tausche{else}Tauschen Sie{/if} danach die Schlüssel.]]></item>
+			<item name="wcf.acp.mulink.selfTest.server"><![CDATA[Server]]></item>
+			<item name="wcf.acp.mulink.selfTest.server.math"><![CDATA[PHP {$php} mit allen nötigen Funktionen. Mit der Erweiterung gmp oder bcmath rechnet µLink schneller.]]></item>
+			<item name="wcf.acp.mulink.selfTest.server.ok"><![CDATA[PHP {$php} mit allen nötigen Funktionen.]]></item>
+			<item name="wcf.acp.mulink.selfTest.server.slow"><![CDATA[Die PHP-Erweiterung sodium fehlt. µLink nutzt einen langsamen Ersatz. {if LANGUAGE_USE_INFORMAL_VARIANT}Bitte deinen{else}Bitten Sie Ihren{/if} Anbieter, sodium einzuschalten.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown"><![CDATA[Datei für andere Staaten]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.blocked"><![CDATA[Die Datei ist angelegt, aber über <kbd>{$forumUrl}</kbd> nicht abrufbar. Der Webserver sperrt vermutlich Ordner, die mit einem Punkt beginnen. Unten steht eine Regel für diesen Fall.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.foreign"><![CDATA[Unter <kbd>{$url}</kbd> meldet sich ein anderer Staat oder ein alter Stand. Gehört die Datei zu einer zweiten Installation auf dieser Domain, braucht eine von beiden eine eigene Subdomain.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.missing"><![CDATA[µLink darf die Datei nicht selbst anlegen. Unten stehen der fertige Inhalt und eine Regel, die ganz ohne Datei auskommt.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.ok"><![CDATA[Andere Staaten finden das Profil unter <kbd>{$url}</kbd>.]]></item>
+			<item name="wcf.acp.mulink.setup"><![CDATA[Staat einrichten]]></item>
+			<item name="wcf.acp.mulink.setup.description"><![CDATA[Beschreibung]]></item>
+			<item name="wcf.acp.mulink.setup.description.description"><![CDATA[Andere Staaten sehen diesen Text im Profil.]]></item>
+			<item name="wcf.acp.mulink.setup.extent"><![CDATA[Umfang]]></item>
+			<item name="wcf.acp.mulink.setup.extent.bank"><![CDATA[Nur Bank: Konten, Währung, Überweisungen und Post]]></item>
+			<item name="wcf.acp.mulink.setup.extent.choice"><![CDATA[Was brauchst du?]]></item>
+			<item name="wcf.acp.mulink.setup.extent.description"><![CDATA[Bei „Nur Bank“ sind die übrigen Bereiche aus, etwa Visa, Diplomatie und Nachrichten. In der Verwaltung des Staates schaltest du sie jederzeit unter „Bereiche“ ein.]]></item>
+			<item name="wcf.acp.mulink.setup.extent.whole"><![CDATA[Ganzer Staat: alle Bereiche]]></item>
+			<item name="wcf.acp.mulink.setup.handle"><![CDATA[Kürzel]]></item>
+			<item name="wcf.acp.mulink.setup.handle.description"><![CDATA[Kleinbuchstaben, Ziffern und Bindestriche. Es steht in technischen Adressen und lässt sich später nicht ändern. Bleibt das Feld leer, entsteht das Kürzel aus dem Namen.]]></item>
+			<item name="wcf.acp.mulink.setup.intro"><![CDATA[Alle Angaben außer dem Kürzel lassen sich später ändern.]]></item>
+			<item name="wcf.acp.mulink.setup.module"><![CDATA[{$title}]]></item>
+			<item name="wcf.acp.mulink.setup.module.description"><![CDATA[{$description}{if $needs} Schaltet auch {$needs} ein.{/if}]]></item>
+			<item name="wcf.acp.mulink.setup.modules"><![CDATA[Module]]></item>
+			<item name="wcf.acp.mulink.setup.modules.description"><![CDATA[Module ergänzen Vorgänge für einzelne Fachgebiete. Sie lassen sich jederzeit ein- und ausschalten.]]></item>
+			<item name="wcf.acp.mulink.setup.name"><![CDATA[Name des Staates]]></item>
+			<item name="wcf.acp.mulink.setup.name.description"><![CDATA[Der Vorschlag stammt aus dem Titel des Forums.]]></item>
+			<item name="wcf.acp.mulink.setup.state"><![CDATA[Angaben zum Staat]]></item>
+			<item name="wcf.acp.mulink.states"><![CDATA[Staaten]]></item>
+			<item name="wcf.acp.mulink.states.address"><![CDATA[Adresse]]></item>
+			<item name="wcf.acp.mulink.states.modules"><![CDATA[Module]]></item>
+			<item name="wcf.acp.mulink.states.modules.none"><![CDATA[Keine]]></item>
+			<item name="wcf.acp.mulink.states.name"><![CDATA[Staat]]></item>
+			<item name="wcf.acp.mulink.states.peers"><![CDATA[Partner]]></item>
+			<item name="wcf.acp.mulink.unsupported"><![CDATA[Dem Server fehlen diese PHP-Funktionen: {$missingFeatures}. {if LANGUAGE_USE_INFORMAL_VARIANT}Bitte deinen{else}Bitten Sie Ihren{/if} Anbieter, die Erweiterungen sodium, zlib und mbstring einzuschalten.]]></item>
+		</category>
+		<category name="wcf.acp.option">
+			<item name="wcf.acp.option.category.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.option.category.mulink.general"><![CDATA[Allgemein]]></item>
+			<item name="wcf.acp.option.mulink_allow_spiders"><![CDATA[Öffentliche Seiten für Suchmaschinen freigeben]]></item>
+			<item name="wcf.acp.option.mulink_allow_spiders.description"><![CDATA[Betrifft nur Seiten, die auch Gäste sehen. Alle anderen Seiten bleiben immer außen vor.]]></item>
+			<item name="wcf.acp.option.mulink_run_seconds"><![CDATA[Dauer eines Hintergrundlaufs]]></item>
+			<item name="wcf.acp.option.mulink_run_seconds.description"><![CDATA[So viele Sekunden darf ein Lauf Nachrichten zustellen. Ein kleinerer Wert hilft, wenn der Webspace lange Aufrufe abbricht.]]></item>
+		</category>
+		<category name="wcf.mulink">
+			<item name="wcf.mulink.figure.acting"><![CDATA[Du handelst als <strong>{$mulinkFigure->name}</strong>]]></item>
+			<item name="wcf.mulink.figure.active"><![CDATA[Handelnde Figur]]></item>
+			<item name="wcf.mulink.figure.switch"><![CDATA[Figur wechseln]]></item>
+			<item name="wcf.mulink.figure.switch.submit"><![CDATA[Wechseln]]></item>
+			<item name="wcf.mulink.menu.count"><![CDATA[{if $count == 1}Ein offener Eintrag{else}{#$count} offene Einträge{/if}]]></item>
+			<item name="wcf.mulink.states"><![CDATA[Staaten]]></item>
+			<item name="wcf.mulink.status.moved"><![CDATA[Das Forum hat eine neue Adresse. Ein Betreiber muss den Umzug im Administrationsbereich bestätigen.]]></item>
+			<item name="wcf.mulink.status.secret"><![CDATA[Die Schlüsseldatei fehlt. Ein Betreiber findet Hilfe im Administrationsbereich.]]></item>
+			<item name="wcf.mulink.status.unsupported"><![CDATA[Dem Server fehlen nötige PHP-Funktionen. Einzelheiten stehen im Administrationsbereich.]]></item>
+			<item name="wcf.mulink.unavailable.acp"><![CDATA[Zur Einrichtung]]></item>
+			<item name="wcf.mulink.unavailable.empty"><![CDATA[Hier entsteht der Auftritt unseres Staates. Er ist noch nicht eingerichtet.]]></item>
+			<item name="wcf.mulink.unavailable.paused"><![CDATA[Dieser Bereich ist wegen Wartungsarbeiten kurz geschlossen. Später geht es hier weiter.]]></item>
+		</category>
+		<category name="wcf.user.notification">
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink"><![CDATA[µLink: Post, Vorgänge und Ämter]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.alert"><![CDATA[In {if LANGUAGE_USE_INFORMAL_VARIANT}deinem{else}Ihrem{/if} Zuständigkeitsbereich bleibt etwas liegen]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.case"><![CDATA[Ein Vorgang wartet auf {if LANGUAGE_USE_INFORMAL_VARIANT}dich{else}Sie{/if} oder ändert sich]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.credential"><![CDATA[Neuer oder geänderter Nachweis]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.diplomacy"><![CDATA[Neues in den Beziehungen zu anderen Staaten]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.mail"><![CDATA[Neue Post an eine {if LANGUAGE_USE_INFORMAL_VARIANT}deiner{else}Ihrer{/if} Figuren]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.office"><![CDATA[Ein Amt wird {if LANGUAGE_USE_INFORMAL_VARIANT}dir{else}Ihnen{/if} übertragen oder entzogen]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.operator"><![CDATA[Hinweise für Betreiber]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.other"><![CDATA[Weitere Mitteilungen, etwa aus Modulen]]></item>
+		</category>
+	</import>
+</language>

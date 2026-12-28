@@ -1,0 +1,43 @@
+/* Banner: Farbfläche über die ganze Breite, schmale kräftige Schrift, keine Rundungen. */
+:root {
+  --app-font: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --app-scale: 103.125%;
+  --app-heading-weight: 760;
+  --app-heading-stretch: 72%;
+  --app-heading-tracking: -.008em;
+  --app-heading-leading: 1.04;
+  --app-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  --app-h2: 1.625rem;
+  --app-name-ratio: .445;
+  --app-name-max: 13.5rem;
+  --mu-radius: 0px;
+  --app-control: 2.75rem;
+  --app-cell: .75rem;
+  --app-gap: 3rem;
+  --app-width: 76rem;
+  --app-emblem: 3.25rem;
+  --app-emblem-front: 14rem;
+}
+.app-brand .app-name { font-size: 1.875rem; }
+.app-head-inner { padding-block: .875rem; }
+.app-hero-inner { padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 5vw, 4.25rem); }
+.app-hero .app-name { line-height: .9; letter-spacing: -.018em; }
+.app-hero .app-name-form { display: block; font-size: max(.5em, 1.125rem); font-weight: 420; letter-spacing: -.01em; line-height: 1.1; }
+.app-motto { font-size: 1.375rem; font-stretch: 88%; }
+.app-front .app-content { padding-top: clamp(2rem, 4vw, 3.5rem); }
+.mu-tile { padding: 1.125rem 1.25rem 1.25rem; }
+.mu-tile-value { font-size: 2rem; }
+.mu-credential > h2 { font-size: 2.125rem; }
+@media (max-width: 47.99rem) {
+  .app-brand .app-name { font-size: 1.5rem; line-height: .95; }
+  .app-brand .app-name-form { font-size: 1rem; line-height: 1; }
+  .app-hero-inner { --size: 8rem; min-height: 0; }
+}
+/* Nachrichten für Besucher: die neueste groß, die übrigen in Spalten */
+.app-front .mu-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 2.5rem; }
+.app-front .mu-item { border-bottom: 0; border-top: 1px solid var(--mu-border); padding: 1rem 0 1.75rem; }
+.app-front #aktuelles > .mu-items > .mu-item:first-child { grid-column: 1 / -1; padding: 1.5rem 0 2.5rem; border-top: 3px solid; }
+.app-front #aktuelles .mu-item:first-child .mu-item-title { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); font-stretch: var(--app-heading-stretch); line-height: 1.05; letter-spacing: -.012em; text-wrap: balance; }
+.app-front #aktuelles .mu-item:first-child .mu-item-link { font-weight: var(--app-heading-weight); }
+.app-front #aktuelles .mu-item:first-child .mu-item-text { margin-top: .625rem; font-size: 1.1875rem; }
+.app-front #aktuelles .mu-item:not(:first-child) .mu-item-title { font-size: 1.125rem; line-height: 1.3; text-wrap: pretty; }

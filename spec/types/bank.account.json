@@ -1,0 +1,116 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "bank.account",
+  "version": 1,
+  "title": "Bankkonto",
+  "description": "Ein Teilnehmer eröffnet ein Konto oder Depot bei einer Bank, auch in einem anderen Staat. Der Vorgang bleibt für die Dauer des Kontos offen und liefert Kontoauszüge.",
+  "category": "economy",
+  "subject": "purpose",
+  "roles": {
+    "customer": { "title": "Kunde" },
+    "bank": { "title": "Bank", "kinds": ["bank", "institution", "company", "state"] }
+  },
+  "opener": "customer",
+  "host": "bank",
+  "states": {
+    "applied": { "title": "Beantragt", "tone": "info" },
+    "active": { "title": "Eröffnet", "tone": "success" },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "tone": "neutral", "final": true },
+    "closed": { "title": "Geschlossen", "tone": "neutral", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Konto beantragen",
+      "to": "applied",
+      "fields": [
+        {
+          "name": "accountKind", "type": "choice", "title": "Art des Kontos", "required": true, "default": "current",
+          "options": [
+            { "value": "current", "title": "Girokonto" },
+            { "value": "depot", "title": "Depot für Wertpapiere" }
+          ]
+        },
+        { "name": "currency", "type": "text", "title": "Währung", "help": "Kürzel der Hauptwährung, etwa TAL. Leer: Währung der Bank.", "max": 8 },
+        { "name": "purpose", "type": "text", "title": "Verwendung", "max": 200 },
+        { "name": "remarks", "type": "longtext", "title": "Bemerkungen", "max": 5000 }
+      ]
+    },
+    "approve": {
+      "title": "Konto eröffnen",
+      "by": ["bank"],
+      "from": ["applied"],
+      "to": "active",
+      "style": "primary",
+      "fields": [
+        { "name": "accountNumber", "type": "text", "title": "Kontonummer", "required": true, "max": 60 },
+        { "name": "conditions", "type": "longtext", "title": "Bedingungen", "max": 5000 }
+      ]
+    },
+    "refuse": {
+      "title": "Antrag ablehnen",
+      "by": ["bank"],
+      "from": ["applied"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["customer"],
+      "from": ["applied"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "requestStatement": {
+      "title": "Kontoauszug anfordern",
+      "by": ["customer"],
+      "from": ["active"],
+      "concurrent": true,
+      "clears": ["requestedFrom", "requestedTo"],
+      "fields": [
+        { "name": "requestedFrom", "type": "date", "title": "Von" },
+        { "name": "requestedTo", "type": "date", "title": "Bis" }
+      ]
+    },
+    "statement": {
+      "title": "Kontoauszug senden",
+      "by": ["bank"],
+      "from": ["active"],
+      "concurrent": true,
+      "clears": ["balances", "entries"],
+      "fields": [
+        { "name": "periodFrom", "type": "date", "title": "Auszug von", "required": true },
+        { "name": "periodTo", "type": "date", "title": "Auszug bis", "required": true },
+        {
+          "name": "balances", "type": "list", "title": "Bestand am Ende", "max": 100,
+          "fields": [
+            { "name": "asset", "type": "text", "title": "Währung oder Wertpapier", "required": true, "max": 100 },
+            { "name": "issuer", "type": "text", "title": "Herausgeber", "max": 100 },
+            { "name": "opening", "type": "decimal", "title": "Anfangsbestand", "required": true },
+            { "name": "closing", "type": "decimal", "title": "Endbestand", "required": true }
+          ]
+        },
+        {
+          "name": "entries", "type": "list", "title": "Umsätze", "max": 200,
+          "fields": [
+            { "name": "date", "type": "date", "title": "Datum", "required": true },
+            { "name": "text", "type": "text", "title": "Text", "max": 200 },
+            { "name": "counterparty", "type": "text", "title": "Gegenseite", "max": 120 },
+            { "name": "amount", "type": "decimal", "title": "Betrag", "required": true },
+            { "name": "asset", "type": "text", "title": "Währung oder Wertpapier", "required": true, "max": 100 },
+            { "name": "issuer", "type": "text", "title": "Herausgeber", "max": 100 }
+          ]
+        }
+      ]
+    },
+    "close": {
+      "title": "Konto schließen",
+      "by": ["customer", "bank"],
+      "from": ["active"],
+      "to": "closed",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "max": 5000 }]
+    }
+  }
+}

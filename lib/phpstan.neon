@@ -1,0 +1,7 @@
+parameters:
+    level: 5
+    paths: [src, ../modules]
+    excludePaths: [../modules/*/tests/*]
+    phpVersion: 80102
+    tmpDir: ../build/phpstan
+    treatPhpDocTypesAsCertain: false

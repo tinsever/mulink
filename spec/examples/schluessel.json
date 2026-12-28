@@ -1,0 +1,381 @@
+{
+    "title": "Schlüssel der Beispiele",
+    "warning": "TESTMATERIAL. Diese geheimen Schlüssel sind öffentlich. Verwende sie niemals für einen echten Staat.",
+    "note": "seedHex ist der geheime Schlüssel nach RFC 8032 (32 Byte). Alle anderen Beispiele sind damit unterschrieben.",
+    "states": {
+        "navaria.example": {
+            "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+            "name": "Navaria",
+            "fingerprint": "2180 8101 9208 7753 9585 3882",
+            "root": {
+                "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#root",
+                "seedHex": "9626588e1adb46cba53ecd0564356dcb5ab1683cfbcd4e946453925b1e1d596a",
+                "publicHex": "ec5a1178f51c2ab217fa15f5e2277d4386397ab92ab5b9164b79eecff5076a4c",
+                "public": "7FoRePUcKrIX-hX14id9Q4Y5erkqtbkWS3nuz_UHakw"
+            },
+            "k1": {
+                "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                "seedHex": "5abe350a850386146c873d67b5b2dd8fc169ae43f62f9eacc73b4b70a3440e73",
+                "publicHex": "aaa569828dd356e0503a94c27661b451fbf1a95b89f5e84414a50b3e6006d1f9",
+                "public": "qqVpgo3TVuBQOpTCdmG0UfvxqVuJ9ehEFKULPmAG0fk"
+            },
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiN0ZvUmVQVWNLcklYLWhYMTRpZDlRNFk1ZXJrcXRia1dTM251el9VSGFrdyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoicXFWcGdvM1RWdUJRT3BUQ2RtRzBVZnZ4cVZ1SjllaEVGS1VMUG1BRzBmayIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoifV19.jZD-Ky6ld5-YNJGTAWVblEgMGnHsRdej8BfrODFewfJ85kVbO7WJxNQ7KHWnalXzGzSuLn3r7cBqf-hUxXzQAg"
+            ],
+            "profile": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXByb2ZpbGUrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3IiwicmV2aXNpb24iOjEsInRpbWUiOiIyMDI3LTAxLTAxVDAwOjAwOjAwWiIsInN0YXR1cyI6ImFjdGl2ZSIsImFkZHJlc3MiOiJuYXZhcmlhLmV4YW1wbGUiLCJuYW1lIjoiTmF2YXJpYSIsImRlc2NyaXB0aW9uIjoiUmVwdWJsaWsgYW4gZGVyIEvDvHN0ZS4iLCJsYW5ndWFnZSI6ImRlIiwiZW5kcG9pbnRzIjp7ImluYm94IjoiaHR0cHM6Ly9uYXZhcmlhLmV4YW1wbGUvbXVsaW5rL2luYm94IiwiZW50aXRpZXMiOiJodHRwczovL25hdmFyaWEuZXhhbXBsZS9tdWxpbmsvZW50aXRpZXMiLCJldmVudHMiOiJodHRwczovL25hdmFyaWEuZXhhbXBsZS9tdWxpbmsvZXZlbnRzIiwic3RhdHVzIjoiaHR0cHM6Ly9uYXZhcmlhLmV4YW1wbGUvbXVsaW5rL3N0YXR1cyIsInNlcnZpY2VzIjoiaHR0cHM6Ly9uYXZhcmlhLmV4YW1wbGUvbXVsaW5rL3NlcnZpY2VzIiwicmVnaXN0ZXJzIjoiaHR0cHM6Ly9uYXZhcmlhLmV4YW1wbGUvbXVsaW5rL3JlZ2lzdGVycyIsImRlZmluaXRpb25zIjoiaHR0cHM6Ly9uYXZhcmlhLmV4YW1wbGUvbXVsaW5rL2RlZmluaXRpb25zIiwiYXV0aG9yaXplIjoiaHR0cHM6Ly9uYXZhcmlhLmV4YW1wbGUvbXVsaW5rL2F1dGhvcml6ZSIsInRva2VuIjoiaHR0cHM6Ly9uYXZhcmlhLmV4YW1wbGUvbXVsaW5rL3Rva2VuIiwiandrcyI6Imh0dHBzOi8vbmF2YXJpYS5leGFtcGxlL211bGluay9qd2tzIn0sImNhcGFiaWxpdGllcyI6W3siaWQiOiJtYWlsIiwidmVyc2lvbnMiOlsxXX0seyJpZCI6ImV2ZW50cyIsInZlcnNpb25zIjpbMV19LHsiaWQiOiJjcmVkZW50aWFscyIsInZlcnNpb25zIjpbMV19LHsiaWQiOiJsb2dpbiIsInZlcnNpb25zIjpbMV19LHsiaWQiOiJjYXNlcy5nZW5lcmljIiwidmVyc2lvbnMiOlsxXX0seyJpZCI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9ucyI6WzFdLCJ0aXRsZSI6IlZpc3VtIn0seyJpZCI6InRyZWF0eSIsInZlcnNpb25zIjpbMV0sInRpdGxlIjoiVmVydHJhZyJ9LHsiaWQiOiJzZWN1cml0aWVzLm9yZGVyIiwidmVyc2lvbnMiOlsxXSwidGl0bGUiOiJXZXJ0cGFwaWVyYXVmdHJhZyJ9XSwibGltaXRzIjp7Im1heE1lc3NhZ2VCeXRlcyI6NDE5NDMwNH0sInBlZXJzIjpbXSwia2V5TG9nIjpbImV5SmhiR2NpT2lKRlpFUlRRU0lzSW10cFpDSTZJbTF1WDJ0cmRtRmtaR050WTJ0MWRHZDNOWGRqY1RaNE5qUjJaRFUyTTJSc2FuRTNJM0p2YjNRaUxDSjBlWEFpT2lKdGRXeHBibXN0YTJWNWN5dHFkM01pZlEuZXlKdGRXeHBibXNpT2lJeExqQWlMQ0p6ZEdGMFpTSTZJbTF1WDJ0cmRtRmtaR050WTJ0MWRHZDNOWGRqY1RaNE5qUjJaRFUyTTJSc2FuRTNJaXdpYzJWeElqb3dMQ0owYVcxbElqb2lNakF5Tnkwd01TMHdNVlF3TURvd01Eb3dNRm9pTENKd2NtVjJJanB1ZFd4c0xDSnliMjkwSWpvaU4wWnZVbVZRVldOTGNrbFlMV2hZTVRScFpEbFJORmsxWlhKcmNYUmlhMWRUTTI1MWVsOVZTR0ZyZHlJc0ltdGxlWE1pT2x0N0ltdHBaQ0k2SW1zeElpd2ljSFZpYkdsaklqb2ljWEZXY0dkdk0xUldkVUpSVDNCVVEyUnRSekJWWm5aNGNWWjFTamxsYUVWR1MxVk1VRzFCUnpCbWF5SXNJbk4wWVhSMWN5STZJbUZqZEdsMlpTSXNJbk5wYm1ObElqb2lNakF5Tnkwd01TMHdNVlF3TURvd01Eb3dNRm9pZlYxOS5qWkQtS3k2bGQ1LVlOSkdUQVdWYmxFZ01HbkhzUmRlajhCZnJPREZld2ZKODVrVmJPN1dKeE5RN0tIV25hbFh6R3pTdUxuM3I3Y0JxZi1oVXhYelFBZyJdLCJjb2xvciI6IiMxZjVmOGIifQ.-f-LS4zcx4PCp8Co25KqEf_1iEFpFB_jhTfDh_DuzhKjIxTBih9i5R9qLi5KLNdzKWyiuUFqcgm8hThsCdHOBA",
+            "decoded": {
+                "header": {
+                    "alg": "EdDSA",
+                    "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                    "typ": "mulink-profile+jws"
+                },
+                "payload": {
+                    "mulink": "1.0",
+                    "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                    "revision": 1,
+                    "time": "2027-01-01T00:00:00Z",
+                    "status": "active",
+                    "address": "navaria.example",
+                    "name": "Navaria",
+                    "description": "Republik an der Küste.",
+                    "language": "de",
+                    "endpoints": {
+                        "inbox": "https://navaria.example/mulink/inbox",
+                        "entities": "https://navaria.example/mulink/entities",
+                        "events": "https://navaria.example/mulink/events",
+                        "status": "https://navaria.example/mulink/status",
+                        "services": "https://navaria.example/mulink/services",
+                        "registers": "https://navaria.example/mulink/registers",
+                        "definitions": "https://navaria.example/mulink/definitions",
+                        "authorize": "https://navaria.example/mulink/authorize",
+                        "token": "https://navaria.example/mulink/token",
+                        "jwks": "https://navaria.example/mulink/jwks"
+                    },
+                    "capabilities": [
+                        {
+                            "id": "mail",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "events",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "credentials",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "login",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "cases.generic",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "visa.application",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Visum"
+                        },
+                        {
+                            "id": "treaty",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Vertrag"
+                        },
+                        {
+                            "id": "securities.order",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Wertpapierauftrag"
+                        }
+                    ],
+                    "limits": {
+                        "maxMessageBytes": 4194304
+                    },
+                    "peers": [],
+                    "keyLog": [
+                        "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiN0ZvUmVQVWNLcklYLWhYMTRpZDlRNFk1ZXJrcXRia1dTM251el9VSGFrdyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoicXFWcGdvM1RWdUJRT3BUQ2RtRzBVZnZ4cVZ1SjllaEVGS1VMUG1BRzBmayIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoifV19.jZD-Ky6ld5-YNJGTAWVblEgMGnHsRdej8BfrODFewfJ85kVbO7WJxNQ7KHWnalXzGzSuLn3r7cBqf-hUxXzQAg"
+                    ],
+                    "color": "#1f5f8b"
+                }
+            }
+        },
+        "sorben.example": {
+            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+            "name": "Sorben",
+            "fingerprint": "0802 4071 8555 0281 8458 5990",
+            "root": {
+                "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#root",
+                "seedHex": "e90fe5ff400225baebc3930fba34c815b1aed5e7cae8afe6899b53fdb1ea7fb0",
+                "publicHex": "72b401c2cc54fc09a65e6a6a33adc1e4002587297a98161f668cc8227d4b3ae7",
+                "public": "crQBwsxU_AmmXmpqM63B5AAlhyl6mBYfZozIIn1LOuc"
+            },
+            "k1": {
+                "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                "seedHex": "9b20727b5d99716b990da24a2cfe76869e363345a24cbc874ccccdc49b965cf6",
+                "publicHex": "bedfa298f36b8c9635e62b7d0d06922ba62db5a76f88beb38b6e2d778a4524ff",
+                "public": "vt-imPNrjJY15it9DQaSK6YttadviL6zi24td4pFJP8"
+            },
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMlQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiY3JRQndzeFVfQW1tWG1wcU02M0I1QUFsaHlsNm1CWWZab3pJSW4xTE91YyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoidnQtaW1QTnJqSlkxNWl0OURRYVNLNll0dGFkdmlMNnppMjR0ZDRwRkpQOCIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMlQwMDowMDowMFoifV19.mri4qOK5SIZTT_HpWIU06hFdByR-uJ_324CWySu2m3Upqy4pbLCRYoaHpl6thex2tOonMmGzvq0mDgA7L9EmCg"
+            ],
+            "profile": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXByb2ZpbGUrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwicmV2aXNpb24iOjEsInRpbWUiOiIyMDI3LTAxLTAyVDAwOjAwOjAwWiIsInN0YXR1cyI6ImFjdGl2ZSIsImFkZHJlc3MiOiJzb3JiZW4uZXhhbXBsZSIsIm5hbWUiOiJTb3JiZW4iLCJkZXNjcmlwdGlvbiI6IkvDtm5pZ3JlaWNoIGltIEhvY2hsYW5kLiIsImxhbmd1YWdlIjoiZGUiLCJlbmRwb2ludHMiOnsiaW5ib3giOiJodHRwczovL3NvcmJlbi5leGFtcGxlL211bGluay9pbmJveCIsImVudGl0aWVzIjoiaHR0cHM6Ly9zb3JiZW4uZXhhbXBsZS9tdWxpbmsvZW50aXRpZXMiLCJldmVudHMiOiJodHRwczovL3NvcmJlbi5leGFtcGxlL211bGluay9ldmVudHMiLCJzdGF0dXMiOiJodHRwczovL3NvcmJlbi5leGFtcGxlL211bGluay9zdGF0dXMiLCJzZXJ2aWNlcyI6Imh0dHBzOi8vc29yYmVuLmV4YW1wbGUvbXVsaW5rL3NlcnZpY2VzIiwicmVnaXN0ZXJzIjoiaHR0cHM6Ly9zb3JiZW4uZXhhbXBsZS9tdWxpbmsvcmVnaXN0ZXJzIiwiZGVmaW5pdGlvbnMiOiJodHRwczovL3NvcmJlbi5leGFtcGxlL211bGluay9kZWZpbml0aW9ucyIsImF1dGhvcml6ZSI6Imh0dHBzOi8vc29yYmVuLmV4YW1wbGUvbXVsaW5rL2F1dGhvcml6ZSIsInRva2VuIjoiaHR0cHM6Ly9zb3JiZW4uZXhhbXBsZS9tdWxpbmsvdG9rZW4iLCJqd2tzIjoiaHR0cHM6Ly9zb3JiZW4uZXhhbXBsZS9tdWxpbmsvandrcyJ9LCJjYXBhYmlsaXRpZXMiOlt7ImlkIjoibWFpbCIsInZlcnNpb25zIjpbMV19LHsiaWQiOiJldmVudHMiLCJ2ZXJzaW9ucyI6WzFdfSx7ImlkIjoiY3JlZGVudGlhbHMiLCJ2ZXJzaW9ucyI6WzFdfSx7ImlkIjoibG9naW4iLCJ2ZXJzaW9ucyI6WzFdfSx7ImlkIjoiY2FzZXMuZ2VuZXJpYyIsInZlcnNpb25zIjpbMV19LHsiaWQiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbnMiOlsxXSwidGl0bGUiOiJWaXN1bSJ9LHsiaWQiOiJ0cmVhdHkiLCJ2ZXJzaW9ucyI6WzFdLCJ0aXRsZSI6IlZlcnRyYWcifSx7ImlkIjoic2VjdXJpdGllcy5vcmRlciIsInZlcnNpb25zIjpbMV0sInRpdGxlIjoiV2VydHBhcGllcmF1ZnRyYWcifV0sImxpbWl0cyI6eyJtYXhNZXNzYWdlQnl0ZXMiOjQxOTQzMDR9LCJwZWVycyI6W10sImtleUxvZyI6WyJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STNKdmIzUWlMQ0owZVhBaU9pSnRkV3hwYm1zdGEyVjVjeXRxZDNNaWZRLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKemRHRjBaU0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4SWl3aWMyVnhJam93TENKMGFXMWxJam9pTWpBeU55MHdNUzB3TWxRd01Eb3dNRG93TUZvaUxDSndjbVYySWpwdWRXeHNMQ0p5YjI5MElqb2lZM0pSUW5kemVGVmZRVzF0V0cxd2NVMDJNMEkxUVVGc2FIbHNObTFDV1daYWIzcEpTVzR4VEU5MVl5SXNJbXRsZVhNaU9sdDdJbXRwWkNJNkltc3hJaXdpY0hWaWJHbGpJam9pZG5RdGFXMVFUbkpxU2xreE5XbDBPVVJSWVZOTE5sbDBkR0ZrZG1sTU5ucHBNalIwWkRSd1JrcFFPQ0lzSW5OMFlYUjFjeUk2SW1GamRHbDJaU0lzSW5OcGJtTmxJam9pTWpBeU55MHdNUzB3TWxRd01Eb3dNRG93TUZvaWZWMTkubXJpNHFPSzVTSVpUVF9IcFdJVTA2aEZkQnlSLXVKXzMyNENXeVN1Mm0zVXBxeTRwYkxDUllvYUhwbDZ0aGV4MnRPb25NbUd6dnEwbURnQTdMOUVtQ2ciXSwiY29sb3IiOiIjN2EzYjJlIn0.G8EyH1vEm88WZy9zUotkMGsuAwQu-fOjT9gEdJS_CrUhJEXTRbkqFY9cO5piQfLXmgoddS4XPv352DF4-0SwBA",
+            "decoded": {
+                "header": {
+                    "alg": "EdDSA",
+                    "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                    "typ": "mulink-profile+jws"
+                },
+                "payload": {
+                    "mulink": "1.0",
+                    "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                    "revision": 1,
+                    "time": "2027-01-02T00:00:00Z",
+                    "status": "active",
+                    "address": "sorben.example",
+                    "name": "Sorben",
+                    "description": "Königreich im Hochland.",
+                    "language": "de",
+                    "endpoints": {
+                        "inbox": "https://sorben.example/mulink/inbox",
+                        "entities": "https://sorben.example/mulink/entities",
+                        "events": "https://sorben.example/mulink/events",
+                        "status": "https://sorben.example/mulink/status",
+                        "services": "https://sorben.example/mulink/services",
+                        "registers": "https://sorben.example/mulink/registers",
+                        "definitions": "https://sorben.example/mulink/definitions",
+                        "authorize": "https://sorben.example/mulink/authorize",
+                        "token": "https://sorben.example/mulink/token",
+                        "jwks": "https://sorben.example/mulink/jwks"
+                    },
+                    "capabilities": [
+                        {
+                            "id": "mail",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "events",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "credentials",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "login",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "cases.generic",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "visa.application",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Visum"
+                        },
+                        {
+                            "id": "treaty",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Vertrag"
+                        },
+                        {
+                            "id": "securities.order",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Wertpapierauftrag"
+                        }
+                    ],
+                    "limits": {
+                        "maxMessageBytes": 4194304
+                    },
+                    "peers": [],
+                    "keyLog": [
+                        "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMlQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiY3JRQndzeFVfQW1tWG1wcU02M0I1QUFsaHlsNm1CWWZab3pJSW4xTE91YyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoidnQtaW1QTnJqSlkxNWl0OURRYVNLNll0dGFkdmlMNnppMjR0ZDRwRkpQOCIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMlQwMDowMDowMFoifV19.mri4qOK5SIZTT_HpWIU06hFdByR-uJ_324CWySu2m3Upqy4pbLCRYoaHpl6thex2tOonMmGzvq0mDgA7L9EmCg"
+                    ],
+                    "color": "#7a3b2e"
+                }
+            }
+        },
+        "delmara.example": {
+            "id": "mn_e4kmadqdwontao7ynittfosqeqrars5j",
+            "name": "Delmara",
+            "fingerprint": "5416 6246 4121 2281 2912 4680",
+            "root": {
+                "kid": "mn_e4kmadqdwontao7ynittfosqeqrars5j#root",
+                "seedHex": "35bdef8710f6d12d8f2f44c500b0885da8bc2fe0cc4ff4c71b2e6aa43075ac71",
+                "publicHex": "e3f169f71be6c31e707cdacc0abdffe7f344a2716d39e739a64dd80fa0a01f07",
+                "public": "4_Fp9xvmwx5wfNrMCr3_5_NEonFtOec5pk3YD6CgHwc"
+            },
+            "k1": {
+                "kid": "mn_e4kmadqdwontao7ynittfosqeqrars5j#k1",
+                "seedHex": "ae53600aba4e5c67de3245ebd4f77b8b287090c746a816e360908a6fae058fdd",
+                "publicHex": "33272d339f341ccc6664ce7ba7f9e890713e2a7522cd98c83cd0efeaf7391df8",
+                "public": "MyctM580HMxmZM57p_nokHE-KnUizZjIPNDv6vc5Hfg"
+            },
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2U0a21hZHFkd29udGFvN3luaXR0Zm9zcWVxcmFyczVqI3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2U0a21hZHFkd29udGFvN3luaXR0Zm9zcWVxcmFyczVqIiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wM1QwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiNF9GcDl4dm13eDV3Zk5yTUNyM181X05Fb25GdE9lYzVwazNZRDZDZ0h3YyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoiTXljdE01ODBITXhtWk01N3Bfbm9rSEUtS25VaXpaaklQTkR2NnZjNUhmZyIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wM1QwMDowMDowMFoifV19.thB9oF-h6s6UlKUakVaeQtW9zhw6AnwWGZ_u6jJopHjlRG6bm13CiQfJN3CKoKrikA3sDo2uOhWQmvtKDneUCw"
+            ],
+            "profile": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2U0a21hZHFkd29udGFvN3luaXR0Zm9zcWVxcmFyczVqI2sxIiwidHlwIjoibXVsaW5rLXByb2ZpbGUrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6Im1uX2U0a21hZHFkd29udGFvN3luaXR0Zm9zcWVxcmFyczVqIiwicmV2aXNpb24iOjEsInRpbWUiOiIyMDI3LTAxLTAzVDAwOjAwOjAwWiIsInN0YXR1cyI6ImFjdGl2ZSIsImFkZHJlc3MiOiJkZWxtYXJhLmV4YW1wbGUiLCJuYW1lIjoiRGVsbWFyYSIsImRlc2NyaXB0aW9uIjoiSW5zZWxzdGFhdCBvaG5lIFZlcmJpbmR1bmcgenUgU29yYmVuLiIsImxhbmd1YWdlIjoiZGUiLCJlbmRwb2ludHMiOnsiaW5ib3giOiJodHRwczovL2RlbG1hcmEuZXhhbXBsZS9tdWxpbmsvaW5ib3giLCJlbnRpdGllcyI6Imh0dHBzOi8vZGVsbWFyYS5leGFtcGxlL211bGluay9lbnRpdGllcyIsImV2ZW50cyI6Imh0dHBzOi8vZGVsbWFyYS5leGFtcGxlL211bGluay9ldmVudHMiLCJzdGF0dXMiOiJodHRwczovL2RlbG1hcmEuZXhhbXBsZS9tdWxpbmsvc3RhdHVzIiwic2VydmljZXMiOiJodHRwczovL2RlbG1hcmEuZXhhbXBsZS9tdWxpbmsvc2VydmljZXMiLCJyZWdpc3RlcnMiOiJodHRwczovL2RlbG1hcmEuZXhhbXBsZS9tdWxpbmsvcmVnaXN0ZXJzIiwiZGVmaW5pdGlvbnMiOiJodHRwczovL2RlbG1hcmEuZXhhbXBsZS9tdWxpbmsvZGVmaW5pdGlvbnMiLCJhdXRob3JpemUiOiJodHRwczovL2RlbG1hcmEuZXhhbXBsZS9tdWxpbmsvYXV0aG9yaXplIiwidG9rZW4iOiJodHRwczovL2RlbG1hcmEuZXhhbXBsZS9tdWxpbmsvdG9rZW4iLCJqd2tzIjoiaHR0cHM6Ly9kZWxtYXJhLmV4YW1wbGUvbXVsaW5rL2p3a3MifSwiY2FwYWJpbGl0aWVzIjpbeyJpZCI6Im1haWwiLCJ2ZXJzaW9ucyI6WzFdfSx7ImlkIjoiZXZlbnRzIiwidmVyc2lvbnMiOlsxXX0seyJpZCI6ImNyZWRlbnRpYWxzIiwidmVyc2lvbnMiOlsxXX0seyJpZCI6ImxvZ2luIiwidmVyc2lvbnMiOlsxXX0seyJpZCI6ImNhc2VzLmdlbmVyaWMiLCJ2ZXJzaW9ucyI6WzFdfSx7ImlkIjoidmlzYS5hcHBsaWNhdGlvbiIsInZlcnNpb25zIjpbMV0sInRpdGxlIjoiVmlzdW0ifSx7ImlkIjoidHJlYXR5IiwidmVyc2lvbnMiOlsxXSwidGl0bGUiOiJWZXJ0cmFnIn0seyJpZCI6InNlY3VyaXRpZXMub3JkZXIiLCJ2ZXJzaW9ucyI6WzFdLCJ0aXRsZSI6IldlcnRwYXBpZXJhdWZ0cmFnIn1dLCJsaW1pdHMiOnsibWF4TWVzc2FnZUJ5dGVzIjo0MTk0MzA0fSwicGVlcnMiOltdLCJrZXlMb2ciOlsiZXlKaGJHY2lPaUpGWkVSVFFTSXNJbXRwWkNJNkltMXVYMlUwYTIxaFpIRmtkMjl1ZEdGdk4zbHVhWFIwWm05emNXVnhjbUZ5Y3pWcUkzSnZiM1FpTENKMGVYQWlPaUp0ZFd4cGJtc3RhMlY1Y3l0cWQzTWlmUS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSnpkR0YwWlNJNkltMXVYMlUwYTIxaFpIRmtkMjl1ZEdGdk4zbHVhWFIwWm05emNXVnhjbUZ5Y3pWcUlpd2ljMlZ4SWpvd0xDSjBhVzFsSWpvaU1qQXlOeTB3TVMwd00xUXdNRG93TURvd01Gb2lMQ0p3Y21WMklqcHVkV3hzTENKeWIyOTBJam9pTkY5R2NEbDRkbTEzZURWM1prNXlUVU55TTE4MVgwNUZiMjVHZEU5bFl6Vndhek5aUkRaRFowaDNZeUlzSW10bGVYTWlPbHQ3SW10cFpDSTZJbXN4SWl3aWNIVmliR2xqSWpvaVRYbGpkRTAxT0RCSVRYaHRXazAxTjNCZmJtOXJTRVV0UzI1VmFYcGFha2xRVGtSMk5uWmpOVWhtWnlJc0luTjBZWFIxY3lJNkltRmpkR2wyWlNJc0luTnBibU5sSWpvaU1qQXlOeTB3TVMwd00xUXdNRG93TURvd01Gb2lmVjE5LnRoQjlvRi1oNnM2VWxLVWFrVmFlUXRXOXpodzZBbndXR1pfdTZqSm9wSGpsUkc2Ym0xM0NpUWZKTjNDS29LcmlrQTNzRG8ydU9oV1FtdnRLRG5lVUN3Il0sImNvbG9yIjoiIzNmN2Q0ZiJ9.-pr5K_ZIovn7eYcqm1UxMimIbEMZZrj6CZ4zj99l5cnE259sn9WZ-zIwfBsKwX-twmIK5hVMFehzlDNO6JmlBQ",
+            "decoded": {
+                "header": {
+                    "alg": "EdDSA",
+                    "kid": "mn_e4kmadqdwontao7ynittfosqeqrars5j#k1",
+                    "typ": "mulink-profile+jws"
+                },
+                "payload": {
+                    "mulink": "1.0",
+                    "id": "mn_e4kmadqdwontao7ynittfosqeqrars5j",
+                    "revision": 1,
+                    "time": "2027-01-03T00:00:00Z",
+                    "status": "active",
+                    "address": "delmara.example",
+                    "name": "Delmara",
+                    "description": "Inselstaat ohne Verbindung zu Sorben.",
+                    "language": "de",
+                    "endpoints": {
+                        "inbox": "https://delmara.example/mulink/inbox",
+                        "entities": "https://delmara.example/mulink/entities",
+                        "events": "https://delmara.example/mulink/events",
+                        "status": "https://delmara.example/mulink/status",
+                        "services": "https://delmara.example/mulink/services",
+                        "registers": "https://delmara.example/mulink/registers",
+                        "definitions": "https://delmara.example/mulink/definitions",
+                        "authorize": "https://delmara.example/mulink/authorize",
+                        "token": "https://delmara.example/mulink/token",
+                        "jwks": "https://delmara.example/mulink/jwks"
+                    },
+                    "capabilities": [
+                        {
+                            "id": "mail",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "events",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "credentials",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "login",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "cases.generic",
+                            "versions": [
+                                1
+                            ]
+                        },
+                        {
+                            "id": "visa.application",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Visum"
+                        },
+                        {
+                            "id": "treaty",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Vertrag"
+                        },
+                        {
+                            "id": "securities.order",
+                            "versions": [
+                                1
+                            ],
+                            "title": "Wertpapierauftrag"
+                        }
+                    ],
+                    "limits": {
+                        "maxMessageBytes": 4194304
+                    },
+                    "peers": [],
+                    "keyLog": [
+                        "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2U0a21hZHFkd29udGFvN3luaXR0Zm9zcWVxcmFyczVqI3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2U0a21hZHFkd29udGFvN3luaXR0Zm9zcWVxcmFyczVqIiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wM1QwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiNF9GcDl4dm13eDV3Zk5yTUNyM181X05Fb25GdE9lYzVwazNZRDZDZ0h3YyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoiTXljdE01ODBITXhtWk01N3Bfbm9rSEUtS25VaXpaaklQTkR2NnZjNUhmZyIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wM1QwMDowMDowMFoifV19.thB9oF-h6s6UlKUakVaeQtW9zhw6AnwWGZ_u6jJopHjlRG6bm13CiQfJN3CKoKrikA3sDo2uOhWQmvtKDneUCw"
+                    ],
+                    "color": "#3f7d4f"
+                }
+            }
+        }
+    },
+    "entities": [
+        {
+            "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+            "name": "Clara Degen",
+            "address": "clara.degen@navaria.example",
+            "kind": "person"
+        },
+        {
+            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+            "name": "Milan Horn",
+            "address": "milan.horn@sorben.example",
+            "kind": "person"
+        },
+        {
+            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+            "name": "Einwanderungsamt",
+            "address": "einwanderungsamt@sorben.example",
+            "kind": "institution"
+        },
+        {
+            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.jhppjsm4hbd3ogq2",
+            "name": "Börse Neustadt",
+            "address": "boerse@sorben.example",
+            "kind": "institution"
+        },
+        {
+            "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.state",
+            "name": "Navaria",
+            "address": "staat@navaria.example",
+            "kind": "state"
+        },
+        {
+            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.state",
+            "name": "Sorben",
+            "address": "staat@sorben.example",
+            "kind": "state"
+        }
+    ]
+}

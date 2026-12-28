@@ -1,0 +1,94 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "licence.application",
+  "version": 1,
+  "title": "Genehmigung",
+  "description": "Eine Figur, ein Unternehmen oder eine Einrichtung beantragt eine Erlaubnis, etwa ein Gewerbe oder eine Landeerlaubnis.",
+  "category": "administration",
+  "subject": "subject",
+  "roles": {
+    "applicant": { "title": "Antragsteller", "kinds": ["person", "company", "institution", "organization", "state"] },
+    "authority": { "title": "Genehmigungsbehörde", "kinds": ["institution", "state"] }
+  },
+  "opener": "applicant",
+  "host": "authority",
+  "states": {
+    "submitted": { "title": "Eingereicht", "tone": "info" },
+    "question": { "title": "Rückfrage", "tone": "warning" },
+    "granted": { "title": "Genehmigt", "tone": "success" },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "revoked": { "title": "Widerrufen", "tone": "danger", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Genehmigung beantragen",
+      "to": "submitted",
+      "fields": [
+        { "name": "subject", "type": "text", "title": "Gegenstand", "required": true, "max": 200 },
+        { "name": "details", "type": "longtext", "title": "Beschreibung", "required": true, "max": 20000 },
+        { "name": "from", "type": "date", "title": "Gewünschter Beginn" },
+        { "name": "documents", "type": "files", "title": "Unterlagen" }
+      ]
+    },
+    "ask": {
+      "title": "Rückfrage stellen",
+      "by": ["authority"],
+      "from": ["submitted"],
+      "to": "question",
+      "fields": [{ "name": "question", "type": "longtext", "title": "Frage", "required": true, "max": 5000 }]
+    },
+    "answer": {
+      "title": "Rückfrage beantworten",
+      "by": ["applicant"],
+      "from": ["question"],
+      "to": "submitted",
+      "fields": [{ "name": "answer", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 }, { "name": "documents", "type": "files", "title": "Unterlagen" }]
+    },
+    "grant": {
+      "title": "Genehmigung erteilen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "granted",
+      "style": "primary",
+      "fields": [
+        { "name": "number", "type": "text", "title": "Aktenzeichen", "max": 40 },
+        { "name": "validFrom", "type": "date", "title": "Gültig ab", "required": true },
+        { "name": "validUntil", "type": "date", "title": "Gültig bis" },
+        { "name": "conditions", "type": "longtext", "title": "Auflagen", "max": 5000 }
+      ],
+      "issues": {
+        "kind": "licence",
+        "title": "Genehmigung",
+        "subject": "applicant",
+        "validFrom": "validFrom",
+        "validUntil": "validUntil",
+        "claims": ["subject", "number", "conditions"]
+      }
+    },
+    "refuse": {
+      "title": "Antrag ablehnen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["applicant"],
+      "from": ["submitted", "question"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "revoke": {
+      "title": "Genehmigung widerrufen",
+      "by": ["authority"],
+      "from": ["granted"],
+      "to": "revoked",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }],
+      "credentialStatus": "revoked"
+    }
+  }
+}

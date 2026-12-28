@@ -1,0 +1,50 @@
+"""Abnahmefall 1: Verbindung ohne Zentrale, Visum, Entscheidung, Widerruf."""
+# ---------------------------------------------------------------------------------------------------------------------
+title("1. Verbindung ohne Zentrale, Visum, Entscheidung, Widerruf")
+verbinden(forum_chef, brau_chef, "Freistaat Brauland", "Republik Valdoria")
+verbinden(tal_chef, forum_chef, "Republik Valdoria", "Talmark")
+verbinden(tal_chef, brau_chef, "Freistaat Brauland", "Talmark")
+
+page = brau_chef.sende("behoerden/neu", "Anlegen", {"name": "Fremdenamt", "description": "Entscheidet über Visa."})
+page = brau_chef.sende(page, "Vollmacht erteilen", {"holder": "otto.brink@sta-a.test", "title": "Leiter der Visastelle", "scopes[]": ["*"]})
+ok("Brauland besetzt sein Fremdenamt", zeigt(page, "Otto Brink", "Leiter der Visastelle"), fehler(page))
+page = mia.sende("vorgaenge/neu/visa.application", "Absenden", {"party_authority": "fremdenamt@sta-a.test", "purpose": "Besuch der Braumesse", "arrival": "2027-03-01", "departure": "2027-03-09"})
+ok("Clara beantragt im Forum ein Visum", zeigt(page, "Besuch der Braumesse", "Eingereicht"), fehler(page))
+visum = nummer(page)
+page = hopfen.sende("vorgaenge/" + visum, "Rückfrage stellen", {"question": "Wo übernachten Sie?"})
+ok("Brauland fragt nach", zeigt(page, "Wo übernachten Sie?"), fehler(page))
+abgeglichen(visum, mia, hopfen)
+page = mia.sende("vorgaenge/" + visum, "Rückfrage beantworten", {"answer": "Im Gasthof zum Fass."})
+# Entscheidet Brauland, bevor die Antwort da ist, gilt die Entscheidung, und Claras Antwort kommt zu spät.
+warte(lambda: zeigt(hopfen.seite("vorgaenge/" + visum), "Im Gasthof zum Fass."))
+page = hopfen.sende("vorgaenge/" + visum, "Visum erteilen", {"validFrom": "2027-03-01", "validUntil": "2027-03-31"})
+ok("Brauland erteilt das Visum", zeigt(page, "Erteilt", "Im Gasthof zum Fass."), fehler(page))
+abgeglichen(visum, mia, hopfen)
+page = mia.seite("vorgaenge/" + visum)
+ok("Clara sieht die Entscheidung", zeigt(page, "Erteilt"), fehler(page))
+page = mia.get(verweis(mia.seite("nachweise"), r"nachweise/[0-9a-zA-Z_.-]{16,}"))
+code = html.unescape(re.search(r"<textarea[^>]*>\s*([^<]{100,})</textarea>", mia.get(verweis_mit_text(page, "Vorzeigen")).text if "Vorzeigen" in page.plain() and "<textarea" not in page.text else page.text).group(1)).strip()
+page = tanne.sende("nachweise/pruefen", "Prüfen", {"code": code})
+ok("ein dritter Staat prüft das Visum", zeigt(page, "Echt und gültig"), fehler(page))
+page = hopfen.sende("vorgaenge/" + visum, "Visum widerrufen", {"reason": "Die Messe fällt aus."})
+ok("Brauland widerruft später", zeigt(page, "Widerrufen", "Die Messe fällt aus."), fehler(page))
+abgeglichen(visum, mia, hopfen)
+page = mia.seite("vorgaenge/" + visum)
+ok("der Widerruf ist im Forum", zeigt(page, "Widerrufen", "Die Messe fällt aus."), fehler(page))
+page = tanne.sende("nachweise/pruefen", "Prüfen", {"code": code})
+ok("der dritte Staat erfährt den Widerruf", zeigt(page, "Echt, aber nicht gültig"), fehler(page))
+
+# Clara und Nora gehören demselben Konto. Das darf außerhalb des Forums niemand sehen können.
+mia.handelt_als("Nora Feld")
+page = mia.sende("post/neu", "Absenden", {"to": "nils.ahorn@sta-b.test", "subject": "Grüße aus Valdoria", "text": "Hier schreibt Nora."})
+ok("Nora schreibt nach Talmark", zeigt(page, "Die Post ist abgeschickt"), fehler(page))
+mia.handelt_als("Clara Voss")
+offen = klartext(json.dumps(mitschnitt()["seen"]))
+ok("der Mitschnitt ist lesbar", "Besuch der Braumesse" in offen and "Hier schreibt Nora." in offen)
+verrat = r"\bMia\b|mia@|account_?id|accountId|controller"
+ok("keine Nachricht nennt das Konto", re.search(verrat, offen) is None, re.findall(".{60}(?:" + verrat + ").{60}", offen)[:3])
+ok("keine Nachricht nennt beide Figuren zusammen", not [m for m in mitschnitt()["seen"] if "Clara Voss" in klartext(json.dumps(m)) and "Nora Feld" in klartext(json.dumps(m))])
+verzeichnis = [json.loads(klartext(e).split("\n", 1)[1]) for e in forum.guest().get("index.php?mulink-api/valdoria/entities").json()["entities"]]
+paar = [e for e in verzeichnis if e["name"] in ("Clara Voss", "Nora Feld")]
+verschieden = {k for k in paar[0] if paar[0][k] != paar[1][k]} if len(paar) == 2 else set()
+ok("auch das Verzeichnis verbindet sie nicht", {"id", "name", "address"} <= verschieden and set(paar[0]) <= {"mulink", "id", "state", "address", "kind", "name", "status", "listed", "time", "profile", "offices"}, paar)

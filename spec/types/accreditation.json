@@ -1,0 +1,97 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "accreditation",
+  "version": 1,
+  "title": "Akkreditierung",
+  "description": "Ein Staat entsendet eine Vertretung. Der Gaststaat erteilt sein Einverständnis und akkreditiert die Person nach Vorlage des Beglaubigungsschreibens.",
+  "category": "diplomacy",
+  "roles": {
+    "sender": { "title": "Entsendender Staat", "kinds": ["state", "organization", "institution"] },
+    "envoy": { "title": "Vertreter", "kinds": ["person"] },
+    "receiver": { "title": "Gaststaat", "kinds": ["state", "organization", "institution"] }
+  },
+  "opener": "sender",
+  "host": "receiver",
+  "states": {
+    "requested": { "title": "Einverständnis erbeten", "tone": "info" },
+    "agreed": { "title": "Einverständnis erteilt", "tone": "info" },
+    "accredited": { "title": "Akkreditiert", "tone": "success" },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "recalled": { "title": "Abberufen", "final": true },
+    "expelled": { "title": "Unerwünschte Person", "tone": "danger", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Einverständnis erbitten",
+      "to": "requested",
+      "fields": [
+        {
+          "name": "rank",
+          "type": "choice",
+          "title": "Rang",
+          "required": true,
+          "options": [
+            { "value": "ambassador", "title": "Botschafter" },
+            { "value": "charge", "title": "Geschäftsträger" },
+            { "value": "consul", "title": "Konsul" },
+            { "value": "attache", "title": "Attaché" },
+            { "value": "special", "title": "Sondergesandter" }
+          ]
+        },
+        { "name": "mission", "type": "text", "title": "Vertretung", "required": true, "max": 200, "help": "Zum Beispiel Botschaft in Navaria" },
+        { "name": "curriculum", "type": "longtext", "title": "Angaben zur Person", "max": 20000 }
+      ]
+    },
+    "agree": { "title": "Einverständnis erteilen", "by": ["receiver"], "from": ["requested"], "to": "agreed", "style": "primary" },
+    "refuse": {
+      "title": "Einverständnis verweigern",
+      "by": ["receiver"],
+      "from": ["requested", "agreed"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "max": 5000 }]
+    },
+    "present": {
+      "title": "Beglaubigungsschreiben überreichen",
+      "by": ["envoy", "sender"],
+      "from": ["agreed"],
+      "style": "primary",
+      "fields": [{ "name": "letter", "type": "longtext", "title": "Beglaubigungsschreiben", "required": true, "max": 20000 }]
+    },
+    "accredit": {
+      "title": "Akkreditieren",
+      "by": ["receiver"],
+      "from": ["agreed"],
+      "to": "accredited",
+      "style": "primary",
+      "fields": [{ "name": "validFrom", "type": "date", "title": "Wirksam ab", "required": true }, { "name": "validUntil", "type": "date", "title": "Befristet bis" }],
+      "issues": { "kind": "accreditation", "title": "Akkreditierung", "subject": "envoy", "validFrom": "validFrom", "validUntil": "validUntil", "claims": ["rank", "mission"] }
+    },
+    "withdraw": {
+      "title": "Gesuch zurückziehen",
+      "by": ["sender"],
+      "from": ["requested", "agreed"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "recall": {
+      "title": "Vertreter abberufen",
+      "by": ["sender"],
+      "from": ["accredited"],
+      "to": "recalled",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "max": 5000 }],
+      "credentialStatus": "revoked"
+    },
+    "expel": {
+      "title": "Zur unerwünschten Person erklären",
+      "by": ["receiver"],
+      "from": ["accredited"],
+      "to": "expelled",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }],
+      "credentialStatus": "revoked"
+    }
+  }
+}

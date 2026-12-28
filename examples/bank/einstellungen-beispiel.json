@@ -1,0 +1,20 @@
+{
+    "schnittstelle": "https://merow.example/mulink/api",
+    "zugangsschluessel": "mulink_hier_den_schluessel_eintragen",
+    "webhookGeheimnis": "hier_das_geheimnis_fuer_meldungen_eintragen",
+    "datenbank": "bank.sqlite",
+    "bank": "hafenbank@merow.example",
+    "kuerzel": "HAFE",
+    "waehrungen": {
+        "MER": { "staat": "", "stellen": 2 },
+        "SOK": { "staat": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq", "stellen": 2 }
+    },
+    "limits": {
+        "*": { "MER": "500.00" },
+        "mn_izspmjwf7on7r6ngphovvs6fzua3epbq": { "MER": "2000.00", "SOK": "1000.00" }
+    },
+    "kurse": [
+        { "von": "MER", "nach": "SOK", "kurs": "0.5" },
+        { "von": "SOK", "nach": "MER", "kurs": "1.9" }
+    ]
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "treaty",
+  "version": 1,
+  "title": "Vertrag",
+  "description": "Zwei oder mehr Staaten verhandeln einen Text, unterzeichnen und ratifizieren dieselbe Fassung. Jede Änderung des Textes löscht frühere Zustimmungen.",
+  "category": "diplomacy",
+  "subject": "name",
+  "roles": {
+    "party": { "title": "Vertragspartei", "kinds": ["state", "organization"], "many": true, "min": 2 }
+  },
+  "opener": "party",
+  "host": "opener",
+  "states": {
+    "negotiation": { "title": "In Verhandlung", "tone": "info" },
+    "signature": { "title": "Zur Unterzeichnung", "tone": "info" },
+    "ratification": { "title": "Zur Ratifikation", "tone": "warning" },
+    "in_force": { "title": "In Kraft", "tone": "success" },
+    "rejected": { "title": "Gescheitert", "tone": "danger", "final": true },
+    "terminated": { "title": "Beendet", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Vertrag vorschlagen",
+      "to": "negotiation",
+      "fields": [
+        { "name": "name", "type": "text", "title": "Name des Vertrags", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Vertragstext", "required": true },
+        { "name": "note", "type": "longtext", "title": "Anmerkung zur Fassung", "max": 5000 },
+        { "name": "annexes", "type": "files", "title": "Anlagen" }
+      ]
+    },
+    "revise": {
+      "title": "Neue Fassung vorschlagen",
+      "by": ["party"],
+      "from": ["negotiation", "signature"],
+      "to": "negotiation",
+      "resets": ["agree", "sign"],
+      "clears": ["note"],
+      "fields": [
+        { "name": "name", "type": "text", "title": "Name des Vertrags", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Vertragstext", "required": true },
+        { "name": "note", "type": "longtext", "title": "Anmerkung zur Fassung", "max": 5000 }
+      ]
+    },
+    "comment": {
+      "title": "Anmerkung schreiben",
+      "by": ["party"],
+      "from": ["negotiation", "signature", "ratification", "in_force"],
+      "concurrent": true,
+      "fields": [{ "name": "comment", "type": "longtext", "title": "Anmerkung", "required": true, "max": 10000 }]
+    },
+    "agree": {
+      "title": "Fassung zustimmen",
+      "by": ["party"],
+      "from": ["negotiation"],
+      "to": "signature",
+      "when": "all",
+      "pins": ["name", "text"],
+      "style": "primary"
+    },
+    "sign": {
+      "title": "Unterzeichnen",
+      "by": ["party"],
+      "from": ["signature"],
+      "to": "ratification",
+      "when": "all",
+      "pins": ["name", "text"],
+      "style": "primary",
+      "fields": [{ "name": "place", "type": "text", "title": "Ort der Unterzeichnung", "max": 120 }]
+    },
+    "ratify": {
+      "title": "Ratifikation erklären",
+      "by": ["party"],
+      "from": ["ratification"],
+      "to": "in_force",
+      "when": "all",
+      "pins": ["name", "text"],
+      "style": "primary",
+      "fields": [{ "name": "basis", "type": "text", "title": "Grundlage der Ratifikation", "help": "Zum Beispiel ein Parlamentsbeschluss", "max": 250 }]
+    },
+    "reject": {
+      "title": "Vertrag ablehnen",
+      "by": ["party"],
+      "from": ["negotiation", "signature", "ratification"],
+      "to": "rejected",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "terminate": {
+      "title": "Vertrag kündigen",
+      "by": ["party"],
+      "from": ["in_force"],
+      "to": "terminated",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    }
+  }
+}

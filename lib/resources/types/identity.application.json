@@ -1,0 +1,92 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "identity.application",
+  "version": 1,
+  "title": "Personalausweis",
+  "description": "Eine Figur beantragt einen Personalausweis bei ihrer Meldebehörde.",
+  "category": "administration",
+  "subject": "fullName",
+  "roles": { "applicant": { "title": "Antragsteller", "kinds": ["person"] }, "authority": { "title": "Meldebehörde", "kinds": ["institution", "state"] } },
+  "opener": "applicant",
+  "host": "authority",
+  "states": {
+    "submitted": { "title": "Eingereicht", "tone": "info" },
+    "question": { "title": "Rückfrage", "tone": "warning" },
+    "granted": { "title": "Ausgestellt", "tone": "success" },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "revoked": { "title": "Widerrufen", "tone": "danger", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Personalausweis beantragen",
+      "to": "submitted",
+      "fields": [
+        { "name": "fullName", "type": "text", "title": "Vollständiger Name", "required": true, "max": 120 },
+        { "name": "birthDate", "type": "text", "title": "Geburtsdatum", "max": 60, "help": "Auch nach eigener Zeitrechnung" },
+        { "name": "birthPlace", "type": "text", "title": "Geburtsort", "max": 120 },
+        { "name": "residence", "type": "text", "title": "Wohnort", "max": 160 },
+        { "name": "photo", "type": "files", "title": "Lichtbild" },
+        { "name": "remarks", "type": "longtext", "title": "Bemerkungen", "max": 5000 }
+      ]
+    },
+    "ask": {
+      "title": "Rückfrage stellen",
+      "by": ["authority"],
+      "from": ["submitted"],
+      "to": "question",
+      "fields": [{ "name": "question", "type": "longtext", "title": "Frage", "required": true, "max": 5000 }]
+    },
+    "answer": {
+      "title": "Rückfrage beantworten",
+      "by": ["applicant"],
+      "from": ["question"],
+      "to": "submitted",
+      "fields": [{ "name": "answer", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 }, { "name": "documents", "type": "files", "title": "Unterlagen" }]
+    },
+    "grant": {
+      "title": "Ausweis ausstellen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "granted",
+      "style": "primary",
+      "fields": [
+        { "name": "number", "type": "text", "title": "Ausweisnummer", "required": true, "max": 40 },
+        { "name": "validFrom", "type": "date", "title": "Gültig ab", "required": true },
+        { "name": "validUntil", "type": "date", "title": "Gültig bis", "required": true }
+      ],
+      "issues": {
+        "kind": "identity",
+        "title": "Personalausweis",
+        "subject": "applicant",
+        "validFrom": "validFrom",
+        "validUntil": "validUntil",
+        "claims": ["fullName", "number", "birthDate", "birthPlace", "residence"]
+      }
+    },
+    "refuse": {
+      "title": "Antrag ablehnen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["applicant"],
+      "from": ["submitted", "question"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "revoke": {
+      "title": "Ausweis einziehen",
+      "by": ["authority"],
+      "from": ["granted"],
+      "to": "revoked",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }],
+      "credentialStatus": "revoked"
+    }
+  }
+}

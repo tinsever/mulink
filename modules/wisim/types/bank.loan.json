@@ -1,0 +1,318 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "bank.loan",
+  "version": 1,
+  "title": "Kredit",
+  "description": "Ein Teilnehmer leiht sich Geld bei einer Bank, auch in einem anderen Staat. Die Bank führt das Protokoll und hält jede Zahlung fest. Der Vorgang bleibt offen, bis der Kredit getilgt ist.",
+  "category": "economy",
+  "subject": "purpose",
+  "roles": {
+    "customer": { "title": "Kunde" },
+    "bank": { "title": "Bank", "kinds": ["bank", "institution", "company", "state"] }
+  },
+  "opener": "customer",
+  "host": "bank",
+  "states": {
+    "applied": { "title": "Beantragt", "tone": "info" },
+    "offered": { "title": "Angebot liegt vor", "tone": "info" },
+    "accepted": { "title": "Angenommen, Auszahlung steht aus", "tone": "info" },
+    "active": { "title": "Läuft", "tone": "success" },
+    "overdue": { "title": "Im Verzug", "tone": "warning" },
+    "called": { "title": "Gekündigt", "tone": "danger" },
+    "repaid": { "title": "Getilgt", "tone": "success", "final": true },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "declined": { "title": "Angebot ausgeschlagen", "tone": "neutral", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "tone": "neutral", "final": true },
+    "waived": { "title": "Restschuld erlassen", "tone": "neutral", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Kredit beantragen",
+      "to": "applied",
+      "fields": [
+        { "name": "amount", "type": "money", "title": "Gewünschter Betrag", "required": true },
+        { "name": "purpose", "type": "text", "title": "Wofür", "required": true, "max": 200 },
+        { "name": "installmentsWanted", "type": "integer", "title": "Gewünschte Zahl der Raten", "min": 1, "max": 120 },
+        {
+          "name": "intervalWanted", "type": "choice", "title": "Gewünschter Abstand der Raten",
+          "options": [
+            { "value": "day", "title": "Täglich" },
+            { "value": "week", "title": "Wöchentlich" },
+            { "value": "month", "title": "Monatlich" },
+            { "value": "quarter", "title": "Vierteljährlich" },
+            { "value": "year", "title": "Jährlich" }
+          ]
+        },
+        { "name": "collateralOffered", "type": "longtext", "title": "Angebotene Sicherheiten", "max": 5000 },
+        { "name": "remarks", "type": "longtext", "title": "Bemerkungen", "max": 5000 }
+      ]
+    },
+    "offer": {
+      "title": "Angebot machen",
+      "by": ["bank"],
+      "from": ["applied", "offered"],
+      "to": "offered",
+      "style": "primary",
+      "clears": ["lateFee", "collateral", "terms", "validUntil", "payeeBank", "payeeAccount"],
+      "fields": [
+        { "name": "principal", "type": "money", "title": "Kreditbetrag", "required": true },
+        { "name": "decimals", "type": "integer", "title": "Nachkommastellen der Währung", "help": "Auf so viele Stellen wird gerundet.", "required": true, "min": 0, "max": 4 },
+        { "name": "annualRate", "type": "decimal", "title": "Zins im Jahr in Prozent", "required": true, "min": 0 },
+        { "name": "installments", "type": "integer", "title": "Zahl der Raten", "required": true, "min": 1, "max": 120 },
+        {
+          "name": "interval", "type": "choice", "title": "Abstand der Raten", "required": true, "default": "month",
+          "options": [
+            { "value": "day", "title": "Täglich" },
+            { "value": "week", "title": "Wöchentlich" },
+            { "value": "month", "title": "Monatlich" },
+            { "value": "quarter", "title": "Vierteljährlich" },
+            { "value": "year", "title": "Jährlich" }
+          ]
+        },
+        {
+          "name": "repayment", "type": "choice", "title": "Art der Tilgung", "required": true, "default": "annuity",
+          "options": [
+            { "value": "annuity", "title": "Gleich hohe Raten" },
+            { "value": "linear", "title": "Gleich hohe Tilgung, sinkende Raten" },
+            { "value": "bullet", "title": "Nur Zinsen, Tilgung mit der letzten Rate" }
+          ]
+        },
+        { "name": "firstDue", "type": "date", "title": "Erste Rate am", "required": true },
+        {
+          "name": "extraEffect", "type": "choice", "title": "Eine Sondertilgung", "required": true, "default": "shorter",
+          "options": [
+            { "value": "shorter", "title": "verkürzt die Laufzeit" },
+            { "value": "lower", "title": "senkt die Raten" }
+          ]
+        },
+        { "name": "lateFee", "type": "decimal", "title": "Gebühr je Mahnung", "min": 0 },
+        { "name": "collateral", "type": "longtext", "title": "Sicherheiten", "max": 5000 },
+        { "name": "terms", "type": "longtext", "title": "Weitere Bedingungen", "max": 10000 },
+        { "name": "validUntil", "type": "date", "title": "Angebot gilt bis" },
+        {
+          "name": "schedule", "type": "list", "title": "Tilgungsplan", "required": true, "max": 120,
+          "fields": [
+            { "name": "number", "type": "integer", "title": "Rate", "required": true, "min": 1 },
+            { "name": "due", "type": "date", "title": "Fällig am", "required": true },
+            { "name": "payment", "type": "decimal", "title": "Betrag", "required": true },
+            { "name": "interest", "type": "decimal", "title": "Zinsen", "required": true },
+            { "name": "principal", "type": "decimal", "title": "Tilgung", "required": true },
+            { "name": "balance", "type": "decimal", "title": "Restschuld danach", "required": true }
+          ]
+        },
+        { "name": "totalInterest", "type": "money", "title": "Zinsen insgesamt", "required": true },
+        { "name": "payeeBank", "type": "entity", "title": "Raten an die Bank" },
+        { "name": "payeeAccount", "type": "text", "title": "Raten auf das Konto", "max": 60 }
+      ]
+    },
+    "accept": {
+      "title": "Angebot annehmen",
+      "by": ["customer"],
+      "from": ["offered"],
+      "to": "accepted",
+      "style": "primary",
+      "fields": [
+        { "name": "payoutBank", "type": "entity", "title": "Auszahlung an die Bank" },
+        { "name": "payoutAccount", "type": "text", "title": "Auszahlung auf das Konto", "max": 60 },
+        { "name": "directDebit", "type": "boolean", "title": "Raten automatisch von diesem Konto zahlen" }
+      ]
+    },
+    "decline": {
+      "title": "Angebot ausschlagen",
+      "by": ["customer"],
+      "from": ["offered"],
+      "to": "declined",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["customer"],
+      "from": ["applied"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "refuse": {
+      "title": "Kredit ablehnen",
+      "by": ["bank"],
+      "from": ["applied", "offered", "accepted"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "disburse": {
+      "title": "Kredit auszahlen",
+      "by": ["bank"],
+      "from": ["accepted"],
+      "to": "active",
+      "style": "primary",
+      "fields": [
+        { "name": "disbursedOn", "type": "date", "title": "Ausgezahlt am", "required": true },
+        {
+          "name": "payoutMethod", "type": "choice", "title": "Zahlungsweg", "required": true, "default": "transfer",
+          "options": [
+            { "value": "account", "title": "Konto im Staat der Bank" },
+            { "value": "transfer", "title": "Überweisung" },
+            { "value": "cash", "title": "Bar" },
+            { "value": "other", "title": "Anderer Weg" }
+          ]
+        },
+        { "name": "payoutPayment", "type": "reference", "title": "Überweisung der Auszahlung" },
+        { "name": "payoutNote", "type": "text", "title": "Hinweis zur Auszahlung", "max": 250 },
+        { "name": "firstDue", "type": "date", "title": "Neue erste Rate am", "help": "Nur bei verspäteter Auszahlung, zusammen mit dem neuen Plan." },
+        {
+          "name": "schedule", "type": "list", "title": "Neuer Tilgungsplan", "max": 120,
+          "fields": [
+            { "name": "number", "type": "integer", "title": "Rate", "required": true, "min": 1 },
+            { "name": "due", "type": "date", "title": "Fällig am", "required": true },
+            { "name": "payment", "type": "decimal", "title": "Betrag", "required": true },
+            { "name": "interest", "type": "decimal", "title": "Zinsen", "required": true },
+            { "name": "principal", "type": "decimal", "title": "Tilgung", "required": true },
+            { "name": "balance", "type": "decimal", "title": "Restschuld danach", "required": true }
+          ]
+        }
+      ]
+    },
+    "reportPayment": {
+      "title": "Zahlung melden",
+      "by": ["customer"],
+      "from": ["active", "overdue", "called"],
+      "style": "primary",
+      "clears": ["debitAccount", "payment", "paymentNote", "reason"],
+      "fields": [
+        { "name": "reportedAmount", "type": "money", "title": "Gezahlter Betrag", "required": true },
+        { "name": "paidOn", "type": "date", "title": "Gezahlt am", "required": true },
+        {
+          "name": "method", "type": "choice", "title": "Zahlungsweg", "required": true, "default": "transfer",
+          "options": [
+            { "value": "account", "title": "Vom Konto im Staat der Bank abbuchen" },
+            { "value": "transfer", "title": "Überweisung" },
+            { "value": "cash", "title": "Bar" },
+            { "value": "other", "title": "Anderer Weg" }
+          ]
+        },
+        { "name": "debitAccount", "type": "text", "title": "Abzubuchen vom Konto", "max": 60 },
+        { "name": "payment", "type": "reference", "title": "Überweisung" },
+        { "name": "paymentNote", "type": "text", "title": "Hinweis zur Zahlung", "max": 250 }
+      ]
+    },
+    "rejectReport": {
+      "title": "Zahlung nicht gefunden",
+      "by": ["bank"],
+      "from": ["active", "overdue", "called"],
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 2000 }]
+    },
+    "recordPayment": {
+      "title": "Zahlung festhalten, nichts mehr überfällig",
+      "by": ["bank"],
+      "from": ["active", "overdue"],
+      "to": "active",
+      "clears": ["payment", "recordNote", "reason"],
+      "fields": [
+        { "name": "received", "type": "money", "title": "Eingegangener Betrag", "required": true },
+        { "name": "receivedOn", "type": "date", "title": "Eingegangen am", "required": true },
+        { "name": "feePart", "type": "decimal", "title": "Davon Gebühren", "required": true, "min": 0 },
+        { "name": "interestPart", "type": "decimal", "title": "Davon Zinsen", "required": true, "min": 0 },
+        { "name": "principalPart", "type": "decimal", "title": "Davon Tilgung", "required": true, "min": 0 },
+        { "name": "outstanding", "type": "money", "title": "Restschuld danach", "required": true },
+        { "name": "payment", "type": "reference", "title": "Überweisung" },
+        { "name": "recordNote", "type": "text", "title": "Hinweis der Bank", "max": 250 },
+        {
+          "name": "schedule", "type": "list", "title": "Neuer Tilgungsplan ab der nächsten offenen Rate", "max": 120,
+          "fields": [
+            { "name": "number", "type": "integer", "title": "Rate", "required": true, "min": 1 },
+            { "name": "due", "type": "date", "title": "Fällig am", "required": true },
+            { "name": "payment", "type": "decimal", "title": "Betrag", "required": true },
+            { "name": "interest", "type": "decimal", "title": "Zinsen", "required": true },
+            { "name": "principal", "type": "decimal", "title": "Tilgung", "required": true },
+            { "name": "balance", "type": "decimal", "title": "Restschuld danach", "required": true }
+          ]
+        }
+      ]
+    },
+    "recordPartial": {
+      "title": "Teilzahlung festhalten, es bleibt etwas fällig",
+      "by": ["bank"],
+      "from": ["active", "overdue", "called"],
+      "clears": ["payment", "recordNote", "reason"],
+      "fields": [
+        { "name": "received", "type": "money", "title": "Eingegangener Betrag", "required": true },
+        { "name": "receivedOn", "type": "date", "title": "Eingegangen am", "required": true },
+        { "name": "feePart", "type": "decimal", "title": "Davon Gebühren", "required": true, "min": 0 },
+        { "name": "interestPart", "type": "decimal", "title": "Davon Zinsen", "required": true, "min": 0 },
+        { "name": "principalPart", "type": "decimal", "title": "Davon Tilgung", "required": true, "min": 0 },
+        { "name": "outstanding", "type": "money", "title": "Restschuld danach", "required": true },
+        { "name": "payment", "type": "reference", "title": "Überweisung" },
+        { "name": "recordNote", "type": "text", "title": "Hinweis der Bank", "max": 250 },
+        {
+          "name": "schedule", "type": "list", "title": "Neuer Tilgungsplan ab der nächsten offenen Rate", "max": 120,
+          "fields": [
+            { "name": "number", "type": "integer", "title": "Rate", "required": true, "min": 1 },
+            { "name": "due", "type": "date", "title": "Fällig am", "required": true },
+            { "name": "payment", "type": "decimal", "title": "Betrag", "required": true },
+            { "name": "interest", "type": "decimal", "title": "Zinsen", "required": true },
+            { "name": "principal", "type": "decimal", "title": "Tilgung", "required": true },
+            { "name": "balance", "type": "decimal", "title": "Restschuld danach", "required": true }
+          ]
+        }
+      ]
+    },
+    "recordFinal": {
+      "title": "Letzte Zahlung festhalten, Kredit getilgt",
+      "by": ["bank"],
+      "from": ["active", "overdue", "called"],
+      "to": "repaid",
+      "clears": ["payment", "recordNote", "reason"],
+      "fields": [
+        { "name": "received", "type": "money", "title": "Eingegangener Betrag", "required": true },
+        { "name": "receivedOn", "type": "date", "title": "Eingegangen am", "required": true },
+        { "name": "feePart", "type": "decimal", "title": "Davon Gebühren", "required": true, "min": 0 },
+        { "name": "interestPart", "type": "decimal", "title": "Davon Zinsen", "required": true, "min": 0 },
+        { "name": "principalPart", "type": "decimal", "title": "Davon Tilgung", "required": true, "min": 0 },
+        { "name": "outstanding", "type": "money", "title": "Restschuld danach", "required": true },
+        { "name": "payment", "type": "reference", "title": "Überweisung" },
+        { "name": "recordNote", "type": "text", "title": "Hinweis der Bank", "max": 250 }
+      ]
+    },
+    "remind": {
+      "title": "Mahnen",
+      "by": ["bank"],
+      "from": ["active", "overdue"],
+      "to": "overdue",
+      "style": "danger",
+      "clears": ["reminderNote", "payUntil"],
+      "fields": [
+        { "name": "overdueAmount", "type": "money", "title": "Überfälliger Betrag", "help": "Einschließlich der Gebühr dieser Mahnung.", "required": true },
+        { "name": "overdueUpTo", "type": "integer", "title": "Überfällig bis Rate", "required": true, "min": 1 },
+        { "name": "reminderFee", "type": "decimal", "title": "Gebühr dieser Mahnung", "min": 0 },
+        { "name": "payUntil", "type": "date", "title": "Zahlbar bis" },
+        { "name": "reminderNote", "type": "longtext", "title": "Text der Mahnung", "max": 5000 }
+      ]
+    },
+    "call": {
+      "title": "Kredit kündigen",
+      "by": ["bank"],
+      "from": ["overdue"],
+      "to": "called",
+      "style": "danger",
+      "clears": ["payUntil"],
+      "fields": [
+        { "name": "dueAmount", "type": "money", "title": "Sofort fälliger Betrag", "required": true },
+        { "name": "payUntil", "type": "date", "title": "Zahlbar bis" },
+        { "name": "callReason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }
+      ]
+    },
+    "waive": {
+      "title": "Restschuld erlassen",
+      "by": ["bank"],
+      "from": ["active", "overdue", "called"],
+      "to": "waived",
+      "style": "danger",
+      "fields": [
+        { "name": "waivedAmount", "type": "money", "title": "Erlassener Betrag", "required": true },
+        { "name": "waiveNote", "type": "longtext", "title": "Begründung", "max": 5000 }
+      ]
+    }
+  }
+}

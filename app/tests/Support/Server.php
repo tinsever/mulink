@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MuLink\Standalone\Tests\Support;
+
+/** Startet die Anwendung im Testserver von PHP und beendet ihn mit dem Objekt. */
+final class Server
+{
+    public readonly string $url;
+
+    /** @var resource */
+    private $process;
+
+    public function __construct(public readonly string $root, public readonly string $data, int $workers = 1)
+    {
+        $socket = \stream_socket_server('tcp://127.0.0.1:0');
+        \assert($socket !== false);
+        $port = (int)\substr((string)\strrchr((string)\stream_socket_get_name($socket, false), ':'), 1);
+        \fclose($socket);
+        $this->url = 'http://127.0.0.1:' . $port;
+        $environment = ['MULINK_DATA' => $data] + ($workers > 1 ? ['PHP_CLI_SERVER_WORKERS' => (string)$workers] : []) + \getenv();
+        $process = \proc_open([\PHP_BINARY, '-S', '127.0.0.1:' . $port, '-t', $root, \dirname(__DIR__, 2) . '/bin/router.php'], [['pipe', 'r'], ['file', '/dev/null', 'w'], ['file', $data . '.log', 'a']], $pipes, $root, $environment);
+        \assert($process !== false);
+        $this->process = $process;
+        for ($i = 0; $i < 100; $i++) {
+            $connection = @\fsockopen('127.0.0.1', $port, $code, $message, 0.2);
+            if ($connection !== false) {
+                \fclose($connection);
+
+                return;
+            }
+            \usleep(50000);
+        }
+        throw new \RuntimeException('Der Testserver startet nicht: ' . \file_get_contents($data . '.log'));
+    }
+
+    public function __destruct()
+    {
+        \proc_terminate($this->process);
+        \proc_close($this->process);
+    }
+}

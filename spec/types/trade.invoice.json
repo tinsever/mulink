@@ -1,0 +1,143 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "trade.invoice",
+  "version": 1,
+  "title": "Rechnung",
+  "description": "Eine Forderung mit Positionen, Steuer und Fälligkeit. Der Aussteller führt das Protokoll und bestätigt den Zahlungseingang. Der Empfänger meldet die Zahlung oder erhebt Einspruch.",
+  "category": "economy",
+  "subject": "number",
+  "roles": {
+    "issuer": { "title": "Aussteller" },
+    "recipient": { "title": "Empfänger" }
+  },
+  "opener": "issuer",
+  "host": "opener",
+  "states": {
+    "issued": { "title": "Offen", "tone": "warning" },
+    "reported": { "title": "Zahlung gemeldet", "tone": "info" },
+    "disputed": { "title": "Einspruch erhoben", "tone": "danger" },
+    "paid": { "title": "Bezahlt", "tone": "success", "final": true },
+    "cancelled": { "title": "Storniert", "tone": "neutral", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Rechnung stellen",
+      "to": "issued",
+      "fields": [
+        { "name": "number", "type": "text", "title": "Rechnungsnummer", "required": true, "max": 60 },
+        { "name": "order", "type": "reference", "title": "Bestellung" },
+        { "name": "invoiceDate", "type": "date", "title": "Rechnungsdatum", "required": true },
+        { "name": "dueDate", "type": "date", "title": "Zahlbar bis" },
+        {
+          "name": "items", "type": "list", "title": "Positionen", "required": true, "max": 100,
+          "fields": [
+            { "name": "position", "type": "integer", "title": "Position der Bestellung", "min": 1 },
+            { "name": "name", "type": "text", "title": "Bezeichnung", "required": true, "max": 120 },
+            { "name": "quantity", "type": "decimal", "title": "Menge", "required": true, "min": 0 },
+            { "name": "unit", "type": "text", "title": "Einheit", "max": 30 },
+            { "name": "unitPrice", "type": "money", "title": "Preis je Einheit, netto", "required": true },
+            { "name": "net", "type": "money", "title": "Betrag netto", "required": true },
+            { "name": "taxRate", "type": "decimal", "title": "Steuersatz in Prozent", "min": 0, "max": 100 },
+            { "name": "category", "type": "text", "title": "Warengruppe", "max": 60 },
+            { "name": "product", "type": "text", "title": "Artikelkennung", "max": 60 }
+          ]
+        },
+        { "name": "netTotal", "type": "money", "title": "Summe netto", "required": true },
+        {
+          "name": "taxes", "type": "list", "title": "Steuer", "max": 20,
+          "fields": [
+            { "name": "rate", "type": "decimal", "title": "Satz in Prozent", "required": true, "min": 0, "max": 100 },
+            { "name": "base", "type": "money", "title": "Bemessungsgrundlage", "required": true },
+            { "name": "amount", "type": "money", "title": "Steuerbetrag", "required": true }
+          ]
+        },
+        { "name": "taxTotal", "type": "money", "title": "Steuer gesamt" },
+        { "name": "total", "type": "money", "title": "Rechnungsbetrag", "required": true },
+        { "name": "decimals", "type": "integer", "title": "Nachkommastellen der Währung", "min": 0, "max": 4 },
+        { "name": "payeeBank", "type": "entity", "title": "Bank des Ausstellers", "kinds": ["bank", "institution", "company", "state"] },
+        { "name": "payeeAccount", "type": "text", "title": "Konto des Ausstellers", "max": 60 },
+        { "name": "paymentReference", "type": "text", "title": "Verwendungszweck", "max": 120 },
+        { "name": "remarks", "type": "longtext", "title": "Bemerkungen", "max": 5000 }
+      ]
+    },
+    "reportPayment": {
+      "title": "Zahlung melden",
+      "by": ["recipient"],
+      "from": ["issued"],
+      "to": "reported",
+      "style": "primary",
+      "clears": ["paidOn", "payment", "paymentNote", "reason"],
+      "fields": [
+        { "name": "paidAmount", "type": "money", "title": "Gezahlter Betrag", "required": true },
+        { "name": "paidOn", "type": "date", "title": "Gezahlt am" },
+        {
+          "name": "method", "type": "choice", "title": "Zahlungsweg", "required": true,
+          "options": [
+            { "value": "transfer", "title": "Überweisung" },
+            { "value": "cash", "title": "Bar" },
+            { "value": "offset", "title": "Verrechnung" },
+            { "value": "other", "title": "Anderer Weg" }
+          ]
+        },
+        { "name": "payment", "type": "reference", "title": "Überweisung als Vorgang" },
+        { "name": "paymentNote", "type": "text", "title": "Hinweis zur Zahlung", "max": 250 }
+      ]
+    },
+    "confirmPayment": {
+      "title": "Zahlung vollständig erhalten",
+      "by": ["issuer"],
+      "from": ["issued", "reported"],
+      "to": "paid",
+      "style": "primary",
+      "fields": [
+        { "name": "receivedAmount", "type": "money", "title": "Eingegangener Betrag", "required": true },
+        { "name": "receivedOn", "type": "date", "title": "Eingegangen am" },
+        { "name": "payment", "type": "reference", "title": "Überweisung als Vorgang" }
+      ]
+    },
+    "confirmPartial": {
+      "title": "Teilzahlung erhalten",
+      "by": ["issuer"],
+      "from": ["issued", "reported"],
+      "to": "issued",
+      "clears": ["reason"],
+      "fields": [
+        { "name": "receivedAmount", "type": "money", "title": "Eingegangener Betrag", "required": true },
+        { "name": "receivedOn", "type": "date", "title": "Eingegangen am" },
+        { "name": "payment", "type": "reference", "title": "Überweisung als Vorgang" }
+      ]
+    },
+    "rejectPayment": {
+      "title": "Zahlung nicht gefunden",
+      "by": ["issuer"],
+      "from": ["reported"],
+      "to": "issued",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "dispute": {
+      "title": "Einspruch erheben",
+      "by": ["recipient"],
+      "from": ["issued", "reported"],
+      "to": "disputed",
+      "style": "danger",
+      "clears": ["answer"],
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "answerDispute": {
+      "title": "Einspruch zurückweisen",
+      "by": ["issuer"],
+      "from": ["disputed"],
+      "to": "issued",
+      "fields": [{ "name": "answer", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 }]
+    },
+    "cancel": {
+      "title": "Rechnung stornieren",
+      "by": ["issuer"],
+      "from": ["issued", "reported", "disputed"],
+      "to": "cancelled",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    }
+  }
+}

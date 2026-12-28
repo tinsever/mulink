@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Teilnehmerprofil",
+  "description": "Inhalt eines JWS vom Typ mulink-entity+jws.",
+  "type": "object",
+  "required": ["mulink", "id", "state", "address", "kind", "name", "status", "listed", "time"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/entityId" },
+    "state": { "$ref": "common.schema.json#/$defs/stateId" },
+    "address": { "$ref": "common.schema.json#/$defs/entityAddress" },
+    "kind": { "$ref": "common.schema.json#/$defs/kind" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "status": { "enum": ["active", "retired", "moved"] },
+    "listed": { "type": "boolean", "description": "Steht im öffentlichen Verzeichnis des Staates" },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "website": { "type": "string" },
+        "pronouns": { "type": "string" },
+        "successor": { "type": "string" }
+      },
+      "description": "Freiwillige Angaben"
+    },
+    "offices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["institution", "title"],
+        "properties": {
+          "institution": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": { "id": { "$ref": "common.schema.json#/$defs/entityId" }, "name": { "type": "string", "maxLength": 120 } }
+          },
+          "title": { "type": "string", "maxLength": 200 },
+          "since": { "$ref": "common.schema.json#/$defs/time" }
+        }
+      },
+      "maxItems": 50
+    },
+    "movedTo": { "$ref": "common.schema.json#/$defs/entityId", "description": "Neue Kennung nach einem Umzug" },
+    "movedFrom": { "$ref": "common.schema.json#/$defs/entityId", "description": "Frühere Kennung" }
+  },
+  "if": { "properties": { "status": { "const": "moved" } } },
+  "then": { "required": ["movedTo"] }
+}

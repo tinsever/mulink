@@ -1,0 +1,52 @@
+{
+  "id": "bank",
+  "title": "Bank",
+  "version": "1.0.0",
+  "requires": "1.0.0",
+  "description": "Banken, Konten, Währungen und Wechselkurse, dazu Überweisungen und Verrechnung mit Banken anderer Staaten. Die Konten führt µLink oder eine eigene Bank-App.",
+  "class": "Bank",
+  "namespace": "MuLink\\Bank",
+  "source": "src",
+  "standardTypes": ["payment.transfer", "payment.settlement", "bank.account"],
+  "scopes": {
+    "bank.view": "Konten einsehen",
+    "bank.manage": "Bankgeschäft führen: Konten, Limits, Ausgleich",
+    "bank.central": "Zentralbank führen: Währung, Geldmenge, Kurse"
+  },
+  "offices": {
+    "bankdirektion": {
+      "title": "Bankdirektion",
+      "text": "Eröffnet Konten und gleicht Zahlungen mit Banken anderer Staaten aus.",
+      "office": "Leitung der Bank",
+      "scopes": [
+        "bank.manage", "bank.view", "bank.account.approve", "bank.account.refuse", "bank.account.statement", "bank.account.close",
+        "payment.transfer.open", "payment.transfer.authorize", "payment.transfer.decline", "payment.transfer.credit", "payment.transfer.reject",
+        "payment.settlement.*", "mail.send"
+      ],
+      "kinds": ["bank", "company", "institution"]
+    },
+    "zentralbank": {
+      "title": "Zentralbank",
+      "text": "Führt Währung, Geldmenge und Wechselkurse und arbeitet sonst wie jede Bank.",
+      "office": "Leitung der Zentralbank",
+      "scopes": [
+        "bank.central", "bank.manage", "bank.view", "bank.account.approve", "bank.account.refuse", "bank.account.statement", "bank.account.close",
+        "payment.transfer.open", "payment.transfer.authorize", "payment.transfer.decline", "payment.transfer.credit", "payment.transfer.reject",
+        "payment.settlement.*", "mail.send"
+      ],
+      "kinds": ["bank", "institution"]
+    },
+    "staatskasse": {
+      "title": "Staatskasse",
+      "text": "Sieht die Konten des Staates und überweist daraus.",
+      "office": "Leitung der Staatskasse",
+      "scopes": ["bank.view", "payment.transfer.open", "payment.transfer.cancel", "mail.send"],
+      "kinds": ["institution", "state"],
+      "state": true
+    }
+  },
+  "topics": {
+    "economy.rate": "Wechselkurse"
+  },
+  "settingsRoute": "bank/einstellungen"
+}

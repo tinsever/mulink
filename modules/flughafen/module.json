@@ -1,0 +1,30 @@
+{
+  "id": "flughafen",
+  "title": "Flughafen",
+  "version": "1.0.0",
+  "requires": "1.0.0",
+  "description": "Flüge zwischen Staaten. Der Abflughafen meldet einen Flug an, der Zielflughafen genehmigt die Landung und meldet die Ankunft. Beide zeigen den Flug auf ihrer Tafel.",
+  "class": "Flughafen",
+  "namespace": "MuLink\\Flughafen",
+  "source": "src",
+  "areas": { "services": { "text": "Partner finden deine Flughäfen dann nicht mehr in der Liste der Ziele." } },
+  "scopes": { "flughafen.manage": "Flughäfen einrichten" },
+  "offices": {
+    "flughafen": {
+      "title": "Flughafen", "text": "Meldet Flüge an, genehmigt Landungen und meldet Abflug und Ankunft.", "office": "Leitung des Flughafens",
+      "scopes": ["mulink.flughafen:flight.*", "mail.send"], "kinds": ["institution", "company"],
+      "body": { "name": "Flughafen", "text": "Fertigt Flüge in andere Staaten ab." }
+    }
+  },
+  "topics": { "mulink.flughafen:flight.status": "Flugbewegungen" },
+  "capabilities": ["mulink.flughafen"],
+  "settings": [
+    { "name": "approve", "type": "choice", "title": "Landungen genehmigen", "required": true, "options": [
+      { "value": "manual", "title": "Von Hand" },
+      { "value": "recognized", "title": "Von selbst für anerkannte Staaten" },
+      { "value": "all", "title": "Von selbst für alle Partner" }
+    ] },
+    { "name": "auto", "type": "boolean", "title": "Abflug und Ankunft zur geplanten Zeit von selbst melden" }
+  ],
+  "defaults": { "approve": "manual", "auto": false }
+}

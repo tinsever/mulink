@@ -1,0 +1,104 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "securities.order",
+  "version": 1,
+  "title": "Wertpapierauftrag",
+  "description": "Ein Teilnehmer beauftragt eine Börse, auch in einem anderen Staat, Wertpapiere zu kaufen oder zu verkaufen. Geldkonto und Depot führt er dort, etwa über den Vorgang „Bankkonto“. Die Börse prüft die Deckung und meldet jede Ausführung.",
+  "category": "economy",
+  "subject": "symbol",
+  "roles": {
+    "client": { "title": "Auftraggeber" },
+    "exchange": { "title": "Börse", "kinds": ["institution", "company", "bank", "state"] }
+  },
+  "opener": "client",
+  "host": "exchange",
+  "states": {
+    "submitted": { "title": "Erteilt", "tone": "info" },
+    "working": { "title": "Im Orderbuch", "tone": "info" },
+    "filled": { "title": "Ausgeführt", "tone": "success", "final": true },
+    "cancelled": { "title": "Gestrichen", "tone": "neutral", "final": true },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Auftrag erteilen",
+      "to": "submitted",
+      "fields": [
+        { "name": "symbol", "type": "text", "title": "Wertpapier", "help": "Kürzel an der Börse, etwa BRAU.", "required": true, "max": 40 },
+        {
+          "name": "side", "type": "choice", "title": "Richtung", "required": true, "default": "buy",
+          "options": [
+            { "value": "buy", "title": "Kaufen" },
+            { "value": "sell", "title": "Verkaufen" }
+          ]
+        },
+        { "name": "quantity", "type": "integer", "title": "Stückzahl", "required": true, "min": 1, "max": 1000000000 },
+        { "name": "limit", "type": "money", "title": "Preisgrenze je Stück", "help": "Kaufen höchstens zu diesem Preis, verkaufen mindestens zu diesem Preis. Leer: sofort zum besten Preis, der Rest verfällt." },
+        { "name": "validUntil", "type": "datetime", "title": "Gültig bis", "help": "Leer: bis auf Widerruf." },
+        { "name": "account", "type": "text", "title": "Geldkonto bei einer Bank im Staat der Börse", "required": true, "max": 60 },
+        { "name": "depot", "type": "text", "title": "Depot im Staat der Börse", "required": true, "max": 60 }
+      ]
+    },
+    "report": {
+      "title": "Stand melden",
+      "by": ["exchange"],
+      "from": ["submitted", "working"],
+      "to": "working",
+      "style": "primary",
+      "fields": [
+        { "name": "filled", "type": "integer", "title": "Bisher ausgeführt", "required": true, "min": 0 },
+        { "name": "executions", "type": "list", "title": "Ausführungen", "max": 200, "fields": [
+          { "name": "id", "type": "text", "title": "Kennung", "required": true, "max": 100 },
+          { "name": "quantity", "type": "integer", "title": "Stück", "required": true, "min": 1 },
+          { "name": "price", "type": "money", "title": "Preis je Stück", "required": true },
+          { "name": "fee", "type": "money", "title": "Gebühr" },
+          { "name": "time", "type": "datetime", "title": "Zeit", "required": true }
+        ] }
+      ]
+    },
+    "complete": {
+      "title": "Ausführung melden",
+      "by": ["exchange"],
+      "from": ["submitted", "working"],
+      "to": "filled",
+      "style": "primary",
+      "fields": [
+        { "name": "filled", "type": "integer", "title": "Ausgeführt", "required": true, "min": 1 },
+        { "name": "executions", "type": "list", "title": "Ausführungen", "max": 200, "fields": [
+          { "name": "id", "type": "text", "title": "Kennung", "required": true, "max": 100 },
+          { "name": "quantity", "type": "integer", "title": "Stück", "required": true, "min": 1 },
+          { "name": "price", "type": "money", "title": "Preis je Stück", "required": true },
+          { "name": "fee", "type": "money", "title": "Gebühr" },
+          { "name": "time", "type": "datetime", "title": "Zeit", "required": true }
+        ] }
+      ]
+    },
+    "refuse": {
+      "title": "Auftrag ablehnen",
+      "by": ["exchange"],
+      "from": ["submitted"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "requestCancel": {
+      "title": "Streichung verlangen",
+      "by": ["client"],
+      "from": ["submitted", "working"],
+      "concurrent": true,
+      "style": "danger",
+      "fields": [{ "name": "cancelNote", "type": "text", "title": "Anmerkung", "max": 250 }]
+    },
+    "end": {
+      "title": "Auftrag streichen",
+      "by": ["exchange"],
+      "from": ["submitted", "working"],
+      "to": "cancelled",
+      "style": "danger",
+      "fields": [
+        { "name": "filled", "type": "integer", "title": "Vorher ausgeführt", "required": true, "min": 0 },
+        { "name": "reason", "type": "longtext", "title": "Begründung", "max": 5000 }
+      ]
+    }
+  }
+}

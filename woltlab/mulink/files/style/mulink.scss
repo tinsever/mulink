@@ -1,0 +1,543 @@
+/* Ordnet die Eigenschaften der Bausteine dem Stil des Forums zu. Die Bausteine selbst liegen in style/mulink/mu.css. */
+.mulink,
+.mulinkActing,
+.mulinkFigureBox {
+	--mu-text: var(--wcfContentText);
+	/* Das Grau des Forums liegt knapp unter 4,5:1. Etwas Textfarbe dazu macht kleine Schrift auf jedem Grund lesbar. */
+	--mu-muted: color-mix(in srgb, var(--wcfContentDimmedText) 80%, var(--wcfContentText));
+	--mu-background: var(--wcfContentBackground);
+	--mu-surface: var(--wcfContentContainerBackground);
+	--mu-surface-2: var(--wcfSidebarBackground);
+	--mu-border: var(--wcfContentBorderInner);
+	--mu-accent: var(--wcfButtonPrimaryBackground);
+	--mu-accent-text: var(--wcfButtonPrimaryText);
+	--mu-info: var(--wcfStatusInfoText);
+	--mu-info-background: var(--wcfStatusInfoBackground);
+	--mu-success: var(--wcfStatusSuccessText);
+	--mu-success-background: var(--wcfStatusSuccessBackground);
+	--mu-warning: var(--wcfStatusWarningText);
+	--mu-warning-background: var(--wcfStatusWarningBackground);
+	--mu-danger: var(--wcfStatusErrorText);
+	--mu-danger-background: var(--wcfStatusErrorBackground);
+	--mu-radius: var(--wcfBorderRadius);
+	--mu-font-heading: var(--wcfFontFamilyHeadline, inherit);
+	--mu-shadow: var(--wcfBoxShadowCard);
+}
+
+/* Der Vorsatz `.content` sorgt dafür, dass diese Regeln vor mu.css gelten, das danach geladen wird. */
+.content .mulink {
+	margin-top: 30px;
+
+	> * + *,
+	> form > * + *,
+	.section > * + * {
+		margin-bottom: 0;
+		margin-top: 20px;
+	}
+
+	> .section,
+	> * + .section,
+	> form + .section {
+		margin-top: 40px;
+	}
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	/* Kleine Schrift folgt dem Forum. */
+	.mu-stack-sub,
+	.mu-item-meta,
+	.mu-help,
+	.mu-error,
+	.mu-optional,
+	.mu-facts dt,
+	.mu-tile-label,
+	.mu-tile-note,
+	.mu-copy textarea,
+	.mu-legend,
+	.mu-credential header {
+		@include wcfFontSmall;
+	}
+
+	.sectionDescription {
+		color: var(--mu-muted);
+	}
+
+	.mu-section-head {
+		align-items: center;
+		flex-wrap: wrap;
+
+		> :first-child {
+			flex: 1 1 60%;
+		}
+	}
+
+	.mu-notice-body {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 20px;
+		justify-content: space-between;
+	}
+
+	/* Verweise */
+	.mu-item-link,
+	.mu-row-link {
+		color: var(--wcfContentLink);
+
+		@include wcfFontBold;
+
+		&:hover {
+			color: var(--wcfContentLinkActive);
+			text-decoration: underline;
+		}
+	}
+
+	.mu-item-link::before {
+		content: "";
+		inset: 0;
+		position: absolute;
+	}
+
+	.mu-item-meta a,
+	.mu-item-actions > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Angaben */
+	.mu-facts {
+		display: grid;
+		margin-bottom: 0;
+
+		> div {
+			min-width: 0;
+		}
+
+		dt,
+		dd {
+			float: none;
+			margin-left: 0;
+			text-align: left;
+			width: auto;
+		}
+
+		dd {
+			margin-top: 2px;
+		}
+	}
+
+	/* Listen */
+	.mu-items {
+		border-bottom: 1px solid var(--wcfContentBorderInner);
+		border-top: 1px solid var(--wcfContentBorderInner);
+	}
+
+	.section > .mu-section-head + .mu-items {
+		border-top-width: 0;
+		margin-top: -20px;
+	}
+
+	.mu-item {
+		padding: 15px 10px;
+	}
+
+	html:not(.touch) & .mu-item:has(.mu-item-link):hover {
+		background-color: var(--wcfTabularBoxBackgroundActive);
+	}
+
+	/* Tabellen */
+	.mu-table {
+		margin: 0;
+
+		th,
+		td {
+			border-bottom-width: 0;
+			padding: 10px;
+			white-space: normal;
+		}
+
+		.mu-num {
+			white-space: nowrap;
+		}
+
+		thead th {
+			color: var(--wcfTabularBoxHeadline);
+
+			@include wcfFontDefault;
+			@include wcfFontBold;
+		}
+	}
+
+	.mu-details .mu-table {
+		margin-top: 10px;
+	}
+
+	/* Kennzahlen */
+	.mu-tiles {
+		gap: 15px;
+		margin-bottom: 0;
+	}
+
+	.mu-tile {
+		border: 1px solid var(--wcfSidebarBorder);
+		padding: 15px 20px;
+
+		&.mu-tone-success {
+			border-color: var(--wcfStatusSuccessBorder);
+			color: var(--wcfStatusSuccessText);
+		}
+
+		&.mu-tone-warning {
+			border-color: var(--wcfStatusWarningBorder);
+			color: var(--wcfStatusWarningText);
+		}
+
+		&.mu-tone-danger {
+			border-color: var(--wcfStatusErrorBorder);
+			color: var(--wcfStatusErrorText);
+		}
+
+		&:is(.mu-tone-success, .mu-tone-warning, .mu-tone-danger) :is(.mu-tile-label, .mu-tile-note) {
+			color: inherit;
+		}
+	}
+
+	a.mu-tile:hover {
+		background-color: var(--wcfTabularBoxBackgroundActive);
+		outline: 0;
+		text-decoration: none;
+	}
+
+	.mu-tile-value {
+		@include wcfFontTitle;
+	}
+
+	/* Marken */
+	.badge.mu-badge-neutral {
+		--background-color: var(--wcfButtonBackground);
+		--color: var(--wcfButtonText);
+	}
+
+	.badge.mu-badge-info {
+		--background-color: var(--wcfStatusInfoBackground);
+		--color: var(--wcfStatusInfoText);
+	}
+
+	.badge.mu-badge-success {
+		--background-color: var(--wcfStatusSuccessBackground);
+		--color: var(--wcfStatusSuccessText);
+	}
+
+	.badge.mu-badge-warning {
+		--background-color: var(--wcfStatusWarningBackground);
+		--color: var(--wcfStatusWarningText);
+	}
+
+	.badge.mu-badge-danger {
+		--background-color: var(--wcfStatusErrorBackground);
+		--color: var(--wcfStatusErrorText);
+	}
+
+	/* Knöpfe */
+	.button.mu-danger-button {
+		background-color: var(--wcfStatusErrorBackground);
+		box-shadow: inset 0 0 0 1px var(--wcfStatusErrorBorder);
+		color: var(--wcfStatusErrorText);
+	}
+
+	.mu-form-compact {
+		.formSubmit {
+			justify-content: flex-end;
+			margin: 0;
+		}
+
+		.formFieldRequiredNotice {
+			display: none;
+		}
+
+		:is(input, select) {
+			min-height: 34px;
+		}
+
+		/* Mit Erläuterung unter einem Feld richten sich die Eingaben an der oberen Kante aus. */
+		&:has(.mu-help) {
+			align-items: start;
+
+			.formSubmit {
+				margin-top: 27px;
+			}
+		}
+
+		dl {
+			flex: 1 1 180px;
+			margin: 0;
+		}
+
+		dt {
+			float: none;
+			margin-bottom: 5px;
+			text-align: left;
+			width: auto;
+
+			&:empty {
+				display: none;
+			}
+		}
+
+		dd {
+			margin-left: 0;
+		}
+	}
+
+	/* Formulare */
+	.mu-form {
+		max-width: none;
+
+		:is(input:not([type]), input[type="text"], input[type="email"], input[type="url"], input[type="search"], input[type="password"], input[type="tel"], select, textarea) {
+			max-width: 100%;
+			width: 100%;
+		}
+
+		input[type="number"] {
+			max-width: 100%;
+			width: 160px;
+		}
+
+		input[type="color"] {
+			block-size: 36px;
+			inline-size: 80px;
+			padding: 2px;
+		}
+	}
+
+	/* Formulare, die nur aus Knöpfen bestehen, stehen linksbündig unter dem Text, zu dem sie gehören. */
+	@include screen-md-up {
+		form:not(:has(dl)) > .formSubmit {
+			/* Das Forum ordnet die Knöpfe von rechts nach links an. */
+			justify-content: flex-end;
+		}
+	}
+
+	input[type="file"] {
+		color: var(--mu-muted);
+		max-width: 100%;
+
+		@include wcfFontSmall;
+
+		&::file-selector-button {
+			background-color: var(--wcfButtonBackground);
+			border: 0;
+			border-radius: var(--wcfBorderRadius);
+			color: var(--wcfButtonText);
+			cursor: pointer;
+			font-family: inherit;
+			margin-right: 10px;
+			padding: 6px 12px;
+
+			@include wcfFontDefault;
+		}
+
+		&:hover::file-selector-button {
+			background-color: var(--wcfButtonBackgroundActive);
+			color: var(--wcfButtonTextActive);
+		}
+	}
+
+	/* Zum Kopieren gedacht, deshalb nicht blass wie ein gesperrtes Feld. */
+	.mu-copy textarea[readonly] {
+		background-color: var(--wcfInputBackground) !important;
+		border-color: var(--wcfInputBorder) !important;
+		color: var(--wcfInputText) !important;
+	}
+
+	.mu-check {
+		small {
+			@include wcfFontSmall;
+		}
+	}
+
+	.mu-help,
+	.mu-error {
+		margin-top: 5px;
+	}
+
+	.mu-error {
+		background-color: var(--wcfStatusErrorBackground);
+		border: 1px solid var(--wcfStatusErrorBorder);
+		border-radius: var(--wcfBorderRadius);
+		color: var(--wcfStatusErrorText);
+		display: inline-block;
+		font-weight: 400;
+		padding: 5px 10px;
+	}
+
+	.mu-rows {
+		:is(input, select) {
+			width: 100%;
+		}
+	}
+
+	.mu-details {
+		border-color: var(--wcfContentBorderInner);
+
+		> summary {
+			@include wcfFontBold;
+		}
+
+		> summary:hover {
+			color: var(--wcfContentLinkActive);
+		}
+	}
+
+	.mu-text :is(h2, h3, h4),
+	.mu-document-text :is(h2, h3, h4) {
+		color: var(--wcfContentHeadlineText);
+		margin: 20px 0 10px;
+
+		@include wcfFontHeadline;
+	}
+
+	.mu-text :is(p, ul, ol),
+	.mu-document-text :is(p, ul, ol) {
+		margin: 0 0 1em;
+	}
+
+	.mu-text :is(ul, ol),
+	.mu-document-text :is(ul, ol) {
+		padding-left: 1.6em;
+	}
+
+	.mu-text ul,
+	.mu-document-text ul {
+		list-style: disc;
+	}
+
+	.mu-text ol,
+	.mu-document-text ol {
+		list-style: decimal;
+	}
+
+	.mu-credential {
+		border-color: var(--wcfContentContainerBorder);
+
+		h3 {
+			@include wcfFontSection;
+		}
+	}
+}
+
+.mu-avatar {
+	background-color: var(--wcfSidebarBackground);
+	border: 1px solid var(--wcfContentBorderInner);
+}
+
+.mulinkFigureBox {
+	.mu-stack-sub {
+		color: color-mix(in srgb, var(--wcfSidebarDimmedText) 80%, var(--wcfSidebarText));
+
+		@include wcfFontSmall;
+	}
+
+	.mu-avatar {
+		background-color: var(--wcfContentBackground);
+		color: var(--wcfContentText);
+	}
+}
+
+.mulinkFigureSwitch {
+	display: flex;
+	gap: 10px;
+	margin-top: 15px;
+
+	select {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	&.mulinkFigureSwitch--auto button {
+		display: none;
+	}
+}
+
+/* Auf schmalen Bildschirmen steckt die Seitenleiste im Menü. Die handelnde Figur steht dann über dem Inhalt. */
+.mulinkActing {
+	align-items: center;
+	background-color: var(--wcfSidebarBackground);
+	border-radius: var(--wcfBorderRadius);
+	color: var(--wcfSidebarText);
+	display: none;
+	gap: 10px;
+	margin-top: 20px;
+	min-height: 44px;
+	padding: 8px 12px;
+
+	&:hover {
+		color: var(--wcfSidebarText);
+	}
+
+	.mu-avatar {
+		background-color: var(--wcfContentBackground);
+		color: var(--wcfContentText);
+		height: 28px;
+		width: 28px;
+	}
+}
+
+.mulinkActingText {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.mulinkActingSwitch {
+	color: var(--wcfSidebarLink);
+	text-decoration: underline;
+}
+
+/* Eigene Seiten des Staates am Ende jeder Seite */
+.mulinkFooter {
+	border-top: 1px solid var(--wcfContentBorderInner);
+	margin-top: 40px;
+	padding-top: 15px;
+
+	a {
+		display: inline-block;
+		padding: 4px 0;
+	}
+}
+
+@include screen-md-down {
+	.mulinkActing {
+		display: flex;
+	}
+
+	.mulinkActing + .mulink {
+		margin-top: 20px;
+	}
+}
+
+@include screen-md-up {
+	/* Mehr Platz für Beschriftungen als im Rest des Forums, weil die Eingaben ausführlicher erklärt sind. */
+	.content .mulink .mu-form:not(.mu-form-compact) dl > dd {
+		max-width: 720px;
+	}
+}
+
+@include screen-sm-down {
+	.content .mulink .mu-table:not(.mu-rows) {
+		tr {
+			border-bottom: 1px solid var(--wcfContentBorderInner);
+		}
+
+		td {
+			border-bottom-width: 0;
+			padding: 3px 0;
+		}
+	}
+
+	.content .mulink .mu-section-actions {
+		width: 100%;
+	}
+}

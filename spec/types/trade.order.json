@@ -1,0 +1,198 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "trade.order",
+  "version": 1,
+  "title": "Bestellung",
+  "description": "Ein Käufer bestellt Waren oder Dienste. Der Verkäufer führt das Protokoll, bestätigt oder macht ein Angebot, liefert ganz oder in Teilen. Der Käufer bestätigt den Eingang. Rechnung und Zahlung laufen als eigene Vorgänge und verweisen auf die Bestellung.",
+  "category": "economy",
+  "roles": {
+    "buyer": { "title": "Käufer" },
+    "seller": { "title": "Verkäufer" }
+  },
+  "opener": "buyer",
+  "host": "seller",
+  "states": {
+    "submitted": { "title": "Bestellt", "tone": "info" },
+    "quoted": { "title": "Angebot liegt vor", "tone": "warning" },
+    "confirmed": { "title": "Bestätigt", "tone": "info" },
+    "in_delivery": { "title": "In Lieferung", "tone": "info" },
+    "claimed": { "title": "Reklamiert", "tone": "danger" },
+    "completed": { "title": "Abgeschlossen", "tone": "success", "final": true },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "cancelled": { "title": "Storniert", "tone": "neutral", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Bestellen",
+      "to": "submitted",
+      "fields": [
+        {
+          "name": "items", "type": "list", "title": "Positionen", "required": true, "max": 100,
+          "help": "Die Position ist die Nummer der Zeile, beginnend mit 1. Ohne Preis ist die Bestellung eine Anfrage.",
+          "fields": [
+            { "name": "name", "type": "text", "title": "Bezeichnung", "required": true, "max": 120 },
+            { "name": "quantity", "type": "decimal", "title": "Menge", "required": true, "min": 0 },
+            { "name": "unit", "type": "text", "title": "Einheit", "required": true, "max": 30 },
+            { "name": "unitPrice", "type": "money", "title": "Preis je Einheit, netto" },
+            { "name": "category", "type": "text", "title": "Warengruppe", "max": 60 },
+            { "name": "product", "type": "text", "title": "Artikelkennung", "max": 60 },
+            { "name": "origin", "type": "text", "title": "Herkunftsstaat", "max": 100 },
+            { "name": "service", "type": "boolean", "title": "Dienstleistung" },
+            { "name": "offer", "type": "text", "title": "Angebotskennung", "max": 80 }
+          ]
+        },
+        { "name": "netTotal", "type": "money", "title": "Summe netto", "help": "Summe der gerundeten Zeilenbeträge. Bleibt leer, solange ein Preis fehlt." },
+        { "name": "decimals", "type": "integer", "title": "Nachkommastellen der Währung", "min": 0, "max": 4 },
+        { "name": "requestedDelivery", "type": "date", "title": "Gewünschte Lieferung" },
+        { "name": "partialDelivery", "type": "boolean", "title": "Teillieferungen sind in Ordnung", "default": true },
+        { "name": "deliverTo", "type": "text", "title": "Lieferort", "max": 200 },
+        { "name": "remarks", "type": "longtext", "title": "Bemerkungen", "max": 5000 }
+      ]
+    },
+    "quote": {
+      "title": "Angebot machen",
+      "by": ["seller"],
+      "from": ["submitted", "quoted"],
+      "to": "quoted",
+      "clears": ["validUntil", "deliveryDate", "terms"],
+      "fields": [
+        {
+          "name": "items", "type": "list", "title": "Positionen", "required": true, "max": 100,
+          "fields": [
+            { "name": "name", "type": "text", "title": "Bezeichnung", "required": true, "max": 120 },
+            { "name": "quantity", "type": "decimal", "title": "Menge", "required": true, "min": 0 },
+            { "name": "unit", "type": "text", "title": "Einheit", "required": true, "max": 30 },
+            { "name": "unitPrice", "type": "money", "title": "Preis je Einheit, netto", "required": true },
+            { "name": "category", "type": "text", "title": "Warengruppe", "max": 60 },
+            { "name": "product", "type": "text", "title": "Artikelkennung", "max": 60 },
+            { "name": "origin", "type": "text", "title": "Herkunftsstaat", "max": 100 },
+            { "name": "service", "type": "boolean", "title": "Dienstleistung" },
+            { "name": "offer", "type": "text", "title": "Angebotskennung", "max": 80 }
+          ]
+        },
+        { "name": "netTotal", "type": "money", "title": "Summe netto", "required": true },
+        { "name": "decimals", "type": "integer", "title": "Nachkommastellen der Währung", "min": 0, "max": 4 },
+        { "name": "validUntil", "type": "date", "title": "Angebot gültig bis" },
+        { "name": "deliveryDate", "type": "date", "title": "Voraussichtliche Lieferung" },
+        { "name": "terms", "type": "longtext", "title": "Bedingungen", "max": 5000 }
+      ]
+    },
+    "accept": {
+      "title": "Angebot annehmen",
+      "by": ["buyer"],
+      "from": ["quoted"],
+      "to": "confirmed",
+      "style": "primary"
+    },
+    "confirm": {
+      "title": "Bestellung bestätigen",
+      "by": ["seller"],
+      "from": ["submitted"],
+      "to": "confirmed",
+      "style": "primary",
+      "fields": [
+        { "name": "deliveryDate", "type": "date", "title": "Voraussichtliche Lieferung" },
+        { "name": "terms", "type": "longtext", "title": "Bedingungen", "max": 5000 }
+      ]
+    },
+    "refuse": {
+      "title": "Bestellung ablehnen",
+      "by": ["seller"],
+      "from": ["submitted", "quoted"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "ship": {
+      "title": "Ware versenden",
+      "by": ["seller"],
+      "from": ["confirmed", "in_delivery"],
+      "to": "in_delivery",
+      "style": "primary",
+      "clears": ["carrier", "expectedArrival", "shippingNote"],
+      "fields": [
+        { "name": "deliveryNote", "type": "text", "title": "Nummer des Lieferscheins", "required": true, "max": 60 },
+        {
+          "name": "shipped", "type": "list", "title": "Gelieferte Mengen", "required": true, "max": 100,
+          "fields": [
+            { "name": "position", "type": "integer", "title": "Position", "required": true, "min": 1 },
+            { "name": "quantity", "type": "decimal", "title": "Menge", "required": true, "min": 0 }
+          ]
+        },
+        { "name": "carrier", "type": "text", "title": "Transport", "max": 120 },
+        { "name": "expectedArrival", "type": "date", "title": "Voraussichtliche Ankunft" },
+        { "name": "shippingNote", "type": "longtext", "title": "Hinweise zur Lieferung", "max": 5000 }
+      ]
+    },
+    "receive": {
+      "title": "Eingang bestätigen",
+      "by": ["buyer"],
+      "from": ["in_delivery", "claimed"],
+      "concurrent": true,
+      "style": "primary",
+      "clears": ["receiptNote"],
+      "fields": [
+        { "name": "deliveryNote", "type": "text", "title": "Nummer des Lieferscheins", "required": true, "max": 60 },
+        {
+          "name": "received", "type": "list", "title": "Eingegangene Mengen", "required": true, "max": 100,
+          "fields": [
+            { "name": "position", "type": "integer", "title": "Position", "required": true, "min": 1 },
+            { "name": "quantity", "type": "decimal", "title": "Menge", "required": true, "min": 0 }
+          ]
+        },
+        { "name": "receiptNote", "type": "longtext", "title": "Abweichungen", "max": 5000 }
+      ]
+    },
+    "claim": {
+      "title": "Reklamieren",
+      "by": ["buyer"],
+      "from": ["in_delivery"],
+      "to": "claimed",
+      "style": "danger",
+      "clears": ["claimed", "claimFiles", "resolution", "resolutionNote"],
+      "fields": [
+        { "name": "claimReason", "type": "longtext", "title": "Was ist nicht in Ordnung?", "required": true, "max": 5000 },
+        {
+          "name": "claimed", "type": "list", "title": "Mangelhafte Mengen", "max": 100,
+          "fields": [
+            { "name": "position", "type": "integer", "title": "Position", "required": true, "min": 1 },
+            { "name": "quantity", "type": "decimal", "title": "Menge", "required": true, "min": 0 }
+          ]
+        },
+        { "name": "claimFiles", "type": "files", "title": "Belege" }
+      ]
+    },
+    "resolve": {
+      "title": "Reklamation beantworten",
+      "by": ["seller"],
+      "from": ["claimed"],
+      "to": "in_delivery",
+      "style": "primary",
+      "fields": [
+        {
+          "name": "resolution", "type": "choice", "title": "Entscheidung", "required": true,
+          "options": [
+            { "value": "replacement", "title": "Ersatz wird geliefert" },
+            { "value": "refund", "title": "Geld wird erstattet" },
+            { "value": "rejected", "title": "Reklamation abgelehnt" }
+          ]
+        },
+        { "name": "resolutionNote", "type": "longtext", "title": "Erläuterung", "max": 5000 }
+      ]
+    },
+    "complete": {
+      "title": "Bestellung abschließen",
+      "by": ["buyer", "seller"],
+      "from": ["in_delivery"],
+      "to": "completed"
+    },
+    "cancel": {
+      "title": "Stornieren",
+      "by": ["buyer", "seller"],
+      "from": ["submitted", "quoted", "confirmed"],
+      "to": "cancelled",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    }
+  }
+}

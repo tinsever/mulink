@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../spec/schemas/case-type.schema.json",
+  "type": "mulink.flughafen:flight",
+  "version": 1,
+  "title": "Flug",
+  "description": "Ein Flug von einem Flughafen zu einem anderen, auch über Staatsgrenzen hinweg.",
+  "category": "traffic",
+  "subject": "number",
+  "roles": {
+    "origin": { "title": "Abflughafen", "kinds": ["institution", "company"] },
+    "destination": { "title": "Zielflughafen", "kinds": ["institution", "company"] }
+  },
+  "opener": "origin",
+  "host": "opener",
+  "states": {
+    "planned": { "title": "Angemeldet", "tone": "info" },
+    "approved": { "title": "Landung genehmigt", "tone": "info" },
+    "airborne": { "title": "In der Luft", "tone": "warning" },
+    "landed": { "title": "Gelandet", "tone": "success", "final": true },
+    "diverted": { "title": "Umgeleitet", "tone": "danger", "final": true },
+    "refused": { "title": "Landung verweigert", "tone": "danger", "final": true },
+    "cancelled": { "title": "Gestrichen", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Flug anmelden",
+      "to": "planned",
+      "fields": [
+        { "name": "number", "type": "text", "title": "Flugnummer", "required": true, "max": 20 },
+        { "name": "airline", "type": "text", "title": "Fluggesellschaft", "max": 120 },
+        { "name": "aircraft", "type": "text", "title": "Flugzeug", "max": 120 },
+        { "name": "departure", "type": "datetime", "title": "Abflug", "required": true },
+        { "name": "arrival", "type": "datetime", "title": "Ankunft", "required": true },
+        { "name": "passengers", "type": "list", "title": "Reisende", "help": "Die Liste sehen nur die beiden Flughäfen.", "fields": [
+          { "name": "name", "type": "text", "title": "Name", "required": true, "max": 120 },
+          { "name": "document", "type": "text", "title": "Ausweis oder Visum", "max": 80 }
+        ] },
+        { "name": "cargo", "type": "text", "title": "Fracht", "max": 250 }
+      ]
+    },
+    "approve": {
+      "title": "Landung genehmigen",
+      "by": ["destination"],
+      "from": ["planned"],
+      "to": "approved",
+      "style": "primary",
+      "fields": [{ "name": "gate", "type": "text", "title": "Flugsteig", "max": 20 }]
+    },
+    "refuse": {
+      "title": "Landung verweigern",
+      "by": ["destination"],
+      "from": ["planned", "approved"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 2000 }]
+    },
+    "reschedule": {
+      "title": "Zeiten ändern",
+      "by": ["origin"],
+      "from": ["planned", "approved", "airborne"],
+      "clears": ["delay"],
+      "fields": [
+        { "name": "departure", "type": "datetime", "title": "Abflug", "required": true },
+        { "name": "arrival", "type": "datetime", "title": "Ankunft", "required": true },
+        { "name": "delay", "type": "text", "title": "Grund", "max": 250 }
+      ]
+    },
+    "board": {
+      "title": "Reisende ändern",
+      "by": ["origin"],
+      "from": ["planned", "approved"],
+      "clears": ["passengers"],
+      "fields": [
+        { "name": "passengers", "type": "list", "title": "Reisende", "help": "Die Liste ersetzt die bisherige. Nur die beiden Flughäfen sehen sie.", "fields": [
+          { "name": "name", "type": "text", "title": "Name", "required": true, "max": 120 },
+          { "name": "document", "type": "text", "title": "Ausweis oder Visum", "max": 80 }
+        ] }
+      ]
+    },
+    "depart": {
+      "title": "Abflug melden",
+      "by": ["origin"],
+      "from": ["approved"],
+      "to": "airborne",
+      "style": "primary"
+    },
+    "arrive": {
+      "title": "Ankunft melden",
+      "by": ["destination"],
+      "from": ["airborne"],
+      "to": "landed",
+      "style": "primary",
+      "fields": [{ "name": "gate", "type": "text", "title": "Flugsteig", "max": 20 }]
+    },
+    "divert": {
+      "title": "Umleitung melden",
+      "by": ["destination"],
+      "from": ["airborne"],
+      "to": "diverted",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 2000 }]
+    },
+    "cancel": {
+      "title": "Flug streichen",
+      "by": ["origin"],
+      "from": ["planned", "approved"],
+      "to": "cancelled",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 2000 }]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "document.delivery",
+  "version": 1,
+  "title": "Zustellung",
+  "description": "Ein fertiges Schriftstück wird förmlich zugestellt. Empfänger bestätigen den Erhalt oder verweigern die Annahme. Der Absender kann es widerrufen.",
+  "category": "documents",
+  "subject": "name",
+  "roles": {
+    "sender": { "title": "Absender", "kinds": ["person", "institution", "company", "organization", "state"] },
+    "recipient": { "title": "Empfänger", "kinds": ["person", "institution", "company", "organization", "state"], "many": true }
+  },
+  "opener": "sender",
+  "host": "sender",
+  "states": {
+    "served": { "title": "Zugestellt", "tone": "info", "deadline": { "field": "replyUntil", "action": "lapse" } },
+    "acknowledged": { "title": "Empfang bestätigt", "tone": "success", "deadline": { "field": "validUntil", "action": "expire" } },
+    "refused": { "title": "Annahme verweigert", "tone": "danger", "final": true },
+    "lapsed": { "title": "Frist verstrichen", "tone": "warning", "final": true },
+    "revoked": { "title": "Widerrufen", "tone": "danger", "final": true },
+    "expired": { "title": "Abgelaufen", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Schriftstück zustellen",
+      "to": "served",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "choice",
+          "title": "Art",
+          "required": true,
+          "options": [
+            { "value": "note", "title": "Note" },
+            { "value": "decision", "title": "Bescheid" },
+            { "value": "judgment", "title": "Urteil" },
+            { "value": "summons", "title": "Ladung" },
+            { "value": "certificate", "title": "Urkunde" },
+            { "value": "other", "title": "Sonstiges Schriftstück" }
+          ]
+        },
+        { "name": "name", "type": "text", "title": "Titel", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Text", "required": true },
+        { "name": "annexes", "type": "files", "title": "Anlagen" },
+        { "name": "replyUntil", "type": "date", "title": "Bestätigung erbeten bis" },
+        { "name": "validUntil", "type": "date", "title": "Befristet bis" }
+      ]
+    },
+    "acknowledge": {
+      "title": "Empfang bestätigen",
+      "by": ["recipient"],
+      "from": ["served"],
+      "to": "acknowledged",
+      "when": "all",
+      "pins": ["name", "text"],
+      "style": "primary",
+      "fields": [{ "name": "remark", "type": "longtext", "title": "Bemerkung", "max": 5000 }]
+    },
+    "refuse": {
+      "title": "Annahme verweigern",
+      "by": ["recipient"],
+      "from": ["served"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "reply": {
+      "title": "Stellung nehmen",
+      "by": ["sender", "recipient"],
+      "from": ["served", "acknowledged"],
+      "concurrent": true,
+      "fields": [{ "name": "reply", "type": "longtext", "title": "Stellungnahme", "required": true, "max": 50000 }, { "name": "attachments", "type": "files", "title": "Anlagen" }]
+    },
+    "revoke": {
+      "title": "Schriftstück widerrufen",
+      "by": ["sender"],
+      "from": ["served", "acknowledged"],
+      "to": "revoked",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "lapse": {
+      "title": "Frist zur Bestätigung ist verstrichen",
+      "by": ["sender"],
+      "from": ["served"],
+      "to": "lapsed",
+      "internal": true
+    },
+    "expire": { "title": "Befristung ist abgelaufen", "by": ["sender"], "from": ["acknowledged"], "to": "expired", "internal": true }
+  }
+}

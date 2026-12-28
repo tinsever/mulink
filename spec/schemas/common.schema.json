@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gemeinsame Bausteine",
+  "description": "Kennungen, Zeiten und Werte, die mehrere Schemas verwenden.",
+  "$defs": {
+    "version": { "type": "string", "pattern": "^1\\.[0-9]+$", "description": "Protokollversion. Diese Fassung heißt \"1.0\"." },
+    "stateId": { "type": "string", "pattern": "^mn_[a-z2-7]{32}$", "description": "Staatskennung" },
+    "entityId": { "type": "string", "pattern": "^mn_[a-z2-7]{32}\\.[a-z0-9]{1,40}$", "description": "Teilnehmerkennung" },
+    "stateAddress": {
+      "type": "string",
+      "maxLength": 201,
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*|\\[[0-9a-f:]+\\])(?::[0-9]{1,5})?(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9._~-]+)*$",
+      "description": "Adresse eines Staates in Normalform"
+    },
+    "entityAddress": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*|\\[[0-9a-f:]+\\])(?::[0-9]{1,5})?(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9._~-]+)*$",
+      "description": "Adresse eines Teilnehmers in Normalform"
+    },
+    "uuid": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" },
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 in Kleinbuchstaben" },
+    "time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,9})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$"
+    },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$" },
+    "dateOrTime": { "anyOf": [{ "$ref": "#/$defs/date" }, { "$ref": "#/$defs/time" }] },
+    "integer": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+    "decimal": { "type": "string", "pattern": "^-?(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,8})?$" },
+    "key32": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$", "description": "32 Byte in Base64url ohne Auffüllzeichen" },
+    "jws": { "type": "string", "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]{86}$", "description": "JWS in Kompaktform mit Ed25519" },
+    "webUrl": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 2000 },
+    "kid": { "type": "string", "pattern": "^mn_[a-z2-7]{32}#[a-z0-9][a-z0-9_-]{0,31}$" },
+    "kind": { "enum": ["state", "person", "institution", "company", "bank", "organization", "player"], "description": "Art eines Teilnehmers" },
+    "caseType": { "type": "string", "maxLength": 100, "pattern": "^(?:[a-z0-9-]+(?:\\.[a-z0-9-]+)+:)?[a-z][a-z0-9-]*(?:\\.[a-z0-9-]+)*$" },
+    "topic": { "type": "string", "maxLength": 100, "pattern": "^(?:[a-z0-9-]+(?:\\.[a-z0-9-]+)+:)?[a-z][a-z0-9-]*(?:\\.[a-z0-9-]+)+$" },
+    "topicPattern": { "type": "string", "pattern": "^(?:\\*|[a-z0-9:._-]{1,95}(?:\\.\\*)?)$" },
+    "entityRef": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/entityId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "$ref": "#/$defs/entityAddress" },
+        "kind": { "$ref": "#/$defs/kind" }
+      },
+      "description": "Kurzform eines Teilnehmers"
+    },
+    "actor": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "id": { "$ref": "#/$defs/entityId" },
+        "address": { "$ref": "#/$defs/entityAddress" },
+        "office": { "type": "string", "maxLength": 200, "description": "Amt, in dem gehandelt wurde" },
+        "mandate": { "type": "string", "maxLength": 200, "description": "Vollmacht, auf die sich der Handelnde beruft" },
+        "automated": { "type": "boolean", "description": "true, wenn ein Programm oder eine Frist gehandelt hat" }
+      },
+      "description": "Wer im Namen des Teilnehmers gehandelt hat"
+    },
+    "money": {
+      "type": "object",
+      "required": ["amount", "currency", "issuer"],
+      "properties": {
+        "amount": { "type": "string", "pattern": "^(?:0|[1-9][0-9]{0,14})(?:\\.[0-9]{1,4})?$" },
+        "currency": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$" },
+        "issuer": { "$ref": "#/$defs/stateId" }
+      },
+      "description": "Betrag, Währungskürzel und Staat, der die Währung ausgibt"
+    },
+    "file": {
+      "type": "object",
+      "required": ["name", "mediaType", "size", "digest"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^/\\\\\\x00-\\x1f]+$" },
+        "mediaType": { "type": "string", "pattern": "^[A-Za-z0-9.+-]+/[A-Za-z0-9.+-]+$" },
+        "size": { "type": "integer", "minimum": 0 },
+        "digest": { "$ref": "#/$defs/digest" },
+        "content": { "type": "string", "contentEncoding": "base64", "description": "Inhalt in Base64 nach RFC 4648, Abschnitt 4, mit Auffüllzeichen" }
+      }
+    },
+    "files": { "type": "array", "items": { "$ref": "#/$defs/file" }, "maxItems": 20 }
+  }
+}

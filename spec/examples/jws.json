@@ -1,0 +1,55 @@
+{
+    "title": "Unterschrift Schritt für Schritt",
+    "steps": [
+        {
+            "step": 1,
+            "what": "Kopf als JSON-Text",
+            "value": "{\"alg\":\"EdDSA\",\"kid\":\"mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1\",\"typ\":\"mulink-status+jws\"}"
+        },
+        {
+            "step": 2,
+            "what": "Kopf in Base64url",
+            "value": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ"
+        },
+        {
+            "step": 3,
+            "what": "Inhalt als JSON-Text",
+            "value": "{\"mulink\":\"1.0\",\"credential\":\"e4702a4b-205f-8649-adc5-75166da0bab3\",\"issuer\":\"mn_kkvaddcmckutgw5wcq6x64vd563dljq7\",\"status\":\"valid\",\"checkedAt\":\"2027-01-15T10:00:00Z\"}"
+        },
+        {
+            "step": 4,
+            "what": "Inhalt in Base64url",
+            "value": "eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDEtMTVUMTA6MDA6MDBaIn0"
+        },
+        {
+            "step": 5,
+            "what": "Zu unterschreibende Zeichenkette (ASCII)",
+            "value": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDEtMTVUMTA6MDA6MDBaIn0"
+        },
+        {
+            "step": 6,
+            "what": "Geheimer Schlüssel k1 von Navaria (hexadezimal)",
+            "value": "5abe350a850386146c873d67b5b2dd8fc169ae43f62f9eacc73b4b70a3440e73"
+        },
+        {
+            "step": 7,
+            "what": "Ed25519-Unterschrift (hexadezimal)",
+            "value": "2610c9552544b9900b83d87c0d38b62e0bf06416b2bb89251eef22293a440db23025bc31adb6e7b25ab8c1b82c033812f8c573e84fadcf586e90464511a0960c"
+        },
+        {
+            "step": 8,
+            "what": "Unterschrift in Base64url",
+            "value": "JhDJVSVEuZALg9h8DTi2LgvwZBayu4klHu8iKTpEDbIwJbwxrbbnslq4wbgsAzgS-MVz6E-tz1hukEZFEaCWDA"
+        },
+        {
+            "step": 9,
+            "what": "JWS in Kompaktform",
+            "value": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDEtMTVUMTA6MDA6MDBaIn0.JhDJVSVEuZALg9h8DTi2LgvwZBayu4klHu8iKTpEDbIwJbwxrbbnslq4wbgsAzgS-MVz6E-tz1hukEZFEaCWDA"
+        },
+        {
+            "step": 10,
+            "what": "Prüfsumme des JWS",
+            "value": "a5e60b6e0d6df1c2d9e99ab1e4060387575aa1f72d2e33363d29d85b07087345"
+        }
+    ]
+}

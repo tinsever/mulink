@@ -1,0 +1,29 @@
+{
+  "id": "gesetzblatt",
+  "title": "Gesetzblatt",
+  "version": "1.0.0",
+  "requires": "1.0.0",
+  "description": "Führt das Gesetzesverzeichnis des Staates. Ratifizierte Verträge und verkündete Gesetze trägt es von selbst ein, gekündigte und aufgehobene kennzeichnet es.",
+  "class": "Gesetzblatt",
+  "namespace": "MuLink\\Gesetzblatt",
+  "source": "src",
+  "areas": {
+    "registers": { "required": true, "text": "Das Gesetzesverzeichnis ist ein Register." },
+    "diplomacy": { "text": "Neue Verträge kommen dann nicht mehr hinzu." },
+    "news": { "text": "Neue Einträge werden dann nicht mehr bekannt gemacht." }
+  },
+  "offices": {
+    "parlament": {
+      "title": "Parlament", "text": "Nimmt Gesetzentwürfe an, leitet die Abstimmung und verkündet Gesetze.", "office": "Präsidium des Parlaments",
+      "scopes": ["mulink.gesetzblatt:bill.*", "events.publish", "mail.send"], "kinds": ["institution", "state"],
+      "body": { "name": "Parlament", "text": "Berät und beschließt die Gesetze.", "services": ["mulink.gesetzblatt:bill"] }
+    }
+  },
+  "capabilities": ["mulink.gesetzblatt"],
+  "settings": [
+    { "name": "parliament", "type": "entity", "title": "Parlament", "kinds": ["institution"], "help": "Diese Behörde beschließt Gesetze. Ohne Angabe können das nur der Staat selbst und Behörden, die für ihn handeln dürfen." },
+    { "name": "treaties", "type": "boolean", "title": "Ratifizierte Verträge übernehmen", "area": "diplomacy" },
+    { "name": "announce", "type": "boolean", "title": "Neue Einträge als amtliche Bekanntmachung veröffentlichen", "area": "news" }
+  ],
+  "defaults": { "treaties": true, "announce": true }
+}

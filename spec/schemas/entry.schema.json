@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Protokolleintrag",
+  "description": "Inhalt eines JWS vom Typ mulink-entry+jws.",
+  "type": "object",
+  "required": ["mulink", "case", "type", "version", "host", "seq", "prev", "time", "status", "step"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "case": { "$ref": "common.schema.json#/$defs/uuid" },
+    "type": { "$ref": "common.schema.json#/$defs/caseType" },
+    "version": { "type": "integer", "minimum": 1 },
+    "host": { "$ref": "common.schema.json#/$defs/stateId", "description": "Protokollführender Staat" },
+    "seq": { "type": "integer", "minimum": 1 },
+    "prev": {
+      "anyOf": [{ "$ref": "common.schema.json#/$defs/digest" }, { "type": "null" }],
+      "description": "Prüfsumme des vorigen Eintrags, null beim ersten"
+    },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "status": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$", "description": "Zustand nach diesem Schritt" },
+    "step": { "$ref": "common.schema.json#/$defs/jws", "description": "Aufgenommener Schritt, unverändert" }
+  },
+  "if": { "properties": { "seq": { "const": 1 } } },
+  "then": { "properties": { "prev": { "type": "null" } } },
+  "else": { "properties": { "prev": { "$ref": "common.schema.json#/$defs/digest" } } }
+}

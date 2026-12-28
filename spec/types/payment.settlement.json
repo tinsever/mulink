@@ -1,0 +1,61 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "payment.settlement",
+  "version": 1,
+  "title": "Bankenausgleich",
+  "description": "Zwei Banken gleichen offene Verrechnungspositionen aus. Die Bank mit der Schuld schlägt vor, die Bank mit der Forderung führt das Protokoll und bestätigt.",
+  "category": "economy",
+  "roles": {
+    "debtorBank": { "title": "Bank mit der Schuld", "kinds": ["bank", "institution", "company", "state"] },
+    "creditorBank": { "title": "Bank mit der Forderung", "kinds": ["bank", "institution", "company", "state"] }
+  },
+  "opener": "debtorBank",
+  "host": "creditorBank",
+  "states": {
+    "proposed": { "title": "Vorgeschlagen", "tone": "warning" },
+    "settled": { "title": "Ausgeglichen", "tone": "success", "final": true },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "tone": "neutral", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Ausgleich vorschlagen",
+      "to": "proposed",
+      "fields": [
+        { "name": "amount", "type": "money", "title": "Auszugleichender Betrag", "required": true },
+        {
+          "name": "method", "type": "choice", "title": "Art des Ausgleichs", "required": true,
+          "options": [
+            { "value": "reserve", "title": "Übergabe von Geldreserven derselben Währung" },
+            { "value": "exchange", "title": "Zahlung in einer anderen Währung" },
+            { "value": "waiver", "title": "Erlass der Schuld" }
+          ]
+        },
+        { "name": "counterAmount", "type": "money", "title": "Gegenwert", "help": "Nur bei Zahlung in einer anderen Währung." },
+        { "name": "note", "type": "longtext", "title": "Bemerkung", "max": 2000 }
+      ]
+    },
+    "confirm": {
+      "title": "Ausgleich bestätigen",
+      "by": ["creditorBank"],
+      "from": ["proposed"],
+      "to": "settled",
+      "style": "primary"
+    },
+    "refuse": {
+      "title": "Ausgleich ablehnen",
+      "by": ["creditorBank"],
+      "from": ["proposed"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 2000 }]
+    },
+    "withdraw": {
+      "title": "Vorschlag zurückziehen",
+      "by": ["debtorBank"],
+      "from": ["proposed"],
+      "to": "withdrawn",
+      "style": "danger"
+    }
+  }
+}

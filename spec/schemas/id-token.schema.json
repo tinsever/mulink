@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ausweis bei der Anmeldung",
+  "description": "Inhalt des ID-Tokens nach OpenID Connect, JWS vom Typ JWT.",
+  "type": "object",
+  "required": ["iss", "sub", "aud", "iat", "exp", "nonce", "name", "preferred_username", "mulink_state", "mulink_state_name", "mulink_kind"],
+  "properties": {
+    "iss": { "type": "string", "pattern": "^https://\\S+$", "description": "https:// und die Adresse des Heimatstaats" },
+    "sub": { "$ref": "common.schema.json#/$defs/entityId" },
+    "aud": { "$ref": "common.schema.json#/$defs/webUrl", "description": "client_id des Dienstes" },
+    "iat": { "type": "integer" },
+    "exp": { "type": "integer" },
+    "nonce": { "type": "string", "maxLength": 250 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "preferred_username": { "$ref": "common.schema.json#/$defs/entityAddress" },
+    "mulink_state": { "$ref": "common.schema.json#/$defs/stateId" },
+    "mulink_state_name": { "type": "string", "maxLength": 120 },
+    "mulink_kind": { "$ref": "common.schema.json#/$defs/kind" },
+    "description": { "type": "string" },
+    "picture": { "type": "string" },
+    "mulink_offices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["institution", "institution_name", "title"],
+        "properties": {
+          "institution": { "$ref": "common.schema.json#/$defs/entityId" },
+          "institution_name": { "type": "string", "maxLength": 120 },
+          "title": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "mulink_credentials": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/jws" }, "maxItems": 20 }
+  }
+}

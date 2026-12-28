@@ -1,0 +1,90 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "visa.application",
+  "version": 1,
+  "title": "Visum",
+  "description": "Eine Figur beantragt die Einreise in einen anderen Staat. Die Visastelle entscheidet, kann nachfragen und ein erteiltes Visum widerrufen.",
+  "category": "administration",
+  "subject": "purpose",
+  "roles": {
+    "applicant": { "title": "Antragsteller", "kinds": ["person"] },
+    "authority": { "title": "Visastelle", "kinds": ["institution", "state"] }
+  },
+  "opener": "applicant",
+  "host": "authority",
+  "states": {
+    "submitted": { "title": "Eingereicht", "tone": "info" },
+    "question": { "title": "Rückfrage", "tone": "warning" },
+    "granted": { "title": "Erteilt", "tone": "success" },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "revoked": { "title": "Widerrufen", "tone": "danger", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Visum beantragen",
+      "to": "submitted",
+      "fields": [
+        { "name": "purpose", "type": "text", "title": "Zweck der Reise", "required": true, "max": 200 },
+        { "name": "arrival", "type": "date", "title": "Geplante Einreise", "required": true },
+        { "name": "departure", "type": "date", "title": "Geplante Ausreise" },
+        { "name": "remarks", "type": "longtext", "title": "Bemerkungen", "max": 5000 },
+        { "name": "documents", "type": "files", "title": "Unterlagen" }
+      ]
+    },
+    "ask": {
+      "title": "Rückfrage stellen",
+      "by": ["authority"],
+      "from": ["submitted"],
+      "to": "question",
+      "fields": [{ "name": "question", "type": "longtext", "title": "Frage", "required": true, "max": 5000 }]
+    },
+    "answer": {
+      "title": "Rückfrage beantworten",
+      "by": ["applicant"],
+      "from": ["question"],
+      "to": "submitted",
+      "fields": [
+        { "name": "answer", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 },
+        { "name": "documents", "type": "files", "title": "Unterlagen" }
+      ]
+    },
+    "grant": {
+      "title": "Visum erteilen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "granted",
+      "style": "primary",
+      "fields": [
+        { "name": "validFrom", "type": "date", "title": "Gültig ab", "required": true },
+        { "name": "validUntil", "type": "date", "title": "Gültig bis", "required": true },
+        { "name": "conditions", "type": "longtext", "title": "Auflagen", "max": 5000 }
+      ],
+      "issues": { "kind": "visa", "title": "Visum", "subject": "applicant", "validFrom": "validFrom", "validUntil": "validUntil", "claims": ["purpose", "conditions"] }
+    },
+    "refuse": {
+      "title": "Antrag ablehnen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["applicant"],
+      "from": ["submitted", "question"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "revoke": {
+      "title": "Visum widerrufen",
+      "by": ["authority"],
+      "from": ["granted"],
+      "to": "revoked",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }],
+      "credentialStatus": "revoked"
+    }
+  }
+}

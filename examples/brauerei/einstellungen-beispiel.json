@@ -1,0 +1,15 @@
+{
+    "schnittstelle": "https://navaria.example/mulink/api",
+    "zugangsschluessel": "mulink_hier_den_schluessel_eintragen",
+    "ware": "Bier",
+    "einheit": "Kiste",
+    "preis": "12.50",
+    "waehrung": "NAD",
+    "steuersatz": 7,
+    "konto": "Handelsbank Navaria, Konto 4711",
+    "spedition": "Nordfracht",
+    "anfangsbestand": 300,
+    "kistenJeTag": 100,
+    "lagergroesse": 1000,
+    "zahlungsmeldungenGlauben": false
+}

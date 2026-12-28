@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Beweisdatei",
+  "description": "Datei zum Prüfen eines Vorgangs oder einer Zustellung ohne die beteiligten Server.",
+  "type": "object",
+  "required": ["mulink", "kind", "title", "exportedAt", "entries", "keyLogs", "receipts"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "kind": { "const": "evidence" },
+    "case": { "$ref": "common.schema.json#/$defs/uuid" },
+    "type": { "$ref": "common.schema.json#/$defs/caseType" },
+    "title": { "type": "string", "maxLength": 200 },
+    "exportedAt": { "$ref": "common.schema.json#/$defs/time" },
+    "exportedBy": { "$ref": "common.schema.json#/$defs/stateId" },
+    "entries": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/jws" }, "description": "Vollständiges Protokoll ab Eintrag 1" },
+    "keyLogs": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/stateId" },
+      "additionalProperties": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/jws" }, "minItems": 1, "maxItems": 500 },
+      "description": "Schlüsselakte jedes Unterzeichners"
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["message", "receipt"],
+        "properties": { "message": { "$ref": "common.schema.json#/$defs/jws" }, "receipt": { "$ref": "common.schema.json#/$defs/jws" } }
+      }
+    },
+    "definition": { "$ref": "case-type.schema.json" }
+  },
+  "if": { "required": ["case"] },
+  "then": { "required": ["type"], "properties": { "entries": { "minItems": 1 } } },
+  "else": { "properties": { "entries": { "maxItems": 0 }, "receipts": { "minItems": 1 } } }
+}

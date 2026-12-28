@@ -1,0 +1,260 @@
+{
+    "title": "Schlüsselakte mit Wechsel, Widerruf und neuem Stammschlüssel",
+    "secrets": {
+        "warning": "TESTMATERIAL",
+        "k2SeedHex": "2705e0df758d8d8eb0c3e10f19d3121511abcf60c292aa3694f41aa4aa8386b4",
+        "k3SeedHex": "6e5e749c6929a21187844ee768ea45a9a2f9b0be432c1be0bf056e840a0f00d9",
+        "root2SeedHex": "86361c39814626c45ca108917328bcb2d5954f4fee1f9d7530ab649a52d7bd12"
+    },
+    "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+    "keyLog": [
+        "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiN0ZvUmVQVWNLcklYLWhYMTRpZDlRNFk1ZXJrcXRia1dTM251el9VSGFrdyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoicXFWcGdvM1RWdUJRT3BUQ2RtRzBVZnZ4cVZ1SjllaEVGS1VMUG1BRzBmayIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoifV19.jZD-Ky6ld5-YNJGTAWVblEgMGnHsRdej8BfrODFewfJ85kVbO7WJxNQ7KHWnalXzGzSuLn3r7cBqf-hUxXzQAg",
+        "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoxLCJ0aW1lIjoiMjAyNy0wMi0wMVQwMDowMDowMFoiLCJwcmV2IjoiYTVhNjllMzY2MDk0N2E1Y2JiZGQ3OGQxNWM2ZjUwMDc4OWVmYzgzZTdmNmFjN2ZkMjFlMzg0NjJiNDE4N2ZjZSIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJhY3RpdmUiLCJzaW5jZSI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn1dfQ.U5fccI8l7RJ27BOPx16UNbQg9rrqwMUzqg_ktashu23Rwkkx7gynfKm9lCP7Fk8-c2SqfPvCaM2BN4MraF-kAw",
+        "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoyLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoiLCJwcmV2IjoiYjQ0OTc0OTFkN2YzZWEwNDI2MTA4ZjVhNjg2MTY2M2VkODEyYmQwOWE3NmViZWJkYThhOGFlNzNhN2VkNTFjYiIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJyZXZva2VkIiwic2luY2UiOiIyMDI3LTAyLTAxVDAwOjAwOjAwWiIsInVudGlsIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifSx7ImtpZCI6ImszIiwicHVibGljIjoiVHAtSmJzM1lXOFdGLXVzLTFfQzJIMjNJSElDVmNELVlnaVpEMDBHREVESSIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifV19.lcjWBKQLhahWGpgZwcNoXwqaiE0lkWjdXKbwnmXawLkZPwM1GN02zS6e6xVFF2wtCdUiY32I5kwbKVXtv9dTDA",
+        "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjozLCJ0aW1lIjoiMjAyNy0wNC0wMVQwMDowMDowMFoiLCJwcmV2IjoiNTMwYzQyODgzMTg4ZDMwY2FjYjFkNWE3MjZkZjI0MDE2NjU5MTc2MjliMTA2Y2U2OTQ3Y2FhNWZkMDdlNTc3NyIsInJvb3QiOiIwQy0xV0RzTG8ybzdaOUpzVXpWR2FVajU3Vm54VzBuM1RDRVhscWZFaHdNIiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJyZXZva2VkIiwic2luY2UiOiIyMDI3LTAyLTAxVDAwOjAwOjAwWiIsInVudGlsIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifSx7ImtpZCI6ImszIiwicHVibGljIjoiVHAtSmJzM1lXOFdGLXVzLTFfQzJIMjNJSElDVmNELVlnaVpEMDBHREVESSIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifV19.uRzF74ZuheAe3OSUV6w6r430MewIIMnQrmAQNbCmU6QtUuCbPrV041oo6HtIvQewgHo_DAthEuojj0gPe9omCQ"
+    ],
+    "decoded": [
+        {
+            "header": {
+                "alg": "EdDSA",
+                "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#root",
+                "typ": "mulink-keys+jws"
+            },
+            "payload": {
+                "mulink": "1.0",
+                "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                "seq": 0,
+                "time": "2027-01-01T00:00:00Z",
+                "prev": null,
+                "root": "7FoRePUcKrIX-hX14id9Q4Y5erkqtbkWS3nuz_UHakw",
+                "keys": [
+                    {
+                        "kid": "k1",
+                        "public": "qqVpgo3TVuBQOpTCdmG0UfvxqVuJ9ehEFKULPmAG0fk",
+                        "status": "active",
+                        "since": "2027-01-01T00:00:00Z"
+                    }
+                ]
+            }
+        },
+        {
+            "header": {
+                "alg": "EdDSA",
+                "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#root",
+                "typ": "mulink-keys+jws"
+            },
+            "payload": {
+                "mulink": "1.0",
+                "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                "seq": 1,
+                "time": "2027-02-01T00:00:00Z",
+                "prev": "a5a69e3660947a5cbbdd78d15c6f500789efc83e7f6ac7fd21e38462b4187fce",
+                "root": "7FoRePUcKrIX-hX14id9Q4Y5erkqtbkWS3nuz_UHakw",
+                "keys": [
+                    {
+                        "kid": "k1",
+                        "public": "qqVpgo3TVuBQOpTCdmG0UfvxqVuJ9ehEFKULPmAG0fk",
+                        "status": "retired",
+                        "since": "2027-01-01T00:00:00Z",
+                        "until": "2027-02-01T00:00:00Z"
+                    },
+                    {
+                        "kid": "k2",
+                        "public": "HrEYajkJBYcTIhR3Lob0aJcASL2XQGQJ1GF3lksdVkg",
+                        "status": "active",
+                        "since": "2027-02-01T00:00:00Z"
+                    }
+                ]
+            }
+        },
+        {
+            "header": {
+                "alg": "EdDSA",
+                "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#root",
+                "typ": "mulink-keys+jws"
+            },
+            "payload": {
+                "mulink": "1.0",
+                "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                "seq": 2,
+                "time": "2027-03-01T00:00:00Z",
+                "prev": "b4497491d7f3ea0426108f5a6861663ed812bd09a76ebebda8a8ae73a7ed51cb",
+                "root": "7FoRePUcKrIX-hX14id9Q4Y5erkqtbkWS3nuz_UHakw",
+                "keys": [
+                    {
+                        "kid": "k1",
+                        "public": "qqVpgo3TVuBQOpTCdmG0UfvxqVuJ9ehEFKULPmAG0fk",
+                        "status": "retired",
+                        "since": "2027-01-01T00:00:00Z",
+                        "until": "2027-02-01T00:00:00Z"
+                    },
+                    {
+                        "kid": "k2",
+                        "public": "HrEYajkJBYcTIhR3Lob0aJcASL2XQGQJ1GF3lksdVkg",
+                        "status": "revoked",
+                        "since": "2027-02-01T00:00:00Z",
+                        "until": "2027-03-01T00:00:00Z"
+                    },
+                    {
+                        "kid": "k3",
+                        "public": "Tp-Jbs3YW8WF-us-1_C2H23IHICVcD-YgiZD00GDEDI",
+                        "status": "active",
+                        "since": "2027-03-01T00:00:00Z"
+                    }
+                ]
+            }
+        },
+        {
+            "header": {
+                "alg": "EdDSA",
+                "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#root",
+                "typ": "mulink-keys+jws"
+            },
+            "payload": {
+                "mulink": "1.0",
+                "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                "seq": 3,
+                "time": "2027-04-01T00:00:00Z",
+                "prev": "530c42883188d30cacb1d5a726df2401665917629b106ce6947caa5fd07e5777",
+                "root": "0C-1WDsLo2o7Z9JsUzVGaUj57VnxW0n3TCEXlqfEhwM",
+                "keys": [
+                    {
+                        "kid": "k1",
+                        "public": "qqVpgo3TVuBQOpTCdmG0UfvxqVuJ9ehEFKULPmAG0fk",
+                        "status": "retired",
+                        "since": "2027-01-01T00:00:00Z",
+                        "until": "2027-02-01T00:00:00Z"
+                    },
+                    {
+                        "kid": "k2",
+                        "public": "HrEYajkJBYcTIhR3Lob0aJcASL2XQGQJ1GF3lksdVkg",
+                        "status": "revoked",
+                        "since": "2027-02-01T00:00:00Z",
+                        "until": "2027-03-01T00:00:00Z"
+                    },
+                    {
+                        "kid": "k3",
+                        "public": "Tp-Jbs3YW8WF-us-1_C2H23IHICVcD-YgiZD00GDEDI",
+                        "status": "active",
+                        "since": "2027-03-01T00:00:00Z"
+                    }
+                ]
+            }
+        }
+    ],
+    "checks": [
+        {
+            "why": "Alte Unterschrift mit dem ausgemusterten Schlüssel",
+            "time": "2027-01-20T00:00:00Z",
+            "fresh": false,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDEtMjBUMDA6MDA6MDBaIn0.ITGE6ey8pBt3eWYklcr9uNWnoKlcfg1V9jLIgazPtzetP572koRhSi4nix4u8nsqfbAYdV0pY_o3QIxxZZ1zBA",
+            "result": "ok"
+        },
+        {
+            "why": "Noch innerhalb der Uhrtoleranz von 600 Sekunden",
+            "time": "2027-02-01T00:10:00Z",
+            "fresh": false,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDItMDFUMDA6MTA6MDBaIn0.FSwZ4tG7mX45LKOG_VnPQ8GAIRm7NjzFI65dpzGd8tNQXzOCHU0mK6soP3sPaG4caPyQ68DU65yu02NsdhSLAw",
+            "result": "ok"
+        },
+        {
+            "why": "Nach dem Ende des Schlüssels",
+            "time": "2027-02-01T00:10:01Z",
+            "fresh": false,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDItMDFUMDA6MTA6MDFaIn0.Z55WRnzwvAyriZNsb-gSix1hK0Wd_RKxOBUf0BdrVtpT4Iqu18ipuUTQ6ZglyczF3dvfF2UY8RNqFtnftCibCA",
+            "result": "unknown_key"
+        },
+        {
+            "why": "Noch innerhalb der Uhrtoleranz vor dem Beginn",
+            "time": "2027-01-31T23:50:00Z",
+            "fresh": false,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2syIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDEtMzFUMjM6NTA6MDBaIn0.EysuJ-bY2PDZbTWMhAYhHEV0KMxZaDFGS1sPur8U1XRh-KsPP4NNjHwz2alZXxBYO8JHuwI__KoAcIypUNF8AA",
+            "result": "ok"
+        },
+        {
+            "why": "Vor dem Beginn des Schlüssels",
+            "time": "2027-01-31T23:49:59Z",
+            "fresh": false,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2syIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDEtMzFUMjM6NDk6NTlaIn0.bznw6vcofFCRP9I73VLfiROh2QtoJhSHsfkL04-S6FScfw5KcehYQ5ewDAnlXGxmT3tlgvJ2y4iubmV9Pv75Bw",
+            "result": "unknown_key"
+        },
+        {
+            "why": "Gespeicherter Beleg mit einem später widerrufenen Schlüssel: gilt mit Vorbehalt",
+            "time": "2027-02-10T00:00:00Z",
+            "fresh": false,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2syIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDItMTBUMDA6MDA6MDBaIn0.AqKNIfQEwZx_Iw7viROxIhNEWpn_wLlI8stjBNc5YTMpKdq2KbzEqAb1bca0YK_gjq6gvGfRv3TmAMlL3zfvAw",
+            "result": "ok"
+        },
+        {
+            "why": "Neu eintreffende Nachricht mit demselben Schlüssel: Der Zeitpunkt kann gefälscht sein",
+            "time": "2027-02-10T00:00:00Z",
+            "fresh": true,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2syIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDItMTBUMDA6MDA6MDBaIn0.AqKNIfQEwZx_Iw7viROxIhNEWpn_wLlI8stjBNc5YTMpKdq2KbzEqAb1bca0YK_gjq6gvGfRv3TmAMlL3zfvAw",
+            "result": "unknown_key"
+        },
+        {
+            "why": "Aktueller Schlüssel",
+            "time": "2027-05-01T00:00:00Z",
+            "fresh": true,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2szIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDUtMDFUMDA6MDA6MDBaIn0.DPCF2hYaxU1NFfHPOm1thqDGbm3OrnDtM1yHOBZSTmHJejSXJ_LftWd3PZDLNtvP6AjUsWtPSeGjLJLktKdcCw",
+            "result": "ok"
+        },
+        {
+            "why": "Unbekannter Schlüssel",
+            "time": "2027-05-01T00:00:00Z",
+            "fresh": true,
+            "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2s5IiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiZTQ3MDJhNGItMjA1Zi04NjQ5LWFkYzUtNzUxNjZkYTBiYWIzIiwiaXNzdWVyIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDUtMDFUMDA6MDA6MDBaIn0.CFo-5xu-K2nOjgtjLxiksRmc0LM4mTdCvQbNuBB61_bGTtOWwJxfwm8mPdOnV40T055_KhH7mbwX6vozVfQ6AQ",
+            "result": "unknown_key"
+        }
+    ],
+    "invalidKeyLogs": [
+        {
+            "why": "Der erste Stammschlüssel gehört zu einer anderen Kennung",
+            "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMlQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiY3JRQndzeFVfQW1tWG1wcU02M0I1QUFsaHlsNm1CWWZab3pJSW4xTE91YyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoidnQtaW1QTnJqSlkxNWl0OURRYVNLNll0dGFkdmlMNnppMjR0ZDRwRkpQOCIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMlQwMDowMDowMFoifV19.mri4qOK5SIZTT_HpWIU06hFdByR-uJ_324CWySu2m3Upqy4pbLCRYoaHpl6thex2tOonMmGzvq0mDgA7L9EmCg"
+            ],
+            "result": "invalid_signature"
+        },
+        {
+            "why": "Ein Eintrag fehlt",
+            "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiN0ZvUmVQVWNLcklYLWhYMTRpZDlRNFk1ZXJrcXRia1dTM251el9VSGFrdyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoicXFWcGdvM1RWdUJRT3BUQ2RtRzBVZnZ4cVZ1SjllaEVGS1VMUG1BRzBmayIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoifV19.jZD-Ky6ld5-YNJGTAWVblEgMGnHsRdej8BfrODFewfJ85kVbO7WJxNQ7KHWnalXzGzSuLn3r7cBqf-hUxXzQAg",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoyLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoiLCJwcmV2IjoiYjQ0OTc0OTFkN2YzZWEwNDI2MTA4ZjVhNjg2MTY2M2VkODEyYmQwOWE3NmViZWJkYThhOGFlNzNhN2VkNTFjYiIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJyZXZva2VkIiwic2luY2UiOiIyMDI3LTAyLTAxVDAwOjAwOjAwWiIsInVudGlsIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifSx7ImtpZCI6ImszIiwicHVibGljIjoiVHAtSmJzM1lXOFdGLXVzLTFfQzJIMjNJSElDVmNELVlnaVpEMDBHREVESSIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifV19.lcjWBKQLhahWGpgZwcNoXwqaiE0lkWjdXKbwnmXawLkZPwM1GN02zS6e6xVFF2wtCdUiY32I5kwbKVXtv9dTDA"
+            ],
+            "result": "invalid_signature"
+        },
+        {
+            "why": "Ein alter Schlüssel ist verschwunden",
+            "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiN0ZvUmVQVWNLcklYLWhYMTRpZDlRNFk1ZXJrcXRia1dTM251el9VSGFrdyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoicXFWcGdvM1RWdUJRT3BUQ2RtRzBVZnZ4cVZ1SjllaEVGS1VMUG1BRzBmayIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoifV19.jZD-Ky6ld5-YNJGTAWVblEgMGnHsRdej8BfrODFewfJ85kVbO7WJxNQ7KHWnalXzGzSuLn3r7cBqf-hUxXzQAg",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoxLCJ0aW1lIjoiMjAyNy0wMi0wMVQwMDowMDowMFoiLCJwcmV2IjoiYTVhNjllMzY2MDk0N2E1Y2JiZGQ3OGQxNWM2ZjUwMDc4OWVmYzgzZTdmNmFjN2ZkMjFlMzg0NjJiNDE4N2ZjZSIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazIiLCJwdWJsaWMiOiJIckVZYWprSkJZY1RJaFIzTG9iMGFKY0FTTDJYUUdRSjFHRjNsa3NkVmtnIiwic3RhdHVzIjoiYWN0aXZlIiwic2luY2UiOiIyMDI3LTAyLTAxVDAwOjAwOjAwWiJ9XX0.kFA8g6-ZgB-1c08C7wmAl_9JOqoXMpaP_ypzntSejD0f8K7VrqCMEjAfuSHenzn4cmpAiUQsahO-eqmmSUHSAg"
+            ],
+            "result": "invalid_signature"
+        },
+        {
+            "why": "Ein widerrufener Schlüssel ist wieder aktiv",
+            "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiN0ZvUmVQVWNLcklYLWhYMTRpZDlRNFk1ZXJrcXRia1dTM251el9VSGFrdyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoicXFWcGdvM1RWdUJRT3BUQ2RtRzBVZnZ4cVZ1SjllaEVGS1VMUG1BRzBmayIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoifV19.jZD-Ky6ld5-YNJGTAWVblEgMGnHsRdej8BfrODFewfJ85kVbO7WJxNQ7KHWnalXzGzSuLn3r7cBqf-hUxXzQAg",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoxLCJ0aW1lIjoiMjAyNy0wMi0wMVQwMDowMDowMFoiLCJwcmV2IjoiYTVhNjllMzY2MDk0N2E1Y2JiZGQ3OGQxNWM2ZjUwMDc4OWVmYzgzZTdmNmFjN2ZkMjFlMzg0NjJiNDE4N2ZjZSIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJhY3RpdmUiLCJzaW5jZSI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn1dfQ.U5fccI8l7RJ27BOPx16UNbQg9rrqwMUzqg_ktashu23Rwkkx7gynfKm9lCP7Fk8-c2SqfPvCaM2BN4MraF-kAw",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoyLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoiLCJwcmV2IjoiYjQ0OTc0OTFkN2YzZWEwNDI2MTA4ZjVhNjg2MTY2M2VkODEyYmQwOWE3NmViZWJkYThhOGFlNzNhN2VkNTFjYiIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJyZXZva2VkIiwic2luY2UiOiIyMDI3LTAyLTAxVDAwOjAwOjAwWiIsInVudGlsIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifSx7ImtpZCI6ImszIiwicHVibGljIjoiVHAtSmJzM1lXOFdGLXVzLTFfQzJIMjNJSElDVmNELVlnaVpEMDBHREVESSIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifV19.lcjWBKQLhahWGpgZwcNoXwqaiE0lkWjdXKbwnmXawLkZPwM1GN02zS6e6xVFF2wtCdUiY32I5kwbKVXtv9dTDA",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjozLCJ0aW1lIjoiMjAyNy0wNC0wMVQwMDowMDowMFoiLCJwcmV2IjoiNTMwYzQyODgzMTg4ZDMwY2FjYjFkNWE3MjZkZjI0MDE2NjU5MTc2MjliMTA2Y2U2OTQ3Y2FhNWZkMDdlNTc3NyIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJhY3RpdmUiLCJzaW5jZSI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMyIsInB1YmxpYyI6IlRwLUpiczNZVzhXRi11cy0xX0MySDIzSUhJQ1ZjRC1ZZ2laRDAwR0RFREkiLCJzdGF0dXMiOiJhY3RpdmUiLCJzaW5jZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn1dfQ.JKYwqjqqbb1-kNAq5XzNMEiwqXajKfYFUgf4OWUxsA9Bzb-eRvgJqfWRaRz5jLTstrA0ymLN2t1uY71RFiNQCA"
+            ],
+            "result": "invalid_signature"
+        },
+        {
+            "why": "Mit dem neuen statt dem vorigen Stammschlüssel unterschrieben",
+            "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+            "keyLog": [
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjowLCJ0aW1lIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJwcmV2IjpudWxsLCJyb290IjoiN0ZvUmVQVWNLcklYLWhYMTRpZDlRNFk1ZXJrcXRia1dTM251el9VSGFrdyIsImtleXMiOlt7ImtpZCI6ImsxIiwicHVibGljIjoicXFWcGdvM1RWdUJRT3BUQ2RtRzBVZnZ4cVZ1SjllaEVGS1VMUG1BRzBmayIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoifV19.jZD-Ky6ld5-YNJGTAWVblEgMGnHsRdej8BfrODFewfJ85kVbO7WJxNQ7KHWnalXzGzSuLn3r7cBqf-hUxXzQAg",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoxLCJ0aW1lIjoiMjAyNy0wMi0wMVQwMDowMDowMFoiLCJwcmV2IjoiYTVhNjllMzY2MDk0N2E1Y2JiZGQ3OGQxNWM2ZjUwMDc4OWVmYzgzZTdmNmFjN2ZkMjFlMzg0NjJiNDE4N2ZjZSIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJhY3RpdmUiLCJzaW5jZSI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn1dfQ.U5fccI8l7RJ27BOPx16UNbQg9rrqwMUzqg_ktashu23Rwkkx7gynfKm9lCP7Fk8-c2SqfPvCaM2BN4MraF-kAw",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjoyLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoiLCJwcmV2IjoiYjQ0OTc0OTFkN2YzZWEwNDI2MTA4ZjVhNjg2MTY2M2VkODEyYmQwOWE3NmViZWJkYThhOGFlNzNhN2VkNTFjYiIsInJvb3QiOiI3Rm9SZVBVY0tySVgtaFgxNGlkOVE0WTVlcmtxdGJrV1MzbnV6X1VIYWt3Iiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJyZXZva2VkIiwic2luY2UiOiIyMDI3LTAyLTAxVDAwOjAwOjAwWiIsInVudGlsIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifSx7ImtpZCI6ImszIiwicHVibGljIjoiVHAtSmJzM1lXOFdGLXVzLTFfQzJIMjNJSElDVmNELVlnaVpEMDBHREVESSIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifV19.lcjWBKQLhahWGpgZwcNoXwqaiE0lkWjdXKbwnmXawLkZPwM1GN02zS6e6xVFF2wtCdUiY32I5kwbKVXtv9dTDA",
+                "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I3Jvb3QiLCJ0eXAiOiJtdWxpbmsta2V5cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic2VxIjozLCJ0aW1lIjoiMjAyNy0wNC0wMVQwMDowMDowMFoiLCJwcmV2IjoiNTMwYzQyODgzMTg4ZDMwY2FjYjFkNWE3MjZkZjI0MDE2NjU5MTc2MjliMTA2Y2U2OTQ3Y2FhNWZkMDdlNTc3NyIsInJvb3QiOiIwQy0xV0RzTG8ybzdaOUpzVXpWR2FVajU3Vm54VzBuM1RDRVhscWZFaHdNIiwia2V5cyI6W3sia2lkIjoiazEiLCJwdWJsaWMiOiJxcVZwZ28zVFZ1QlFPcFRDZG1HMFVmdnhxVnVKOWVoRUZLVUxQbUFHMGZrIiwic3RhdHVzIjoicmV0aXJlZCIsInNpbmNlIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ1bnRpbCI6IjIwMjctMDItMDFUMDA6MDA6MDBaIn0seyJraWQiOiJrMiIsInB1YmxpYyI6IkhyRVlhamtKQlljVEloUjNMb2IwYUpjQVNMMlhRR1FKMUdGM2xrc2RWa2ciLCJzdGF0dXMiOiJyZXZva2VkIiwic2luY2UiOiIyMDI3LTAyLTAxVDAwOjAwOjAwWiIsInVudGlsIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifSx7ImtpZCI6ImszIiwicHVibGljIjoiVHAtSmJzM1lXOFdGLXVzLTFfQzJIMjNJSElDVmNELVlnaVpEMDBHREVESSIsInN0YXR1cyI6ImFjdGl2ZSIsInNpbmNlIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifV19.Lvz_laPv1t7IdRFdYt7eFhBa1GWlaAxQ7IISBxSRmPFRr4FkPzfXA2p2vQkJl3tAqzr1nTyPgs81o3Z0shimBg"
+            ],
+            "result": "invalid_signature"
+        }
+    ]
+}

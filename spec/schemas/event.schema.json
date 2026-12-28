@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ereignis",
+  "description": "Inhalt eines JWS vom Typ mulink-event+jws.",
+  "type": "object",
+  "required": ["mulink", "id", "topic", "origin", "source", "time", "title", "visibility", "data"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "topic": { "$ref": "common.schema.json#/$defs/topic" },
+    "origin": { "$ref": "common.schema.json#/$defs/stateId", "description": "Herausgebender Staat" },
+    "source": {
+      "allOf": [{ "$ref": "common.schema.json#/$defs/entityRef" }],
+      "properties": { "actor": { "$ref": "common.schema.json#/$defs/actor" } },
+      "description": "Teilnehmer, der spricht"
+    },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "summary": { "type": "string", "maxLength": 2000 },
+    "body": { "type": "string", "maxLength": 200000 },
+    "visibility": { "enum": ["public", "partners", "selected"] },
+    "data": { "type": "object" },
+    "replaces": { "$ref": "common.schema.json#/$defs/uuid", "description": "Früheres Ereignis, das damit zurückgezogen ist" },
+    "expires": { "$ref": "common.schema.json#/$defs/dateOrTime" }
+  },
+  "if": { "required": ["replaces"] },
+  "else": {
+    "allOf": [
+      { "if": { "properties": { "topic": { "const": "diplomacy.recognition" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/recognition" } } } },
+      { "if": { "properties": { "topic": { "const": "exchange.prices" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/exchangePrices" } } } },
+      { "if": { "properties": { "topic": { "const": "exchange.listing" } } }, "then": { "properties": { "data": { "$ref": "#/$defs/exchangeListing" } } } }
+    ]
+  },
+  "$defs": {
+    "recognition": {
+      "type": "object",
+      "required": ["state", "status"],
+      "properties": {
+        "state": { "$ref": "common.schema.json#/$defs/stateId" },
+        "status": { "enum": ["recognized", "none", "suspended"] },
+        "note": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "securityId": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Kennung des Wertpapiers bei dieser Börse" },
+    "symbol": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Kürzel an dieser Börse" },
+    "securityName": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "securityKind": { "type": "string", "minLength": 1, "maxLength": 100, "description": "share, bond oder ein späterer Wert" },
+    "tradingCurrency": {
+      "type": "object",
+      "description": "Währung, in der die Börse handelt",
+      "required": ["code", "issuer"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{1,7}$" },
+        "issuer": { "$ref": "common.schema.json#/$defs/stateId" }
+      }
+    },
+    "exchangePrices": {
+      "type": "object",
+      "required": ["day", "exchange", "securities"],
+      "properties": {
+        "day": { "$ref": "common.schema.json#/$defs/date", "description": "Beendeter Handelstag" },
+        "exchange": { "$ref": "common.schema.json#/$defs/entityRef" },
+        "currency": { "$ref": "#/$defs/tradingCurrency" },
+        "securities": { "type": "array", "items": { "$ref": "#/$defs/quote" } }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "required": ["id", "symbol", "name", "kind", "status"],
+      "properties": {
+        "id": { "$ref": "#/$defs/securityId" },
+        "symbol": { "$ref": "#/$defs/symbol" },
+        "name": { "$ref": "#/$defs/securityName" },
+        "kind": { "$ref": "#/$defs/securityKind" },
+        "status": { "type": "string", "minLength": 1, "maxLength": 40, "description": "listed, suspended oder ein späterer Wert" },
+        "issuer": { "$ref": "common.schema.json#/$defs/entityRef" },
+        "price": { "$ref": "common.schema.json#/$defs/money" },
+        "priceDay": { "$ref": "common.schema.json#/$defs/date" },
+        "change": { "$ref": "common.schema.json#/$defs/decimal", "description": "Veränderung in Prozent" },
+        "volume": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "issuePrice": { "$ref": "common.schema.json#/$defs/money" }
+      }
+    },
+    "exchangeListing": {
+      "type": "object",
+      "required": ["event", "security", "symbol", "name", "kind"],
+      "properties": {
+        "event": { "type": "string", "minLength": 1, "maxLength": 40, "description": "admitted, issue, allotted, failed, dividend, ended oder ein späterer Wert" },
+        "security": { "$ref": "#/$defs/securityId" },
+        "symbol": { "$ref": "#/$defs/symbol" },
+        "name": { "$ref": "#/$defs/securityName" },
+        "kind": { "$ref": "#/$defs/securityKind" },
+        "currency": { "$ref": "#/$defs/tradingCurrency" },
+        "issue": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "price": { "$ref": "common.schema.json#/$defs/money" },
+        "quantity": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "closesAt": { "$ref": "common.schema.json#/$defs/time" },
+        "allotted": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "demand": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "perUnit": { "$ref": "common.schema.json#/$defs/money" },
+        "payAt": { "$ref": "common.schema.json#/$defs/time" }
+      },
+      "allOf": [
+        { "if": { "properties": { "event": { "const": "issue" } } }, "then": { "required": ["issue", "price", "quantity", "closesAt"] } },
+        { "if": { "properties": { "event": { "const": "allotted" } } }, "then": { "required": ["issue", "allotted"] } },
+        { "if": { "properties": { "event": { "const": "failed" } } }, "then": { "required": ["issue"] } },
+        { "if": { "properties": { "event": { "const": "dividend" } } }, "then": { "required": ["perUnit", "payAt"] } }
+      ]
+    }
+  }
+}

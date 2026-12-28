@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vorgangsart",
+  "description": "Beschreibung einer Vorgangsart nach 05-vorgaenge.md.",
+  "type": "object",
+  "required": ["type", "version", "title", "roles", "opener", "host", "states", "actions"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "type": { "$ref": "common.schema.json#/$defs/caseType" },
+    "version": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "description": { "type": "string", "maxLength": 3000 },
+    "category": { "type": "string", "maxLength": 60, "description": "Gruppe für die Anzeige, etwa administration, diplomacy, documents, economy" },
+    "subject": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$", "description": "Feld, dessen Wert den Titel eines Vorgangs ergänzt" },
+    "roles": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 60,
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+      "additionalProperties": { "$ref": "#/$defs/role" }
+    },
+    "opener": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$", "description": "Rolle, die den Vorgang eröffnet" },
+    "host": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$", "description": "Rolle, deren Staat das Protokoll führt, oder \"opener\"" },
+    "states": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 60,
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+      "additionalProperties": { "$ref": "#/$defs/state" }
+    },
+    "actions": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 60,
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+      "required": ["open"],
+      "properties": { "open": { "allOf": [{ "$ref": "#/$defs/action" }, { "required": ["to"] }] } },
+      "additionalProperties": { "allOf": [{ "$ref": "#/$defs/action" }, { "required": ["by", "from"] }] }
+    }
+  },
+  "$defs": {
+    "decimalLimit": { "anyOf": [{ "$ref": "common.schema.json#/$defs/decimal" }, { "$ref": "common.schema.json#/$defs/integer" }] },
+    "role": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kinds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/kind" }, "minItems": 1 },
+        "many": { "type": "boolean" },
+        "min": { "type": "integer", "minimum": 0, "maximum": 50 },
+        "optional": { "type": "boolean" }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "tone": { "enum": ["info", "success", "warning", "danger", "neutral"] },
+        "final": { "type": "boolean" },
+        "deadline": {
+          "type": "object",
+          "required": ["field", "action"],
+          "properties": {
+            "field": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" },
+            "action": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" }
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "by": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" }, "minItems": 1 },
+        "from": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" }, "minItems": 1 },
+        "to": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/field" }, "maxItems": 60 },
+        "when": { "const": "all" },
+        "pins": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" } },
+        "resets": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" } },
+        "clears": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" } },
+        "concurrent": { "type": "boolean" },
+        "internal": { "type": "boolean" },
+        "style": { "enum": ["primary", "danger"] },
+        "scope": { "type": "string", "maxLength": 100 },
+        "issues": {
+          "type": "object",
+          "required": ["kind", "subject"],
+          "properties": {
+            "kind": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "subject": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+            "validFrom": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" },
+            "validUntil": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" },
+            "claims": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" } }
+          }
+        },
+        "credentialStatus": { "enum": ["valid", "suspended", "revoked"] }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["name", "type", "title"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" },
+        "type": {
+          "enum": ["text", "longtext", "integer", "decimal", "boolean", "date", "datetime", "choice", "money", "entity", "reference", "files", "list"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "help": { "type": "string", "maxLength": 500 },
+        "required": { "type": "boolean" },
+        "default": { "type": ["string", "number", "boolean"] },
+        "min": {},
+        "max": {},
+        "kinds": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/kind" },
+          "minItems": 1,
+          "description": "Vorschlag für die Auswahl bei entity"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "title"],
+            "properties": { "value": { "type": "string", "minLength": 1, "maxLength": 100 }, "title": { "type": "string", "minLength": 1, "maxLength": 200 } }
+          },
+          "minItems": 1
+        },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/column" }, "minItems": 1, "maxItems": 60 }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "choice" } }, "required": ["type"] }, "then": { "required": ["options"] } },
+        {
+          "if": { "properties": { "type": { "enum": ["text", "longtext", "list"] } } },
+          "then": { "properties": { "max": { "type": "integer", "minimum": 1 }, "min": false } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "integer" } }, "required": ["type"] },
+          "then": { "properties": { "min": { "$ref": "common.schema.json#/$defs/integer" }, "max": { "$ref": "common.schema.json#/$defs/integer" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "decimal" } }, "required": ["type"] },
+          "then": { "properties": { "min": { "$ref": "#/$defs/decimalLimit" }, "max": { "$ref": "#/$defs/decimalLimit" } } }
+        },
+        { "if": { "properties": { "type": { "const": "list" } }, "required": ["type"] }, "then": { "required": ["fields"] } }
+      ]
+    },
+    "column": {
+      "type": "object",
+      "description": "Spalte einer Liste. Listen enthalten keine Listen.",
+      "required": ["name", "type", "title"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,40}$" },
+        "type": { "enum": ["text", "longtext", "integer", "decimal", "boolean", "date", "datetime", "choice", "money", "entity", "reference", "files"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "help": { "type": "string", "maxLength": 500 },
+        "required": { "type": "boolean" },
+        "default": { "type": ["string", "number", "boolean"] },
+        "min": {},
+        "max": {},
+        "kinds": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/kind" },
+          "minItems": 1,
+          "description": "Vorschlag für die Auswahl bei entity"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "title"],
+            "properties": { "value": { "type": "string", "minLength": 1, "maxLength": 100 }, "title": { "type": "string", "minLength": 1, "maxLength": 200 } }
+          },
+          "minItems": 1
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "choice" } }, "required": ["type"] }, "then": { "required": ["options"] } },
+        {
+          "if": { "properties": { "type": { "enum": ["text", "longtext", "list"] } } },
+          "then": { "properties": { "max": { "type": "integer", "minimum": 1 }, "min": false } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "integer" } }, "required": ["type"] },
+          "then": { "properties": { "min": { "$ref": "common.schema.json#/$defs/integer" }, "max": { "$ref": "common.schema.json#/$defs/integer" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "decimal" } }, "required": ["type"] },
+          "then": { "properties": { "min": { "$ref": "#/$defs/decimalLimit" }, "max": { "$ref": "#/$defs/decimalLimit" } } }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "boerse",
+  "title": "Börse",
+  "version": "1.0.0",
+  "requires": "1.0.0",
+  "description": "Wertpapierbörse auf dem Kontobuch der Bank: Zulassung, Emission, Orderbuch, Ausführung und Abrechnung, Depots, Kursverlauf, Dividenden, Anleihen. Aufträge kommen auch aus Partnerstaaten.",
+  "class": "Boerse",
+  "namespace": "MuLink\\Boerse",
+  "source": "src",
+  "needs": ["wisim"],
+  "standardTypes": ["securities.order"],
+  "scopes": {
+    "boerse.trade": "Wertpapiere kaufen und verkaufen",
+    "boerse.issue": "Wertpapiere ausgeben und Dividenden zahlen",
+    "boerse.manage": "Börse führen: Zulassung, Handel, Gebühren"
+  },
+  "offices": {
+    "boersenleitung": {
+      "title": "Börsenleitung und Börsenaufsicht",
+      "text": "Lässt Wertpapiere zu, setzt den Handel aus und legt Gebühren fest.",
+      "office": "Leitung der Börse",
+      "scopes": ["boerse.manage", "securities.order.report", "securities.order.complete", "securities.order.refuse", "securities.order.end", "bank.view", "mail.send"],
+      "kinds": ["institution", "company", "bank"],
+      "body": { "name": "Börse", "aliases": ["Börse {staat}"], "text": "Führt den Handel mit Wertpapieren und beaufsichtigt ihn." }
+    },
+    "wertpapiere": {
+      "title": "Eigene Wertpapiere",
+      "text": "Bringt Aktien und Anleihen an die Börse, zahlt Dividenden und handelt mit Wertpapieren.",
+      "office": "Leitung der Finanzen",
+      "scopes": ["boerse.issue", "boerse.trade", "bank.view", "mail.send"],
+      "kinds": ["company", "bank", "institution", "state"]
+    }
+  },
+  "topics": {
+    "exchange.listing": "Zulassungen und Emissionen",
+    "exchange.prices": "Börsenkurse"
+  },
+  "capabilities": ["exchange"],
+  "settingsRoute": "boerse/verwaltung"
+}

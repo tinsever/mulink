@@ -1,0 +1,76 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "payment.transfer",
+  "version": 1,
+  "title": "Überweisung",
+  "description": "Geld fließt von einem Konto zu einem Konto bei einer Bank in einem anderen Staat. Die Bank des Empfängers führt das Protokoll und schreibt gut. Erst mit der Gutschrift buchen beide Seiten.",
+  "category": "economy",
+  "subject": "purpose",
+  "roles": {
+    "payerBank": { "title": "Bank des Zahlers", "kinds": ["bank", "institution", "company", "state"] },
+    "payeeBank": { "title": "Bank des Empfängers", "kinds": ["bank", "institution", "company", "state"] },
+    "payer": { "title": "Zahler" },
+    "payee": { "title": "Empfänger" }
+  },
+  "opener": "payer",
+  "host": "payeeBank",
+  "states": {
+    "submitted": { "title": "Beauftragt", "tone": "info" },
+    "authorized": { "title": "Freigegeben", "tone": "info" },
+    "completed": { "title": "Gutgeschrieben", "tone": "success", "final": true },
+    "declined": { "title": "Bank des Zahlers lehnt ab", "tone": "danger", "final": true },
+    "rejected": { "title": "Bank des Empfängers lehnt ab", "tone": "danger", "final": true },
+    "cancelled": { "title": "Zurückgezogen", "tone": "neutral", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Geld überweisen",
+      "to": "submitted",
+      "fields": [
+        { "name": "amount", "type": "money", "title": "Betrag", "required": true },
+        { "name": "payerAccount", "type": "text", "title": "Konto des Zahlers", "max": 60 },
+        { "name": "payeeAccount", "type": "text", "title": "Konto des Empfängers", "required": true, "max": 60 },
+        { "name": "purpose", "type": "text", "title": "Verwendungszweck", "required": true, "max": 200 },
+        { "name": "invoice", "type": "reference", "title": "Rechnung" },
+        { "name": "loan", "type": "reference", "title": "Kredit" }
+      ]
+    },
+    "authorize": {
+      "title": "Zahlung freigeben",
+      "by": ["payerBank"],
+      "from": ["submitted"],
+      "to": "authorized",
+      "style": "primary"
+    },
+    "decline": {
+      "title": "Freigabe verweigern",
+      "by": ["payerBank"],
+      "from": ["submitted"],
+      "to": "declined",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 2000 }]
+    },
+    "credit": {
+      "title": "Gutschreiben",
+      "by": ["payeeBank"],
+      "from": ["submitted", "authorized"],
+      "to": "completed",
+      "style": "primary"
+    },
+    "reject": {
+      "title": "Zahlung zurückweisen",
+      "by": ["payeeBank"],
+      "from": ["submitted", "authorized"],
+      "to": "rejected",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 2000 }]
+    },
+    "cancel": {
+      "title": "Überweisung zurückziehen",
+      "by": ["payer"],
+      "from": ["submitted", "authorized"],
+      "to": "cancelled",
+      "style": "danger"
+    }
+  }
+}

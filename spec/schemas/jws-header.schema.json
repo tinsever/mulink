@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JWS-Kopf",
+  "description": "Geschützter Kopf jeder Unterschrift.",
+  "type": "object",
+  "required": ["alg", "kid", "typ"],
+  "properties": {
+    "alg": { "const": "EdDSA" },
+    "kid": { "$ref": "common.schema.json#/$defs/kid" },
+    "typ": {
+      "enum": [
+        "mulink-keys+jws",
+        "mulink-profile+jws",
+        "mulink-entity+jws",
+        "mulink-message+jws",
+        "mulink-receipt+jws",
+        "mulink-step+jws",
+        "mulink-entry+jws",
+        "mulink-event+jws",
+        "mulink-credential+jws",
+        "mulink-status+jws",
+        "JWT"
+      ]
+    }
+  },
+  "not": { "required": ["crit"] }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "passport.application",
+  "version": 1,
+  "title": "Reisepass",
+  "description": "Eine Figur beantragt einen Reisepass. Andere Staaten können ihn jederzeit prüfen.",
+  "category": "administration",
+  "subject": "fullName",
+  "roles": { "applicant": { "title": "Antragsteller", "kinds": ["person"] }, "authority": { "title": "Passbehörde", "kinds": ["institution", "state"] } },
+  "opener": "applicant",
+  "host": "authority",
+  "states": {
+    "submitted": { "title": "Eingereicht", "tone": "info" },
+    "question": { "title": "Rückfrage", "tone": "warning" },
+    "granted": { "title": "Ausgestellt", "tone": "success" },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "revoked": { "title": "Widerrufen", "tone": "danger", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Reisepass beantragen",
+      "to": "submitted",
+      "fields": [
+        { "name": "fullName", "type": "text", "title": "Vollständiger Name", "required": true, "max": 120 },
+        { "name": "nationality", "type": "text", "title": "Staatsangehörigkeit", "required": true, "max": 120 },
+        { "name": "birthDate", "type": "text", "title": "Geburtsdatum", "max": 60, "help": "Auch nach eigener Zeitrechnung" },
+        { "name": "birthPlace", "type": "text", "title": "Geburtsort", "max": 120 },
+        { "name": "residence", "type": "text", "title": "Wohnort", "max": 160 },
+        { "name": "photo", "type": "files", "title": "Lichtbild" },
+        { "name": "remarks", "type": "longtext", "title": "Bemerkungen", "max": 5000 }
+      ]
+    },
+    "ask": {
+      "title": "Rückfrage stellen",
+      "by": ["authority"],
+      "from": ["submitted"],
+      "to": "question",
+      "fields": [{ "name": "question", "type": "longtext", "title": "Frage", "required": true, "max": 5000 }]
+    },
+    "answer": {
+      "title": "Rückfrage beantworten",
+      "by": ["applicant"],
+      "from": ["question"],
+      "to": "submitted",
+      "fields": [{ "name": "answer", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 }, { "name": "documents", "type": "files", "title": "Unterlagen" }]
+    },
+    "grant": {
+      "title": "Pass ausstellen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "granted",
+      "style": "primary",
+      "fields": [
+        { "name": "number", "type": "text", "title": "Passnummer", "required": true, "max": 40 },
+        { "name": "validFrom", "type": "date", "title": "Gültig ab", "required": true },
+        { "name": "validUntil", "type": "date", "title": "Gültig bis", "required": true }
+      ],
+      "issues": {
+        "kind": "passport",
+        "title": "Reisepass",
+        "subject": "applicant",
+        "validFrom": "validFrom",
+        "validUntil": "validUntil",
+        "claims": ["fullName", "number", "nationality", "birthDate", "birthPlace"]
+      }
+    },
+    "refuse": {
+      "title": "Antrag ablehnen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["applicant"],
+      "from": ["submitted", "question"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "revoke": {
+      "title": "Pass einziehen",
+      "by": ["authority"],
+      "from": ["granted"],
+      "to": "revoked",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }],
+      "credentialStatus": "revoked"
+    }
+  }
+}

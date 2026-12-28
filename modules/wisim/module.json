@@ -1,0 +1,68 @@
+{
+  "id": "wisim",
+  "title": "Wirtschaft",
+  "version": "1.0.0",
+  "requires": "1.0.0",
+  "description": "Wirtschaftssimulation: Handel, Rechnungen, Kredite, Lager, Produktion, Steuern, Zoll und Statistik. Sie baut auf den Konten des Moduls Bank auf. Jeder Staat wählt, wie viel davon von Hand läuft.",
+  "class": "WiSim",
+  "namespace": "MuLink\\WiSim",
+  "source": "src",
+  "needs": ["bank"],
+  "areas": {
+    "registers": { "text": "Das Firmenregister ist dann nicht mehr einsehbar." },
+    "mail": { "text": "Sanktionen gehen dann nicht mehr als Post an die Betroffenen." }
+  },
+  "standardTypes": ["trade.order", "trade.invoice", "bank.loan"],
+  "scopes": {
+    "wisim.offer": "Angebote und Preise führen",
+    "wisim.stock": "Lager führen",
+    "wisim.produce": "Produktion steuern",
+    "wisim.company": "Unternehmen leiten: Automatik, Vorschläge an die Eigentümer",
+    "wisim.customs": "Steuern, Zoll und Sanktionen führen"
+  },
+  "offices": {
+    "bankdirektion": {
+      "text": "Eröffnet Konten, vergibt Kredite und gleicht Zahlungen mit Banken anderer Staaten aus.",
+      "scopes": [
+        "bank.loan.offer", "bank.loan.refuse", "bank.loan.disburse", "bank.loan.rejectReport", "bank.loan.recordPayment", "bank.loan.recordPartial",
+        "bank.loan.recordFinal", "bank.loan.remind", "bank.loan.call", "bank.loan.waive"
+      ]
+    },
+    "zentralbank": {
+      "scopes": [
+        "bank.loan.offer", "bank.loan.refuse", "bank.loan.disburse", "bank.loan.rejectReport", "bank.loan.recordPayment", "bank.loan.recordPartial",
+        "bank.loan.recordFinal", "bank.loan.remind", "bank.loan.call", "bank.loan.waive"
+      ]
+    },
+    "finanzamt": {
+      "title": "Zollamt und Finanzamt",
+      "text": "Legt Steuern und Zölle fest, treibt sie ein und verhängt Sanktionen.",
+      "office": "Leitung des Finanzamts",
+      "scopes": ["wisim.customs", "mail.send"],
+      "kinds": ["institution", "state"],
+      "state": true
+    },
+    "staatskasse": {
+      "text": "Sieht die Konten des Staates und zahlt daraus Gehälter, Zuschüsse und Rechnungen.",
+      "scopes": ["trade.invoice.reportPayment", "trade.invoice.dispute"]
+    },
+    "unternehmensleitung": {
+      "title": "Unternehmensleitung",
+      "text": "Führt ein Unternehmen: Angebote, Bestellungen, Rechnungen, Lager, Betriebe, Konten und Kredite.",
+      "office": "Geschäftsführung",
+      "scopes": [
+        "wisim.company", "bank.view", "wisim.offer", "wisim.stock", "wisim.produce", "trade.order.*", "trade.invoice.*", "payment.transfer.open",
+        "payment.transfer.cancel", "bank.account.open", "bank.account.withdraw", "bank.account.requestStatement", "bank.account.close",
+        "bank.loan.open", "bank.loan.accept", "bank.loan.decline", "bank.loan.withdraw", "bank.loan.reportPayment", "mail.send"
+      ],
+      "kinds": ["company", "bank"]
+    }
+  },
+  "topics": {
+    "trade.offer": "Angebote und Preislisten",
+    "trade.sanction": "Handelssanktionen",
+    "economy.statistics": "Wirtschaftsstatistik"
+  },
+  "capabilities": ["wisim"],
+  "defaults": { "depth": "manual" }
+}

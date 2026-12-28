@@ -1,0 +1,451 @@
+{
+    "title": "Prüfwerte für Kennungen, Adressen, Zeiten und Felder",
+    "note": "result null bedeutet: Die Eingabe ist ungültig.",
+    "stateId": {
+        "rootPublicHex": "ec5a1178f51c2ab217fa15f5e2277d4386397ab92ab5b9164b79eecff5076a4c",
+        "sha256Hex": "52aa018c4c12a9335bb6143d7f72a3efb635a61f40f636b2c78952e10260d81a",
+        "first20BytesHex": "52aa018c4c12a9335bb6143d7f72a3efb635a61f",
+        "base32": "kkvaddcmckutgw5wcq6x64vd563dljq7",
+        "stateId": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7"
+    },
+    "base32": [
+        {
+            "ascii": "f",
+            "result": "my"
+        },
+        {
+            "ascii": "fo",
+            "result": "mzxq"
+        },
+        {
+            "ascii": "foo",
+            "result": "mzxw6"
+        },
+        {
+            "ascii": "foob",
+            "result": "mzxw6yq"
+        },
+        {
+            "ascii": "fooba",
+            "result": "mzxw6ytb"
+        },
+        {
+            "ascii": "foobar",
+            "result": "mzxw6ytboi"
+        }
+    ],
+    "fingerprint": {
+        "stateId": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+        "hashed": "mulink-fingerprint:mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+        "first12BytesHex": "08841fa54b081e494c815d4a",
+        "fingerprint": "2180 8101 9208 7753 9585 3882"
+    },
+    "stateAddresses": [
+        {
+            "input": "navaria.example",
+            "result": "navaria.example"
+        },
+        {
+            "input": "https://Navaria.Example/",
+            "result": "navaria.example"
+        },
+        {
+            "input": "navaria.example/index.php",
+            "result": "navaria.example"
+        },
+        {
+            "input": "https://host.example/Forum/?x=1#y",
+            "result": "host.example/Forum"
+        },
+        {
+            "input": "navaria.example:8443",
+            "result": "navaria.example:8443"
+        },
+        {
+            "input": "navaria.example:443",
+            "result": "navaria.example"
+        },
+        {
+            "input": "https://navaria.example/.well-known/mulink.json",
+            "result": "navaria.example"
+        },
+        {
+            "input": "navaria example",
+            "result": null
+        },
+        {
+            "input": "host.example/a//b",
+            "result": null
+        },
+        {
+            "input": "host.example/ä",
+            "result": null
+        },
+        {
+            "input": "host.example/../forum",
+            "result": null
+        }
+    ],
+    "entityAddresses": [
+        {
+            "input": "clara.degen@navaria.example",
+            "result": "clara.degen@navaria.example"
+        },
+        {
+            "input": "@Clara.Degen@navaria.example",
+            "result": "clara.degen@navaria.example"
+        },
+        {
+            "input": "clara@host.example/forum",
+            "result": "clara@host.example/forum"
+        },
+        {
+            "input": "clara",
+            "result": null
+        },
+        {
+            "input": ".clara@navaria.example",
+            "result": null
+        },
+        {
+            "input": "clara degen@navaria.example",
+            "result": null
+        }
+    ],
+    "times": [
+        {
+            "input": "2027-01-15T10:00:00Z",
+            "result": 1800007200
+        },
+        {
+            "input": "2027-01-15T12:00:00+02:00",
+            "result": 1800007200
+        },
+        {
+            "input": "2027-01-15T10:00:00.999999999Z",
+            "result": 1800007200
+        },
+        {
+            "input": "2028-02-29T00:00:00Z",
+            "result": 1835395200
+        },
+        {
+            "input": "2027-02-29T00:00:00Z",
+            "result": null
+        },
+        {
+            "input": "2027-01-15T24:00:00Z",
+            "result": null
+        },
+        {
+            "input": "2027-01-15T10:00:60Z",
+            "result": null
+        },
+        {
+            "input": "2027-01-15t10:00:00z",
+            "result": null
+        },
+        {
+            "input": "2027-01-15 10:00:00Z",
+            "result": null
+        },
+        {
+            "input": "2027-01-15T10:00:00",
+            "result": null
+        },
+        {
+            "input": "2027-01-15",
+            "result": null
+        }
+    ],
+    "fields": [
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": "0",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": "-12.50",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": "999999999999999.99999999",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": "007",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": "1.",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": ".5",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": "1e3",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert"
+            },
+            "value": "+1",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert",
+                "max": "10"
+            },
+            "value": "10",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert",
+                "max": "10"
+            },
+            "value": "10.00000000",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "decimal",
+                "title": "Wert",
+                "max": "10"
+            },
+            "value": "10.00000001",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "integer",
+                "title": "Wert",
+                "min": 1
+            },
+            "value": 1,
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "integer",
+                "title": "Wert",
+                "min": 1
+            },
+            "value": 9007199254740991,
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "integer",
+                "title": "Wert",
+                "min": 1
+            },
+            "value": 0,
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "integer",
+                "title": "Wert",
+                "min": 1
+            },
+            "value": 9007199254740992,
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "integer",
+                "title": "Wert",
+                "min": 1
+            },
+            "value": "1",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "text",
+                "title": "Wert",
+                "max": 3
+            },
+            "value": "äöü",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "text",
+                "title": "Wert",
+                "max": 3
+            },
+            "value": "🙂🙂🙂",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "text",
+                "title": "Wert",
+                "max": 3
+            },
+            "value": "abcd",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "text",
+                "title": "Wert",
+                "max": 3
+            },
+            "value": 5,
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "date",
+                "title": "Wert"
+            },
+            "value": "2028-02-29",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "date",
+                "title": "Wert"
+            },
+            "value": "2027-02-29",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "date",
+                "title": "Wert"
+            },
+            "value": "2027-1-1",
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "money",
+                "title": "Wert"
+            },
+            "value": {
+                "amount": "12.5000",
+                "currency": "NAV",
+                "issuer": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7"
+            },
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "money",
+                "title": "Wert"
+            },
+            "value": {
+                "amount": "-1",
+                "currency": "NAV",
+                "issuer": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7"
+            },
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "money",
+                "title": "Wert"
+            },
+            "value": {
+                "amount": "1",
+                "currency": "nav",
+                "issuer": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7"
+            },
+            "valid": false
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "choice",
+                "title": "Wert",
+                "options": [
+                    {
+                        "value": "ja",
+                        "title": "Ja"
+                    }
+                ]
+            },
+            "value": "ja",
+            "valid": true
+        },
+        {
+            "field": {
+                "name": "wert",
+                "type": "choice",
+                "title": "Wert",
+                "options": [
+                    {
+                        "value": "ja",
+                        "title": "Ja"
+                    }
+                ]
+            },
+            "value": "nein",
+            "valid": false
+        }
+    ]
+}

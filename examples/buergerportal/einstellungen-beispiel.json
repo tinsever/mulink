@@ -1,0 +1,10 @@
+{
+    "name": "Bürgerportal Merow",
+    "adresse": "https://portal.merow.example/index.php",
+    "datenbank": "portal.sqlite",
+    "zeitzone": "Europe/Berlin",
+    "kennwortAmt": "hier das Ergebnis von password_hash eintragen",
+    "schnittstelle": "https://merow.example/mulink/api",
+    "zugangsschluessel": "mulink_hier_den_schluessel_eintragen",
+    "webhookGeheimnis": "hier_das_geheimnis_eintragen"
+}

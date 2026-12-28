@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd" bootstrap="vendor/autoload.php" colors="true" cacheDirectory="../build/phpunit" failOnWarning="true" displayDetailsOnTestsThatTriggerWarnings="true" displayDetailsOnTestsThatTriggerNotices="true" displayDetailsOnTestsThatTriggerDeprecations="true">
+    <extensions><bootstrap class="MuLink\Tests\Support\DatabasePool"/></extensions>
+    <testsuites>
+        <testsuite name="lib"><directory>tests</directory></testsuite>
+        <testsuite name="modules"><directory suffix="Test.php">../modules</directory></testsuite>
+        <testsuite name="examples"><directory suffix="Test.php">../examples/brauerei</directory><directory suffix="Test.php">../examples/buergerportal</directory><directory suffix="Test.php">../examples/bank</directory></testsuite>
+    </testsuites>
+    <source><include><directory>src</directory></include></source>
+</phpunit>

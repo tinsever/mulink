@@ -1,0 +1,7 @@
+.DS_Store
+/build/
+/dist/
+/var/
+node_modules/
+/lib/vendor/
+*.log

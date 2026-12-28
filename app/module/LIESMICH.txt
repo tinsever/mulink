@@ -1,0 +1,10 @@
+Module
+
+Ein Modul ist ein Ordner mit einer Datei module.json. Lade den ganzen
+Ordner hierher hoch. Danach schaltest du das Modul unter „Technik, Module“ ein.
+
+Ein Modul darf alles, was die Anwendung darf. Installiere nur Module aus
+Quellen, denen du vertraust.
+
+Eigene Module bleiben bei Aktualisierungen erhalten. Ändere nichts in den
+mitgelieferten Modulen, diese Änderungen gingen verloren.

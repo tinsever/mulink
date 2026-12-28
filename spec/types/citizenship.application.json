@@ -1,0 +1,90 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "citizenship.application",
+  "version": 1,
+  "title": "Staatsangehörigkeit",
+  "description": "Eine Figur beantragt die Staatsangehörigkeit eines Staates. Sie kann später entlassen werden oder verzichten.",
+  "category": "administration",
+  "subject": "fullName",
+  "roles": { "applicant": { "title": "Antragsteller", "kinds": ["person"] }, "authority": { "title": "Einbürgerungsbehörde", "kinds": ["institution", "state"] } },
+  "opener": "applicant",
+  "host": "authority",
+  "states": {
+    "submitted": { "title": "Eingereicht", "tone": "info" },
+    "question": { "title": "Rückfrage", "tone": "warning" },
+    "granted": { "title": "Verliehen", "tone": "success" },
+    "refused": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true },
+    "revoked": { "title": "Widerrufen", "tone": "danger", "final": true },
+    "renounced": { "title": "Verzicht erklärt", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Staatsangehörigkeit beantragen",
+      "to": "submitted",
+      "fields": [
+        { "name": "fullName", "type": "text", "title": "Vollständiger Name", "required": true, "max": 120 },
+        { "name": "current", "type": "text", "title": "Bisherige Staatsangehörigkeiten", "max": 250 },
+        { "name": "residence", "type": "text", "title": "Wohnort", "max": 160 },
+        { "name": "reason", "type": "longtext", "title": "Begründung des Antrags", "required": true, "max": 10000 },
+        { "name": "documents", "type": "files", "title": "Unterlagen" }
+      ]
+    },
+    "ask": {
+      "title": "Rückfrage stellen",
+      "by": ["authority"],
+      "from": ["submitted"],
+      "to": "question",
+      "fields": [{ "name": "question", "type": "longtext", "title": "Frage", "required": true, "max": 5000 }]
+    },
+    "answer": {
+      "title": "Rückfrage beantworten",
+      "by": ["applicant"],
+      "from": ["question"],
+      "to": "submitted",
+      "fields": [{ "name": "answer", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 }, { "name": "documents", "type": "files", "title": "Unterlagen" }]
+    },
+    "grant": {
+      "title": "Staatsangehörigkeit verleihen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "granted",
+      "style": "primary",
+      "fields": [{ "name": "validFrom", "type": "date", "title": "Wirksam ab", "required": true }, { "name": "number", "type": "text", "title": "Aktenzeichen", "max": 40 }],
+      "issues": { "kind": "citizenship", "title": "Staatsangehörigkeit", "subject": "applicant", "validFrom": "validFrom", "claims": ["fullName", "number"] }
+    },
+    "refuse": {
+      "title": "Antrag ablehnen",
+      "by": ["authority"],
+      "from": ["submitted", "question"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Antrag zurückziehen",
+      "by": ["applicant"],
+      "from": ["submitted", "question"],
+      "to": "withdrawn",
+      "style": "danger"
+    },
+    "revoke": {
+      "title": "Staatsangehörigkeit entziehen",
+      "by": ["authority"],
+      "from": ["granted"],
+      "to": "revoked",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }],
+      "credentialStatus": "revoked"
+    },
+    "renounce": {
+      "title": "Auf Staatsangehörigkeit verzichten",
+      "by": ["applicant"],
+      "from": ["granted"],
+      "to": "renounced",
+      "style": "danger",
+      "fields": [{ "name": "statement", "type": "longtext", "title": "Erklärung", "required": true, "max": 5000 }],
+      "credentialStatus": "revoked"
+    }
+  }
+}

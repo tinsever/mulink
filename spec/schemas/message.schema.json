@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nachricht",
+  "description": "Inhalt eines JWS vom Typ mulink-message+jws. Für jeden Nachrichtentyp des Standards ist der Körper beschrieben.",
+  "type": "object",
+  "required": ["mulink", "id", "type", "from", "to", "time", "expires", "body"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "type": { "type": "string", "maxLength": 100, "pattern": "^(?:[a-z0-9-]+(?:\\.[a-z0-9-]+)+:)?[a-z][a-z0-9_.-]*$" },
+    "from": { "$ref": "common.schema.json#/$defs/stateId" },
+    "to": { "$ref": "common.schema.json#/$defs/stateId" },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "expires": { "$ref": "common.schema.json#/$defs/time" },
+    "body": { "type": "object" }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "link.request" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/link.request" } } } },
+    { "if": { "properties": { "type": { "const": "link.accept" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/link.accept" } } } },
+    { "if": { "properties": { "type": { "const": "link.decline" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/link.decline" } } } },
+    { "if": { "properties": { "type": { "const": "link.end" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/link.end" } } } },
+    { "if": { "properties": { "type": { "const": "state.updated" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/state.updated" } } } },
+    { "if": { "properties": { "type": { "const": "case.step" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/case.step" } } } },
+    { "if": { "properties": { "type": { "const": "case.entry" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/case.entry" } } } },
+    { "if": { "properties": { "type": { "const": "case.sync" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/case.sync" } } } },
+    { "if": { "properties": { "type": { "const": "case.list" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/case.list" } } } },
+    { "if": { "properties": { "type": { "const": "mail.send" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/mail.send" } } } },
+    { "if": { "properties": { "type": { "const": "event.publish" } } }, "then": { "properties": { "body": { "$ref": "#/$defs/event.publish" } } } },
+    {
+      "if": { "properties": { "type": { "const": "event.subscribe" } } },
+      "then": { "properties": { "body": { "$ref": "#/$defs/event.subscribe" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "event.unsubscribe" } } },
+      "then": { "properties": { "body": { "$ref": "#/$defs/event.unsubscribe" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "credential.issue" } } },
+      "then": { "properties": { "body": { "$ref": "#/$defs/credential.issue" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "credential.status" } } },
+      "then": { "properties": { "body": { "$ref": "#/$defs/credential.status" } } }
+    }
+  ],
+  "$defs": {
+    "introduction": {
+      "type": "object",
+      "required": ["address", "profile"],
+      "properties": {
+        "address": { "$ref": "common.schema.json#/$defs/stateAddress" },
+        "profile": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-profile+jws" }
+      }
+    },
+    "mail": {
+      "type": "object",
+      "required": ["id", "thread", "from", "to", "subject", "text", "official", "sentAt"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/uuid" },
+        "thread": { "$ref": "common.schema.json#/$defs/uuid", "description": "Kennung der ersten Post des Gesprächs" },
+        "from": {
+          "type": "object",
+          "required": ["id", "name"],
+          "properties": {
+            "id": { "$ref": "common.schema.json#/$defs/entityId" },
+            "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "address": { "$ref": "common.schema.json#/$defs/entityAddress" },
+            "kind": { "$ref": "common.schema.json#/$defs/kind" },
+            "actor": { "$ref": "common.schema.json#/$defs/actor" }
+          }
+        },
+        "to": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/entityRef" }, "minItems": 1, "maxItems": 50 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 100000 },
+        "official": { "type": "boolean", "description": "true, wenn eine Behörde, ein Unternehmen, eine Organisation oder ein Staat schreibt" },
+        "sentAt": { "$ref": "common.schema.json#/$defs/time" },
+        "replyTo": { "$ref": "common.schema.json#/$defs/uuid" },
+        "attachments": { "$ref": "common.schema.json#/$defs/files" }
+      }
+    },
+    "link.request": { "allOf": [{ "$ref": "#/$defs/introduction" }], "properties": { "note": { "type": "string", "maxLength": 1000 } } },
+    "link.accept": { "$ref": "#/$defs/introduction" },
+    "link.decline": { "type": "object", "properties": { "note": { "type": "string", "maxLength": 1000 } } },
+    "link.end": { "type": "object", "properties": { "note": { "type": "string", "maxLength": 1000 } } },
+    "state.updated": { "$ref": "#/$defs/introduction" },
+    "case.step": {
+      "type": "object",
+      "required": ["step"],
+      "properties": { "step": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-step+jws" } }
+    },
+    "case.entry": {
+      "type": "object",
+      "required": ["entry"],
+      "properties": { "entry": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-entry+jws" } }
+    },
+    "case.sync": {
+      "type": "object",
+      "required": ["case", "after"],
+      "properties": {
+        "case": { "$ref": "common.schema.json#/$defs/uuid" },
+        "after": { "type": "integer", "minimum": 0, "description": "Letzte Nummer, die der Absender hat" },
+        "withdraw": { "$ref": "common.schema.json#/$defs/uuid", "description": "Schrittkennung, die zurückgezogen werden soll" }
+      }
+    },
+    "case.list": { "type": "object", "properties": { "after": { "$ref": "common.schema.json#/$defs/uuid" } } },
+    "mail.send": {
+      "type": "object",
+      "required": ["mail", "recipients"],
+      "properties": {
+        "mail": { "$ref": "#/$defs/mail" },
+        "recipients": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/entityId" }, "minItems": 1, "maxItems": 50 }
+      }
+    },
+    "event.publish": {
+      "type": "object",
+      "required": ["event"],
+      "properties": { "event": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-event+jws" } }
+    },
+    "event.subscribe": {
+      "type": "object",
+      "required": ["topics"],
+      "properties": { "topics": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/topicPattern" }, "minItems": 1, "maxItems": 50 } }
+    },
+    "event.unsubscribe": {
+      "type": "object",
+      "required": ["topics"],
+      "properties": { "topics": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/topicPattern" }, "minItems": 1, "maxItems": 50 } }
+    },
+    "credential.issue": {
+      "type": "object",
+      "required": ["credential"],
+      "properties": { "credential": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-credential+jws" } }
+    },
+    "credential.status": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-status+jws" },
+        "reason": { "type": "string", "maxLength": 1000, "description": "Grund für den Inhaber" }
+      }
+    }
+  }
+}

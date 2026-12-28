@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Antworten der Endpunkte",
+  "description": "Antworten der Lese- und Empfangsendpunkte aus 03-verbindung.md, 04-nachrichten.md und 06-post-ereignisse.md, je Endpunkt unter $defs.",
+  "$defs": {
+    "receipt": { "type": "object", "required": ["receipt"], "properties": { "receipt": { "$ref": "common.schema.json#/$defs/jws" } } },
+    "error": { "type": "object", "required": ["error"], "properties": { "error": { "$ref": "error.schema.json" } } },
+    "entity": {
+      "type": "object",
+      "required": ["entity"],
+      "properties": { "entity": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-entity+jws" } }
+    },
+    "entities": {
+      "type": "object",
+      "required": ["entities"],
+      "properties": {
+        "entities": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/jws" }, "maxItems": 50 },
+        "next": { "$ref": "common.schema.json#/$defs/entityId" }
+      }
+    },
+    "events": {
+      "type": "object",
+      "required": ["events"],
+      "properties": { "events": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/jws" }, "maxItems": 100 }, "next": { "type": "string" } }
+    },
+    "status": {
+      "type": "object",
+      "required": ["status"],
+      "properties": { "status": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-status+jws" } }
+    },
+    "services": {
+      "type": "object",
+      "required": ["services"],
+      "properties": {
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "title", "institution"],
+            "properties": {
+              "type": { "$ref": "common.schema.json#/$defs/caseType" },
+              "title": { "type": "string", "maxLength": 200 },
+              "description": { "type": "string" },
+              "institution": { "$ref": "common.schema.json#/$defs/entityRef" }
+            }
+          }
+        }
+      }
+    },
+    "registers": {
+      "type": "object",
+      "required": ["registers"],
+      "properties": {
+        "registers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "maxLength": 100 },
+              "title": { "type": "string", "maxLength": 200 },
+              "description": { "type": "string" },
+              "items": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "register": {
+      "type": "object",
+      "required": ["register", "title", "items"],
+      "properties": {
+        "register": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 200 },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title"],
+            "properties": {
+              "id": { "type": ["string", "integer"] },
+              "number": { "type": "string" },
+              "title": { "type": "string" },
+              "status": { "type": "string" },
+              "text": { "type": "string" },
+              "data": { "type": "object" },
+              "effectiveAt": { "anyOf": [{ "$ref": "common.schema.json#/$defs/time" }, { "type": "null" }] },
+              "updatedAt": { "$ref": "common.schema.json#/$defs/time" }
+            }
+          },
+          "maxItems": 100
+        },
+        "nextOffset": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "definitions": {
+      "type": "object",
+      "required": ["definitions"],
+      "properties": { "definitions": { "type": "array", "items": { "$ref": "case-type.schema.json" } } }
+    },
+    "jwks": {
+      "type": "object",
+      "required": ["keys"],
+      "properties": {
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kty", "crv", "kid", "x"],
+            "properties": {
+              "kty": { "const": "OKP" },
+              "crv": { "const": "Ed25519" },
+              "alg": { "const": "EdDSA" },
+              "use": { "const": "sig" },
+              "kid": { "$ref": "common.schema.json#/$defs/kid" },
+              "x": { "$ref": "common.schema.json#/$defs/key32" }
+            }
+          }
+        }
+      }
+    },
+    "directory": {
+      "type": "object",
+      "required": ["mulink", "kind", "states"],
+      "properties": {
+        "mulink": { "$ref": "common.schema.json#/$defs/version" },
+        "kind": { "const": "directory" },
+        "title": { "type": "string", "maxLength": 200 },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "address", "name"],
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/stateId" },
+              "address": { "$ref": "common.schema.json#/$defs/stateAddress" },
+              "name": { "type": "string", "maxLength": 120 },
+              "description": { "type": "string", "maxLength": 500 },
+              "checkedAt": { "$ref": "common.schema.json#/$defs/time" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

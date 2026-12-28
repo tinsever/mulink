@@ -1,0 +1,45 @@
+/* Kanzlei: schmaler Kopf, Menü als Spalte, dichte Tabellen, kleine Überschriften. */
+:root {
+  --app-font: 'Sofia Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --app-scale: 100%;
+  --app-leading: 1.45;
+  --app-heading-weight: 700;
+  --app-h1: 1.625rem;
+  --app-h2: 1.125rem;
+  --app-name-ratio: .53;
+  --app-name-max: 3.25rem;
+  --mu-radius: 5px;
+  --app-control: 2.375rem;
+  --app-cell: .4375rem;
+  --app-gap: 2rem;
+  --app-width: 70rem;
+  --app-side: 15.5rem;
+  --app-side-ground: var(--mu-surface-2);
+  --app-emblem: 1.75rem;
+  --app-emblem-front: 6.5rem;
+}
+.app-head-inner { max-width: none; padding-block: .25rem; }
+.app-brand .app-name { font-size: 1.125rem; }
+.app-content { margin-inline: 0; padding-top: 1.5rem; }
+.app-hero-inner, .app-foot-inner { margin-inline: 0; }
+.app-hero-inner { padding-block: 2.5rem 1.5rem; gap: 1.75rem; }
+.app-hero .app-name { letter-spacing: -.022em; line-height: 1.02; }
+.app-hero .app-name-form { font-weight: 350; }
+.app-motto { margin-top: .5rem; font-size: 1.125rem; }
+.mu-split-about .mu-text { font-size: 1.0625rem; }
+.app-title { margin-bottom: 1.25rem; }
+.mu-item { padding: .6875rem 0; }
+.mu-avatar { width: 2rem; height: 2rem; font-size: .75rem; }
+.mu-tiles { gap: .625rem; }
+.mu-tile { padding: .6875rem .875rem .75rem; background: none; border: 1px solid var(--mu-border); }
+@media (min-width: 64rem) {
+  [data-app-menu=side]:not(.app-narrow, .app-setup) .app-foot-inner { padding-left: calc(var(--app-side) + var(--app-pad)); max-width: none; }
+}
+/* Neuigkeiten auf der Startseite: Herkunft und Datum links, Meldung rechts */
+.app-home #aktuelles > .mu-items { display: block; }
+.app-home #aktuelles > .mu-items > .mu-item { padding-block: .6875rem; }
+@media (min-width: 48rem) {
+  .app-front .mu-item-body, .app-home #aktuelles .mu-item-body { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 1.5rem; }
+  :is(.app-front, .app-home) #aktuelles .mu-item-meta { grid-area: 1 / 1 / 3; flex-direction: column; margin-top: .125rem; }
+  :is(.app-front, .app-home) #aktuelles .mu-item-body > :is(.mu-item-title, .mu-item-text) { grid-column: 2; }
+}

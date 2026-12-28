@@ -1,0 +1,1135 @@
+{
+    "title": "Visum mit Rückfrage, Erteilung und Widerruf",
+    "keys": "schluessel.json",
+    "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+    "credential": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWNyZWRlbnRpYWwrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjI3YTI2ZDIyLWNlNzMtODMxMy1hODA0LTYwNDJkYzUzZGVjOCIsImtpbmQiOiJ2aXNhIiwidGl0bGUiOiJWaXN1bSIsImlzc3VlciI6eyJzdGF0ZSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5jbWphZGZnc2V0ZGQ3cXZwIiwibmFtZSI6IkVpbndhbmRlcnVuZ3NhbXQifSwic3ViamVjdCI6eyJpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Lnk0bmx6enN1amJpaTVkNHQiLCJuYW1lIjoiQ2xhcmEgRGVnZW4iLCJhZGRyZXNzIjoiY2xhcmEuZGVnZW5AbmF2YXJpYS5leGFtcGxlIn0sImNsYWltcyI6eyJwdXJwb3NlIjoiU3RhYXRzYmVzdWNoIiwiY29uZGl0aW9ucyI6IktlaW5lIEVyd2VyYnN0w6R0aWdrZWl0In0sInZhbGlkRnJvbSI6IjIwMjctMDItMTAiLCJpc3N1ZWRBdCI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwic3RhdHVzVXJsIjoiaHR0cHM6Ly9zb3JiZW4uZXhhbXBsZS9tdWxpbmsvc3RhdHVzIiwidmFsaWRVbnRpbCI6IjIwMjctMDItMTQiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3In0.Ag5NJKVpyIGc9Iy_K9VYeb9ex_2dlDs9iWyNioYflIbIrk4AcHZraE_ZKY2m5WO0QgyaeWrDNUxRsnm12eujDA",
+    "exchanges": [
+        {
+            "note": "Navaria schlägt das Einwanderungsamt nach.",
+            "time": "2027-01-15T12:00:00Z",
+            "request": {
+                "method": "GET",
+                "url": "https://sorben.example/mulink/entities?name=einwanderungsamt"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"entity\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudGl0eStqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmNtamFkZmdzZXRkZDdxdnAiLCJzdGF0ZSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwiYWRkcmVzcyI6ImVpbndhbmRlcnVuZ3NhbXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoiaW5zdGl0dXRpb24iLCJuYW1lIjoiRWlud2FuZGVydW5nc2FtdCIsInN0YXR1cyI6ImFjdGl2ZSIsImxpc3RlZCI6dHJ1ZSwidGltZSI6IjIwMjctMDEtMTVUMTI6MDA6MDBaIiwicHJvZmlsZSI6e30sIm9mZmljZXMiOltdfQ.hSc4hZljEIeaazpyEBAQbsK9ih6tC8pNPJeLyWUDjGmHplhnq5BnN95zVCajsF1pSMdgKle_J26nsFCzx8WtCA\"}"
+            },
+            "decoded": {
+                "response": {
+                    "entity": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entity+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                            "state": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "address": "einwanderungsamt@sorben.example",
+                            "kind": "institution",
+                            "name": "Einwanderungsamt",
+                            "status": "active",
+                            "listed": true,
+                            "time": "2027-01-15T12:00:00Z",
+                            "profile": {},
+                            "offices": []
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Clara Degen beantragt ein Visum. Sorben führt das Protokoll, weil die Rolle authority dort zu Hause ist. Die Quittung enthält Eintrag 1.",
+            "time": "2027-01-15T12:00:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://sorben.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjkwMzhjZDRiLTE1NTMtODY4OC1hMDgxLTU4MWY3OTFhNTJkYiIsInR5cGUiOiJjYXNlLnN0ZXAiLCJmcm9tIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0byI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidGltZSI6IjIwMjctMDEtMTVUMTI6MDA6MDBaIiwiZXhwaXJlcyI6IjIwMjctMDItMTRUMTI6MDA6MDBaIiwiYm9keSI6eyJzdGVwIjoiZXlKaGJHY2lPaUpGWkVSVFFTSXNJbXRwWkNJNkltMXVYMnRyZG1Ga1pHTnRZMnQxZEdkM05YZGpjVFo0TmpSMlpEVTJNMlJzYW5FM0kyc3hJaXdpZEhsd0lqb2liWFZzYVc1ckxYTjBaWEFyYW5kekluMC5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0lpd2ljM1JsY0NJNklqZGtPVEkxTWpOaExURTJNR1V0T0dOak9DMWhaalkzTFdWa09EUTVObUUxTkRnd1pTSXNJblI1Y0dVaU9pSjJhWE5oTG1Gd2NHeHBZMkYwYVc5dUlpd2lkbVZ5YzJsdmJpSTZNU3dpWVdOMGFXOXVJam9pYjNCbGJpSXNJbUYxZEdodmNpSTZJbTF1WDJ0cmRtRmtaR050WTJ0MWRHZDNOWGRqY1RaNE5qUjJaRFUyTTJSc2FuRTNJaXdpY205c1pTSTZJbUZ3Y0d4cFkyRnVkQ0lzSW5CaGNuUjVJam9pYlc1ZmEydDJZV1JrWTIxamEzVjBaM2MxZDJOeE5uZzJOSFprTlRZelpHeHFjVGN1ZVRSdWJIcDZjM1ZxWW1scE5XUTBkQ0lzSW1GamRHOXlJanA3SW1sa0lqb2liVzVmYTJ0MllXUmtZMjFqYTNWMFozYzFkMk54Tm5nMk5IWmtOVFl6Wkd4cWNUY3VlVFJ1YkhwNmMzVnFZbWxwTldRMGRDSXNJbUZrWkhKbGMzTWlPaUpqYkdGeVlTNWtaV2RsYmtCdVlYWmhjbWxoTG1WNFlXMXdiR1VpTENKdVlXMWxJam9pUTJ4aGNtRWdSR1ZuWlc0aWZTd2lkR2x0WlNJNklqSXdNamN0TURFdE1UVlVNVEk2TURBNk1EQmFJaXdpWW1GelpTSTZiblZzYkN3aVpHRjBZU0k2ZXlKd2RYSndiM05sSWpvaVUzUmhZWFJ6WW1WemRXTm9JaXdpWVhKeWFYWmhiQ0k2SWpJd01qY3RNREl0TVRBaUxDSmtaWEJoY25SMWNtVWlPaUl5TURJM0xUQXlMVEUwSWl3aVpHOWpkVzFsYm5SeklqcGJleUp1WVcxbElqb2laV2x1YkdGa2RXNW5MblI0ZENJc0ltMWxaR2xoVkhsd1pTSTZJblJsZUhRdmNHeGhhVzRpTENKemFYcGxJam95Tml3aVpHbG5aWE4wSWpvaU4ySXhNMkkxTmpCbVpEQTRPREJpTXpGa05EQTNZekJrWkdZNU5HWXpOemd3TkdGbE1UUmhNR1JoTkRobFpEQXpObU5rT0dKbE9HVXpPRE0yTmpkbE1TSXNJbU52Ym5SbGJuUWlPaUpTVjJ4MVlrZEdhMlJYTlc1SlNIQXhZbE5DVkdSSFJtaGtTRTVwV2xoT01Wa3laejBpZlYxOUxDSjBhWFJzWlNJNklsWnBjM1Z0T2lCVGRHRmhkSE5pWlhOMVkyZ2lMQ0p3WVhKMGFXVnpJanA3SW1Gd2NHeHBZMkZ1ZENJNlczc2ljM1JoZEdVaU9pSnRibDlyYTNaaFpHUmpiV05yZFhSbmR6VjNZM0UyZURZMGRtUTFOak5rYkdweE55SXNJbWxrSWpvaWJXNWZhMnQyWVdSa1kyMWphM1YwWjNjMWQyTnhObmcyTkhaa05UWXpaR3hxY1RjdWVUUnViSHA2YzNWcVltbHBOV1EwZENJc0ltNWhiV1VpT2lKRGJHRnlZU0JFWldkbGJpSXNJbUZrWkhKbGMzTWlPaUpqYkdGeVlTNWtaV2RsYmtCdVlYWmhjbWxoTG1WNFlXMXdiR1VpTENKcmFXNWtJam9pY0dWeWMyOXVJbjFkTENKaGRYUm9iM0pwZEhraU9sdDdJbk4wWVhSbElqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0pwWkNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeExtTnRhbUZrWm1kelpYUmtaRGR4ZG5BaUxDSnVZVzFsSWpvaVJXbHVkMkZ1WkdWeWRXNW5jMkZ0ZENJc0ltRmtaSEpsYzNNaU9pSmxhVzUzWVc1a1pYSjFibWR6WVcxMFFITnZjbUpsYmk1bGVHRnRjR3hsSWl3aWEybHVaQ0k2SW1sdWMzUnBkSFYwYVc5dUluMWRmWDAudy13TWdwSk9PcEdJdE5MY3dkcUZtb01RaG9PNmxzdnB1QUlnWjZjUDNXaG41b1NiRHJUX1BQaXNtSUQ0TkZSOGM2QWYzUlBkeXNUX0E3RXRnUTR6REEifX0.vJszBml3_IiqbedwGa949sWZSSUSHr61ouqDs1CL3b_zPvrdUwcdoxmxbVKsR2ZG5_knrDvtmPKP0QXpXAtIBQ\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiOTAzOGNkNGItMTU1My04Njg4LWEwODEtNTgxZjc5MWE1MmRiIiwiZGlnZXN0IjoiMTExYTBkZDcyNjk5MjM3MjQ5NzhiOGQ5MTI0OGQxYzFkMDBlZDQxMjZlODk0ZDM0MmI0Y2EyZGY2OTViNGRhMCIsImZyb20iOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInRvIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0aW1lIjoiMjAyNy0wMS0xNVQxMjowMDowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJlbnRyeSI6ImV5SmhiR2NpT2lKRlpFUlRRU0lzSW10cFpDSTZJbTF1WDJsNmMzQnRhbmRtTjI5dU4zSTJibWR3YUc5MmRuTTJabnAxWVRObGNHSnhJMnN4SWl3aWRIbHdJam9pYlhWc2FXNXJMV1Z1ZEhKNUsycDNjeUo5LmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWRIbHdaU0k2SW5acGMyRXVZWEJ3YkdsallYUnBiMjRpTENKMlpYSnphVzl1SWpveExDSm9iM04wSWpvaWJXNWZhWHB6Y0cxcWQyWTNiMjQzY2padVozQm9iM1oyY3pabWVuVmhNMlZ3WW5FaUxDSnpaWEVpT2pFc0luQnlaWFlpT201MWJHd3NJblJwYldVaU9pSXlNREkzTFRBeExURTFWREV5T2pBd09qQXdXaUlzSW5OMFlYUjFjeUk2SW5OMVltMXBkSFJsWkNJc0luTjBaWEFpT2lKbGVVcG9Za2RqYVU5cFNrWmFSVkpVVVZOSmMwbHRkSEJhUTBrMlNXMHhkVmd5ZEhKa2JVWnJXa2RPZEZreWRERmtSMlF6VGxoa2FtTlVXalJPYWxJeVdrUlZNazB5VW5OaGJrVXpTVEp6ZUVscGQybGtTR3gzU1dwdmFXSllWbk5oVnpWeVRGaE9NRnBZUVhKaGJtUjZTVzR3TG1WNVNuUmtWM2h3WW0xemFVOXBTWGhNYWtGcFRFTkthbGxZVG14SmFtOXBUMVJWZUU1cVFYaE9SMWwwVG0xR2FFOURNRFJPZWtKcFRGZEdhRTlVV1hST2JVVjZUbTFSTlUxcVNteE5WRWt6U1dsM2FXTXpVbXhqUTBrMlNXcGthMDlVU1RGTmFrNW9URlJGTWsxSFZYUlBSMDVxVDBNeGFGcHFXVE5NVjFaclQwUlJOVTV0UlRGT1JHZDNXbE5KYzBsdVVqVmpSMVZwVDJsS01tRllUbWhNYlVaM1kwZDRjRmt5UmpCaFZ6bDFTV2wzYVdSdFZubGpNbXgyWW1sSk5rMVRkMmxaVjA0d1lWYzVkVWxxYjJsaU0wSnNZbWxKYzBsdFJqRmtSMmgyWTJsSk5rbHRNWFZZTW5SeVpHMUdhMXBIVG5SWk1uUXhaRWRrTTA1WVpHcGpWRm8wVG1wU01scEVWVEpOTWxKellXNUZNMGxwZDJsamJUbHpXbE5KTmtsdFJuZGpSM2h3V1RKR2RXUkRTWE5KYmtKb1kyNVNOVWxxYjJsaVZ6Vm1ZVEowTWxsWFVtdFpNakZxWVROV01Gb3pZekZrTWs1NFRtNW5NazVJV210T1ZGbDZXa2Q0Y1dOVVkzVmxWRkoxWWtod05tTXpWbkZaYld4d1RsZFJNR1JEU1hOSmJVWnFaRWM1ZVVscWNEZEpiV3hyU1dwdmFXSlhOV1poTW5ReVdWZFNhMWt5TVdwaE0xWXdXak5qTVdReVRuaE9ibWN5VGtoYWEwNVVXWHBhUjNoeFkxUmpkV1ZVVW5WaVNIQTJZek5XY1ZsdGJIQk9WMUV3WkVOSmMwbHRSbXRhU0Vwc1l6Tk5hVTlwU21waVIwWjVXVk0xYTFwWFpHeGlhMEoxV1ZoYWFHTnRiR2hNYlZZMFdWY3hkMkpIVldsTVEwcDFXVmN4YkVscWIybFJNbmhvWTIxRloxSkhWbTVhVnpScFpsTjNhV1JIYkhSYVUwazJTV3BKZDAxcVkzUk5SRVYwVFZSV1ZVMVVTVFpOUkVFMlRVUkNZVWxwZDJsWmJVWjZXbE5KTm1KdVZuTmlRM2RwV2tkR01GbFRTVFpsZVVwM1pGaEtkMkl6VG14SmFtOXBWVE5TYUZsWVVucFpiVlo2WkZkT2IwbHBkMmxaV0VwNVlWaGFhR0pEU1RaSmFrbDNUV3BqZEUxRVNYUk5WRUZwVEVOS2ExcFlRbWhqYmxJeFkyMVZhVTlwU1hsTlJFa3pURlJCZVV4VVJUQkphWGRwV2tjNWFtUlhNV3hpYmxKNlNXcHdZbVY1U25WWlZ6RnNTV3B2YVZwWGJIVmlSMFpyWkZjMWJreHVValJrUTBselNXMHhiRnBIYkdoV1NHeDNXbE5KTmtsdVVteGxTRkYyWTBkNGFHRlhOR2xNUTBwNllWaHdiRWxxYjNsT2FYZHBXa2RzYmxwWVRqQkphbTlwVGpKSmVFMHlTVEZPYWtKdFdrUkJORTlFUW1sTmVrWnJUa1JCTTFsNlFtdGFSMWsxVGtkWmVrNTZaM2RPUjBac1RWUlNhRTFIVW1oT1JHaHNXa1JCZWs1dFRtdFBSMHBzVDBkVmVrOUVUVEpPYW1Sc1RWTkpjMGx0VG5aaWJsSnNZbTVSYVU5cFNsTldNbmd4V1d0a1IyRXlVbGhPVnpWS1UwaEJlRmxzVGtOV1IxSklVbTFvYTFORk5YQlhiR2hQVFZacmVWcDZNR2xtVmpFNVRFTktNR0ZZVW5OYVUwazJTV3hhY0dNelZuUlBhVUpVWkVkR2FHUklUbWxhV0U0eFdUSm5hVXhEU25kWldFb3dZVmRXZWtscWNEZEpiVVozWTBkNGNGa3lSblZrUTBrMlZ6TnphV016VW1oa1IxVnBUMmxLZEdKc09YSmhNMXBvV2tkU2FtSlhUbkprV0ZKdVpIcFdNMWt6UlRKbFJGa3daRzFSTVU1cVRtdGlSM0I0VG5sSmMwbHRiR3RKYW05cFlsYzFabUV5ZERKWlYxSnJXVEl4YW1FelZqQmFNMk14WkRKT2VFNXVaekpPU0ZwclRsUlplbHBIZUhGalZHTjFaVlJTZFdKSWNEWmpNMVp4V1cxc2NFNVhVVEJrUTBselNXMDFhR0pYVldsUGFVcEVZa2RHZVZsVFFrVmFWMlJzWW1sSmMwbHRSbXRhU0Vwc1l6Tk5hVTlwU21waVIwWjVXVk0xYTFwWFpHeGlhMEoxV1ZoYWFHTnRiR2hNYlZZMFdWY3hkMkpIVldsTVEwcHlZVmMxYTBscWIybGpSMVo1WXpJNWRVbHVNV1JNUTBwb1pGaFNiMkl6U25Ca1NHdHBUMngwTjBsdVRqQlpXRkpzU1dwdmFXSlhOV1poV0hCNlkwY3hjV1F5V1ROaU1qUXpZMnBhZFZvelFtOWlNMW95WTNwYWJXVnVWbWhOTWxaM1dXNUZhVXhEU25CYVEwazJTVzB4ZFZneWJEWmpNMEowWVc1a2JVNHlPWFZPTTBreVltMWtkMkZIT1RKa2JrMHlXbTV3TVZsVVRteGpSMHA0VEcxT2RHRnRSbXRhYldSNldsaFNhMXBFWkhoa2JrRnBURU5LZFZsWE1XeEphbTlwVWxkc2RXUXlSblZhUjFaNVpGYzFibU15Um5Sa1EwbHpTVzFHYTFwSVNteGpNMDFwVDJsS2JHRlhOVE5aVnpWcldsaEtNV0p0WkhwWlZ6RXdVVWhPZG1OdFNteGlhVFZzWlVkR2RHTkhlR3hKYVhkcFlUSnNkVnBEU1RaSmJXeDFZek5TY0dSSVZqQmhWemwxU1c0eFpHWllNQzUzTFhkTlozQktUMDl3UjBsMFRreGpkMlJ4Um0xdlRWRm9iMDgyYkhOMmNIVkJTV2RhTm1OUU0xZG9ialZ2VTJKRWNsUmZVRkJwYzIxSlJEUk9SbEk0WXpaQlpqTlNVR1I1YzFSZlFUZEZkR2RSTkhwRVFTSjkuU2FhZzdMVG1obUhwaFhZWmtOSDRRem9ybDZuM0U0ZmtxWDkyWGdIZVNYeVYzZHJJNXZtbVZLeGpjWkYwOVFFb1RPUWRzNUlsVVNaZlA1enV2ZVJOQncifX0.2Jm38-AaYc8kuHVc9rzFRCO08rVS2e-wO1_D8FGCvCbxyrLxrLk_c2OtyDQMTsYB8c3naZE5ABdx3FERsXNXCw\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "9038cd4b-1553-8688-a081-581f791a52db",
+                            "type": "case.step",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-15T12:00:00Z",
+                            "expires": "2027-02-14T12:00:00Z",
+                            "body": {
+                                "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjdkOTI1MjNhLTE2MGUtOGNjOC1hZjY3LWVkODQ5NmE1NDgwZSIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoib3BlbiIsImF1dGhvciI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwicm9sZSI6ImFwcGxpY2FudCIsInBhcnR5IjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTcueTRubHp6c3VqYmlpNWQ0dCIsImFjdG9yIjp7ImlkIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTcueTRubHp6c3VqYmlpNWQ0dCIsImFkZHJlc3MiOiJjbGFyYS5kZWdlbkBuYXZhcmlhLmV4YW1wbGUiLCJuYW1lIjoiQ2xhcmEgRGVnZW4ifSwidGltZSI6IjIwMjctMDEtMTVUMTI6MDA6MDBaIiwiYmFzZSI6bnVsbCwiZGF0YSI6eyJwdXJwb3NlIjoiU3RhYXRzYmVzdWNoIiwiYXJyaXZhbCI6IjIwMjctMDItMTAiLCJkZXBhcnR1cmUiOiIyMDI3LTAyLTE0IiwiZG9jdW1lbnRzIjpbeyJuYW1lIjoiZWlubGFkdW5nLnR4dCIsIm1lZGlhVHlwZSI6InRleHQvcGxhaW4iLCJzaXplIjoyNiwiZGlnZXN0IjoiN2IxM2I1NjBmZDA4ODBiMzFkNDA3YzBkZGY5NGYzNzgwNGFlMTRhMGRhNDhlZDAzNmNkOGJlOGUzODM2NjdlMSIsImNvbnRlbnQiOiJSV2x1YkdGa2RXNW5JSHAxYlNCVGRHRmhkSE5pWlhOMVkyZz0ifV19LCJ0aXRsZSI6IlZpc3VtOiBTdGFhdHNiZXN1Y2giLCJwYXJ0aWVzIjp7ImFwcGxpY2FudCI6W3sic3RhdGUiOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsImlkIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTcueTRubHp6c3VqYmlpNWQ0dCIsIm5hbWUiOiJDbGFyYSBEZWdlbiIsImFkZHJlc3MiOiJjbGFyYS5kZWdlbkBuYXZhcmlhLmV4YW1wbGUiLCJraW5kIjoicGVyc29uIn1dLCJhdXRob3JpdHkiOlt7InN0YXRlIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmNtamFkZmdzZXRkZDdxdnAiLCJuYW1lIjoiRWlud2FuZGVydW5nc2FtdCIsImFkZHJlc3MiOiJlaW53YW5kZXJ1bmdzYW10QHNvcmJlbi5leGFtcGxlIiwia2luZCI6Imluc3RpdHV0aW9uIn1dfX0.w-wMgpJOOpGItNLcwdqFmoMQhoO6lsvpuAIgZ6cP3Whn5oSbDrT_PPismID4NFR8c6Af3RPdysT_A7EtgQ4zDA"
+                            }
+                        }
+                    },
+                    "message.body.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "7d92523a-160e-8cc8-af67-ed8496a5480e",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "open",
+                            "author": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "role": "applicant",
+                            "party": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                            "actor": {
+                                "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                "address": "clara.degen@navaria.example",
+                                "name": "Clara Degen"
+                            },
+                            "time": "2027-01-15T12:00:00Z",
+                            "base": null,
+                            "data": {
+                                "purpose": "Staatsbesuch",
+                                "arrival": "2027-02-10",
+                                "departure": "2027-02-14",
+                                "documents": [
+                                    {
+                                        "name": "einladung.txt",
+                                        "mediaType": "text/plain",
+                                        "size": 26,
+                                        "digest": "7b13b560fd0880b31d407c0ddf94f37804ae14a0da48ed036cd8be8e383667e1",
+                                        "content": "RWlubGFkdW5nIHp1bSBTdGFhdHNiZXN1Y2g="
+                                    }
+                                ]
+                            },
+                            "title": "Visum: Staatsbesuch",
+                            "parties": {
+                                "applicant": [
+                                    {
+                                        "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                                        "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                        "name": "Clara Degen",
+                                        "address": "clara.degen@navaria.example",
+                                        "kind": "person"
+                                    }
+                                ],
+                                "authority": [
+                                    {
+                                        "state": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                                        "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                                        "name": "Einwanderungsamt",
+                                        "address": "einwanderungsamt@sorben.example",
+                                        "kind": "institution"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "9038cd4b-1553-8688-a081-581f791a52db",
+                            "digest": "111a0dd7269923724978b8d91248d1c1d00ed4126e894d342b4ca2df695b4da0",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-15T12:00:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "entry": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudHJ5K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwidHlwZSI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9uIjoxLCJob3N0IjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzZXEiOjEsInByZXYiOm51bGwsInRpbWUiOiIyMDI3LTAxLTE1VDEyOjAwOjAwWiIsInN0YXR1cyI6InN1Ym1pdHRlZCIsInN0ZXAiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgydHJkbUZrWkdOdFkydDFkR2QzTlhkamNUWjROalIyWkRVMk0yUnNhbkUzSTJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFhOMFpYQXJhbmR6SW4wLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWMzUmxjQ0k2SWpka09USTFNak5oTFRFMk1HVXRPR05qT0MxaFpqWTNMV1ZrT0RRNU5tRTFORGd3WlNJc0luUjVjR1VpT2lKMmFYTmhMbUZ3Y0d4cFkyRjBhVzl1SWl3aWRtVnljMmx2YmlJNk1Td2lZV04wYVc5dUlqb2liM0JsYmlJc0ltRjFkR2h2Y2lJNkltMXVYMnRyZG1Ga1pHTnRZMnQxZEdkM05YZGpjVFo0TmpSMlpEVTJNMlJzYW5FM0lpd2ljbTlzWlNJNkltRndjR3hwWTJGdWRDSXNJbkJoY25SNUlqb2liVzVmYTJ0MllXUmtZMjFqYTNWMFozYzFkMk54Tm5nMk5IWmtOVFl6Wkd4cWNUY3VlVFJ1YkhwNmMzVnFZbWxwTldRMGRDSXNJbUZqZEc5eUlqcDdJbWxrSWpvaWJXNWZhMnQyWVdSa1kyMWphM1YwWjNjMWQyTnhObmcyTkhaa05UWXpaR3hxY1RjdWVUUnViSHA2YzNWcVltbHBOV1EwZENJc0ltRmtaSEpsYzNNaU9pSmpiR0Z5WVM1a1pXZGxia0J1WVhaaGNtbGhMbVY0WVcxd2JHVWlMQ0p1WVcxbElqb2lRMnhoY21FZ1JHVm5aVzRpZlN3aWRHbHRaU0k2SWpJd01qY3RNREV0TVRWVU1USTZNREE2TURCYUlpd2lZbUZ6WlNJNmJuVnNiQ3dpWkdGMFlTSTZleUp3ZFhKd2IzTmxJam9pVTNSaFlYUnpZbVZ6ZFdOb0lpd2lZWEp5YVhaaGJDSTZJakl3TWpjdE1ESXRNVEFpTENKa1pYQmhjblIxY21VaU9pSXlNREkzTFRBeUxURTBJaXdpWkc5amRXMWxiblJ6SWpwYmV5SnVZVzFsSWpvaVpXbHViR0ZrZFc1bkxuUjRkQ0lzSW0xbFpHbGhWSGx3WlNJNkluUmxlSFF2Y0d4aGFXNGlMQ0p6YVhwbElqb3lOaXdpWkdsblpYTjBJam9pTjJJeE0ySTFOakJtWkRBNE9EQmlNekZrTkRBM1l6QmtaR1k1TkdZek56Z3dOR0ZsTVRSaE1HUmhORGhsWkRBek5tTmtPR0psT0dVek9ETTJOamRsTVNJc0ltTnZiblJsYm5RaU9pSlNWMngxWWtkR2EyUlhOVzVKU0hBeFlsTkNWR1JIUm1oa1NFNXBXbGhPTVZreVp6MGlmVjE5TENKMGFYUnNaU0k2SWxacGMzVnRPaUJUZEdGaGRITmlaWE4xWTJnaUxDSndZWEowYVdWeklqcDdJbUZ3Y0d4cFkyRnVkQ0k2VzNzaWMzUmhkR1VpT2lKdGJsOXJhM1poWkdSamJXTnJkWFJuZHpWM1kzRTJlRFkwZG1RMU5qTmtiR3B4TnlJc0ltbGtJam9pYlc1ZmEydDJZV1JrWTIxamEzVjBaM2MxZDJOeE5uZzJOSFprTlRZelpHeHFjVGN1ZVRSdWJIcDZjM1ZxWW1scE5XUTBkQ0lzSW01aGJXVWlPaUpEYkdGeVlTQkVaV2RsYmlJc0ltRmtaSEpsYzNNaU9pSmpiR0Z5WVM1a1pXZGxia0J1WVhaaGNtbGhMbVY0WVcxd2JHVWlMQ0pyYVc1a0lqb2ljR1Z5YzI5dUluMWRMQ0poZFhSb2IzSnBkSGtpT2x0N0luTjBZWFJsSWpvaWJXNWZhWHB6Y0cxcWQyWTNiMjQzY2padVozQm9iM1oyY3pabWVuVmhNMlZ3WW5FaUxDSnBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4TG1OdGFtRmtabWR6WlhSa1pEZHhkbkFpTENKdVlXMWxJam9pUldsdWQyRnVaR1Z5ZFc1bmMyRnRkQ0lzSW1Ga1pISmxjM01pT2lKbGFXNTNZVzVrWlhKMWJtZHpZVzEwUUhOdmNtSmxiaTVsZUdGdGNHeGxJaXdpYTJsdVpDSTZJbWx1YzNScGRIVjBhVzl1SW4xZGZYMC53LXdNZ3BKT09wR0l0Tkxjd2RxRm1vTVFob082bHN2cHVBSWdaNmNQM1dobjVvU2JEclRfUFBpc21JRDRORlI4YzZBZjNSUGR5c1RfQTdFdGdRNHpEQSJ9.Saag7LTmhmHphXYZkNH4Qzorl6n3E4fkqX92XgHeSXyV3drI5vmmVKxjcZF09QEoTOQds5IlUSZfP5zuveRNBw"
+                            }
+                        }
+                    },
+                    "receipt.result.entry": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entry+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "type": "visa.application",
+                            "version": 1,
+                            "host": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "seq": 1,
+                            "prev": null,
+                            "time": "2027-01-15T12:00:00Z",
+                            "status": "submitted",
+                            "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjdkOTI1MjNhLTE2MGUtOGNjOC1hZjY3LWVkODQ5NmE1NDgwZSIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoib3BlbiIsImF1dGhvciI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwicm9sZSI6ImFwcGxpY2FudCIsInBhcnR5IjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTcueTRubHp6c3VqYmlpNWQ0dCIsImFjdG9yIjp7ImlkIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTcueTRubHp6c3VqYmlpNWQ0dCIsImFkZHJlc3MiOiJjbGFyYS5kZWdlbkBuYXZhcmlhLmV4YW1wbGUiLCJuYW1lIjoiQ2xhcmEgRGVnZW4ifSwidGltZSI6IjIwMjctMDEtMTVUMTI6MDA6MDBaIiwiYmFzZSI6bnVsbCwiZGF0YSI6eyJwdXJwb3NlIjoiU3RhYXRzYmVzdWNoIiwiYXJyaXZhbCI6IjIwMjctMDItMTAiLCJkZXBhcnR1cmUiOiIyMDI3LTAyLTE0IiwiZG9jdW1lbnRzIjpbeyJuYW1lIjoiZWlubGFkdW5nLnR4dCIsIm1lZGlhVHlwZSI6InRleHQvcGxhaW4iLCJzaXplIjoyNiwiZGlnZXN0IjoiN2IxM2I1NjBmZDA4ODBiMzFkNDA3YzBkZGY5NGYzNzgwNGFlMTRhMGRhNDhlZDAzNmNkOGJlOGUzODM2NjdlMSIsImNvbnRlbnQiOiJSV2x1YkdGa2RXNW5JSHAxYlNCVGRHRmhkSE5pWlhOMVkyZz0ifV19LCJ0aXRsZSI6IlZpc3VtOiBTdGFhdHNiZXN1Y2giLCJwYXJ0aWVzIjp7ImFwcGxpY2FudCI6W3sic3RhdGUiOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsImlkIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTcueTRubHp6c3VqYmlpNWQ0dCIsIm5hbWUiOiJDbGFyYSBEZWdlbiIsImFkZHJlc3MiOiJjbGFyYS5kZWdlbkBuYXZhcmlhLmV4YW1wbGUiLCJraW5kIjoicGVyc29uIn1dLCJhdXRob3JpdHkiOlt7InN0YXRlIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmNtamFkZmdzZXRkZDdxdnAiLCJuYW1lIjoiRWlud2FuZGVydW5nc2FtdCIsImFkZHJlc3MiOiJlaW53YW5kZXJ1bmdzYW10QHNvcmJlbi5leGFtcGxlIiwia2luZCI6Imluc3RpdHV0aW9uIn1dfX0.w-wMgpJOOpGItNLcwdqFmoMQhoO6lsvpuAIgZ6cP3Whn5oSbDrT_PPismID4NFR8c6Af3RPdysT_A7EtgQ4zDA"
+                        }
+                    },
+                    "receipt.result.entry.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "7d92523a-160e-8cc8-af67-ed8496a5480e",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "open",
+                            "author": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "role": "applicant",
+                            "party": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                            "actor": {
+                                "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                "address": "clara.degen@navaria.example",
+                                "name": "Clara Degen"
+                            },
+                            "time": "2027-01-15T12:00:00Z",
+                            "base": null,
+                            "data": {
+                                "purpose": "Staatsbesuch",
+                                "arrival": "2027-02-10",
+                                "departure": "2027-02-14",
+                                "documents": [
+                                    {
+                                        "name": "einladung.txt",
+                                        "mediaType": "text/plain",
+                                        "size": 26,
+                                        "digest": "7b13b560fd0880b31d407c0ddf94f37804ae14a0da48ed036cd8be8e383667e1",
+                                        "content": "RWlubGFkdW5nIHp1bSBTdGFhdHNiZXN1Y2g="
+                                    }
+                                ]
+                            },
+                            "title": "Visum: Staatsbesuch",
+                            "parties": {
+                                "applicant": [
+                                    {
+                                        "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                                        "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                        "name": "Clara Degen",
+                                        "address": "clara.degen@navaria.example",
+                                        "kind": "person"
+                                    }
+                                ],
+                                "authority": [
+                                    {
+                                        "state": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                                        "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                                        "name": "Einwanderungsamt",
+                                        "address": "einwanderungsamt@sorben.example",
+                                        "kind": "institution"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Das Amt stellt eine Rückfrage. Der protokollführende Staat nimmt eigene Schritte selbst auf und verteilt den Eintrag.",
+            "time": "2027-01-15T12:30:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImNhOGQ0ZTllLTA5YTctODUzNS1hY2RjLWZiNGMwZTMxM2Q2OSIsInR5cGUiOiJjYXNlLmVudHJ5IiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE1VDEyOjMwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE0VDEyOjMwOjAwWiIsImJvZHkiOnsiZW50cnkiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWdWRISjVLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0lpd2lkSGx3WlNJNkluWnBjMkV1WVhCd2JHbGpZWFJwYjI0aUxDSjJaWEp6YVc5dUlqb3hMQ0pvYjNOMElqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p6WlhFaU9qSXNJbkJ5WlhZaU9pSXhNR0UzT0dVMVlUaGpNRGMxWWpFd1ltRmxNMk5qWm1VeE56QmhObVZtTXpjNE5ETmlOR00yTmpkak5HWXhNVEF3WW1RMlkySmpZekV3TVdKbU5UZ3hJaXdpZEdsdFpTSTZJakl3TWpjdE1ERXRNVFZVTVRJNk16QTZNREJhSWl3aWMzUmhkSFZ6SWpvaWNYVmxjM1JwYjI0aUxDSnpkR1Z3SWpvaVpYbEthR0pIWTJsUGFVcEdXa1ZTVkZGVFNYTkpiWFJ3V2tOSk5rbHRNWFZZTW13Mll6TkNkR0Z1WkcxT01qbDFUak5KTW1KdFpIZGhSemt5Wkc1Tk1scHVjREZaVkU1c1kwZEtlRWt5YzNoSmFYZHBaRWhzZDBscWIybGlXRlp6WVZjMWNreFlUakJhV0VGeVlXNWtla2x1TUM1bGVVcDBaRmQ0Y0dKdGMybFBhVWw0VEdwQmFVeERTbXBaV0U1c1NXcHZhVTlVVlhoT2FrRjRUa2RaZEU1dFJtaFBRekEwVG5wQ2FVeFhSbWhQVkZsMFRtMUZlazV0VVRWTmFrcHNUVlJKTTBscGQybGpNMUpzWTBOSk5rbHRVWGROYWxsM1dsUmplRXhVU21oWk1sRjBUMGRWZDA1NU1XaGFWRlpwVEZSWk1FNXRXbXBhYlVadFdtcGpNRmw1U1hOSmJsSTFZMGRWYVU5cFNqSmhXRTVvVEcxR2QyTkhlSEJaTWtZd1lWYzVkVWxwZDJsa2JWWjVZekpzZG1KcFNUWk5VM2RwV1ZkT01HRlhPWFZKYW05cFdWaE9ja2xwZDJsWldGWXdZVWM1ZVVscWIybGlWelZtWVZod2VtTkhNWEZrTWxrellqSTBNMk5xV25WYU0wSnZZak5hTW1ONldtMWxibFpvVFRKV2QxbHVSV2xNUTBwNVlqSjRiRWxxYjJsWldGWXdZVWM1ZVdGWVVqVkphWGRwWTBkR2VXUklhMmxQYVVwMFltdzVjR1Z1VG5kaVYzQXpXbXBrZG1KcVpIbE9iVFZ1WTBkb2RtUnVXbnBPYlZvMlpGZEZlbHBZUW1salV6VnFZbGR3YUZwSFdtNWpNbFl3V2tkUk0yTllXbmRKYVhkcFdWZE9NR0l6U1dsUGJuTnBZVmRSYVU5cFNuUmliRGx3Wlc1T2QySlhjRE5hYW1SMlltcGtlVTV0Tlc1alIyaDJaRzVhZWs1dFdqWmtWMFY2V2xoQ2FXTlROV3hqU0d4eFpESjNNbU16WkdsaFJ6VXpXVmQwZFVscGQybFpWMUpyWTIxV2VtTjVTVFpKYlRGd1lrZEdkVXh0YUhaamJUVkJZekk1ZVZsdFZuVk1iVlkwV1ZjeGQySkhWV2xNUTBwMVdWY3hiRWxxYjJsVVYyeHpXVmMwWjFOSE9YbGlhVWx6U1cwNWJWcHRiR3BhVTBrMlNXeGFjR015Um1sYVYwWjBaRWRXZVVsdU1ITkpibEp3WWxkVmFVOXBTWGxOUkVrelRGUkJlRXhVUlRGV1JFVjVUMnBOZDA5cVFYZFhhVWx6U1cxS2FHTXlWV2xQYm5OcFl6SldlRWxxYjNoTVEwcHJZVmRrYkdNelVXbFBhVWw0VFVkRk0wOUhWVEZaVkdocVRVUmpNVmxxUlhkWmJVWnNUVEpPYWxwdFZYaE9la0pvVG0xV2JVMTZZelJPUkU1cFRrZE5NazVxWkdwT1IxbDRUVlJCZDFsdFVUSlpNa3BxV1hwRmQwMVhTbTFPVkdkNFNXNHdjMGx0VW1oa1IwVnBUMjV6YVdOWVZteGpNMUp3WWpJMGFVOXBTbGhhV0VsbllVZEdNRWxHVG5CYVUwSnNZVmMxYmxwWGVHaGFSMVoxVUhsS09XWlJMbE51YjNnNVdGTkRiaTFRZGsxVFR6RktOSE5xZUZGMk1FeEtRalZhT0cxSFdFbENiRlJ2UlVsSFZXODVjM1JrZG1SalgxbHRSMmgyVVZWQ2R6ZFZjSE51ZHpRd2QxbGZWekpyVlVwalZYcE5VMmR2UWtSbkluMC5jRzZqNDlDbzFzeHQ3RXdtMmUtOUMtaTE5bEoyM254VmU2QWU1eTliMVJ4RkdUSVhYd0lHZTAxNl9uM1BaQ0pNREU4b1NRWTZWekhTT3MxR25VRnhBdyJ9fQ.-zotV-HhBj8BdtLbZ0tSKRaAnMqnV2If5l5ST7-FedX50KRNit83JwJRH_GEVVjFXzEH3MHcnP5eyFQfXmh7AQ\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiY2E4ZDRlOWUtMDlhNy04NTM1LWFjZGMtZmI0YzBlMzEzZDY5IiwiZGlnZXN0IjoiOTQwZjQ3YTQzYzBjMjFmZGUxMGZhYWYxYjA5ODJjNzZlOWRhYTEzODM4ZGQ2OGZmNzBiZmM3MTdhNmM2ZTA4ZiIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNVQxMjozMDowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJzZXEiOjJ9fQ.BnYFWVSAIy-wfuYFlOm7-u5cwCL24HQv9QZ5Kftj9LoeFu2mAE7D2ubUr2KGL8YG0gpxO2TktvdQ9lidsEGnBw\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "ca8d4e9e-09a7-8535-acdc-fb4c0e313d69",
+                            "type": "case.entry",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-15T12:30:00Z",
+                            "expires": "2027-02-14T12:30:00Z",
+                            "body": {
+                                "entry": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudHJ5K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwidHlwZSI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9uIjoxLCJob3N0IjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzZXEiOjIsInByZXYiOiIxMGE3OGU1YThjMDc1YjEwYmFlM2NjZmUxNzBhNmVmMzc4NDNiNGM2NjdjNGYxMTAwYmQ2Y2JjYzEwMWJmNTgxIiwidGltZSI6IjIwMjctMDEtMTVUMTI6MzA6MDBaIiwic3RhdHVzIjoicXVlc3Rpb24iLCJzdGVwIjoiZXlKaGJHY2lPaUpGWkVSVFFTSXNJbXRwWkNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeEkyc3hJaXdpZEhsd0lqb2liWFZzYVc1ckxYTjBaWEFyYW5kekluMC5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0lpd2ljM1JsY0NJNkltUXdNall3WlRjeExUSmhZMlF0T0dVd055MWhaVFZpTFRZME5tWmpabUZtWmpjMFl5SXNJblI1Y0dVaU9pSjJhWE5oTG1Gd2NHeHBZMkYwYVc5dUlpd2lkbVZ5YzJsdmJpSTZNU3dpWVdOMGFXOXVJam9pWVhOcklpd2lZWFYwYUc5eUlqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p5YjJ4bElqb2lZWFYwYUc5eWFYUjVJaXdpY0dGeWRIa2lPaUp0Ymw5cGVuTndiV3AzWmpkdmJqZHlObTVuY0dodmRuWnpObVo2ZFdFelpYQmljUzVqYldwaFpHWm5jMlYwWkdRM2NYWndJaXdpWVdOMGIzSWlPbnNpYVdRaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTNWxjSGxxZDJ3MmMzZGlhRzUzWVd0dUlpd2lZV1JrY21WemN5STZJbTFwYkdGdUxtaHZjbTVBYzI5eVltVnVMbVY0WVcxd2JHVWlMQ0p1WVcxbElqb2lUV2xzWVc0Z1NHOXliaUlzSW05bVptbGpaU0k2SWxacGMyRmlaV0Z0ZEdWeUluMHNJblJwYldVaU9pSXlNREkzTFRBeExURTFWREV5T2pNd09qQXdXaUlzSW1KaGMyVWlPbnNpYzJWeElqb3hMQ0prYVdkbGMzUWlPaUl4TUdFM09HVTFZVGhqTURjMVlqRXdZbUZsTTJOalptVXhOekJoTm1WbU16YzRORE5pTkdNMk5qZGpOR1l4TVRBd1ltUTJZMkpqWXpFd01XSm1OVGd4SW4wc0ltUmhkR0VpT25zaWNYVmxjM1JwYjI0aU9pSlhaWElnYUdGMElGTnBaU0JsYVc1blpXeGhaR1Z1UHlKOWZRLlNub3g5WFNDbi1Qdk1TTzFKNHNqeFF2MExKQjVaOG1HWElCbFRvRUlHVW85c3RkdmRjX1ltR2h2UVVCdzdVcHNudzQwd1lfVzJrVUpjVXpNU2dvQkRnIn0.cG6j49Co1sxt7Ewm2e-9C-i19lJ23nxVe6Ae5y9b1RxFGTIXXwIGe016_n3PZCJMDE8oSQY6VzHSOs1GnUFxAw"
+                            }
+                        }
+                    },
+                    "message.body.entry": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entry+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "type": "visa.application",
+                            "version": 1,
+                            "host": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "seq": 2,
+                            "prev": "10a78e5a8c075b10bae3ccfe170a6ef37843b4c667c4f1100bd6cbcc101bf581",
+                            "time": "2027-01-15T12:30:00Z",
+                            "status": "question",
+                            "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6ImQwMjYwZTcxLTJhY2QtOGUwNy1hZTViLTY0NmZjZmFmZjc0YyIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoiYXNrIiwiYXV0aG9yIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJyb2xlIjoiYXV0aG9yaXR5IiwicGFydHkiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5jbWphZGZnc2V0ZGQ3cXZwIiwiYWN0b3IiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5lcHlqd2w2c3diaG53YWtuIiwiYWRkcmVzcyI6Im1pbGFuLmhvcm5Ac29yYmVuLmV4YW1wbGUiLCJuYW1lIjoiTWlsYW4gSG9ybiIsIm9mZmljZSI6IlZpc2FiZWFtdGVyIn0sInRpbWUiOiIyMDI3LTAxLTE1VDEyOjMwOjAwWiIsImJhc2UiOnsic2VxIjoxLCJkaWdlc3QiOiIxMGE3OGU1YThjMDc1YjEwYmFlM2NjZmUxNzBhNmVmMzc4NDNiNGM2NjdjNGYxMTAwYmQ2Y2JjYzEwMWJmNTgxIn0sImRhdGEiOnsicXVlc3Rpb24iOiJXZXIgaGF0IFNpZSBlaW5nZWxhZGVuPyJ9fQ.Snox9XSCn-PvMSO1J4sjxQv0LJB5Z8mGXIBlToEIGUo9stdvdc_YmGhvQUBw7Upsnw40wY_W2kUJcUzMSgoBDg"
+                        }
+                    },
+                    "message.body.entry.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "d0260e71-2acd-8e07-ae5b-646fcfaff74c",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "ask",
+                            "author": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "role": "authority",
+                            "party": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                            "actor": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                "address": "milan.horn@sorben.example",
+                                "name": "Milan Horn",
+                                "office": "Visabeamter"
+                            },
+                            "time": "2027-01-15T12:30:00Z",
+                            "base": {
+                                "seq": 1,
+                                "digest": "10a78e5a8c075b10bae3ccfe170a6ef37843b4c667c4f1100bd6cbcc101bf581"
+                            },
+                            "data": {
+                                "question": "Wer hat Sie eingeladen?"
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "ca8d4e9e-09a7-8535-acdc-fb4c0e313d69",
+                            "digest": "940f47a43c0c21fde10faaf1b0982c76e9daa13838dd68ff70bfc717a6c6e08f",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-15T12:30:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "seq": 2
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Clara Degen antwortet.",
+            "time": "2027-01-15T13:00:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://sorben.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjFkOWZlNmFlLWMyMmEtOGVlZi1hZWFjLTViNzNkYTExYmIzMCIsInR5cGUiOiJjYXNlLnN0ZXAiLCJmcm9tIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0byI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidGltZSI6IjIwMjctMDEtMTVUMTM6MDA6MDBaIiwiZXhwaXJlcyI6IjIwMjctMDItMTRUMTM6MDA6MDBaIiwiYm9keSI6eyJzdGVwIjoiZXlKaGJHY2lPaUpGWkVSVFFTSXNJbXRwWkNJNkltMXVYMnRyZG1Ga1pHTnRZMnQxZEdkM05YZGpjVFo0TmpSMlpEVTJNMlJzYW5FM0kyc3hJaXdpZEhsd0lqb2liWFZzYVc1ckxYTjBaWEFyYW5kekluMC5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0lpd2ljM1JsY0NJNklqUmlOREUxWlRrMUxUTXhORFl0T0RnM1lTMWhaVEJpTFRsa01EQTVNVFl3TkdKallTSXNJblI1Y0dVaU9pSjJhWE5oTG1Gd2NHeHBZMkYwYVc5dUlpd2lkbVZ5YzJsdmJpSTZNU3dpWVdOMGFXOXVJam9pWVc1emQyVnlJaXdpWVhWMGFHOXlJam9pYlc1ZmEydDJZV1JrWTIxamEzVjBaM2MxZDJOeE5uZzJOSFprTlRZelpHeHFjVGNpTENKeWIyeGxJam9pWVhCd2JHbGpZVzUwSWl3aWNHRnlkSGtpT2lKdGJsOXJhM1poWkdSamJXTnJkWFJuZHpWM1kzRTJlRFkwZG1RMU5qTmtiR3B4Tnk1NU5HNXNlbnB6ZFdwaWFXazFaRFIwSWl3aVlXTjBiM0lpT25zaWFXUWlPaUp0Ymw5cmEzWmhaR1JqYldOcmRYUm5kelYzWTNFMmVEWTBkbVExTmpOa2JHcHhOeTU1Tkc1c2VucHpkV3BpYVdrMVpEUjBJaXdpWVdSa2NtVnpjeUk2SW1Oc1lYSmhMbVJsWjJWdVFHNWhkbUZ5YVdFdVpYaGhiWEJzWlNJc0ltNWhiV1VpT2lKRGJHRnlZU0JFWldkbGJpSjlMQ0owYVcxbElqb2lNakF5Tnkwd01TMHhOVlF4TXpvd01Eb3dNRm9pTENKaVlYTmxJanA3SW5ObGNTSTZNaXdpWkdsblpYTjBJam9pTTJVMFpHRTVObU0yWldFeE1ESTBNelUwWWpJMk1EazVNelUwTmpsbVpqa3dZakZoTWpZMk9UTmtORFprWmpsbFpEUmxOekk0T1RsaE5EZ3lOemRrWXlKOUxDSmtZWFJoSWpwN0ltRnVjM2RsY2lJNklrUnBaU0JMWVc1NmJHVnBJR1JsY3lCTHc3WnVhV2R6TGlKOWZRLkZHYlNBNnhVdUhXVUtBZmdycWU0RWhvZDI4TGRiZVBVWXFoNlZOSUxvQUNqYnprSG5Rd1ZJNkRIclJUb2xHZHR0bDRPdWxpOW54STdXaWVmR3NKTkFBIn19.-j8IJFirz_BE5g1ovZ7SxcOjx7O_HpLjpQA_Od6LNYdPLt0urJX5CaOseR4Iku_lOWLxLS7zRAxL1p8D0VQkBw\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiMWQ5ZmU2YWUtYzIyYS04ZWVmLWFlYWMtNWI3M2RhMTFiYjMwIiwiZGlnZXN0IjoiZTI4NzdkMWYxNTlmZTYzMjgxYWUyYjk1NWYzZDg1NTUzNGM1YTM0MWViMWM2NzM4MWRjMTYzNDVlYmYzZDFjZiIsImZyb20iOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInRvIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0aW1lIjoiMjAyNy0wMS0xNVQxMzowMDowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJlbnRyeSI6ImV5SmhiR2NpT2lKRlpFUlRRU0lzSW10cFpDSTZJbTF1WDJsNmMzQnRhbmRtTjI5dU4zSTJibWR3YUc5MmRuTTJabnAxWVRObGNHSnhJMnN4SWl3aWRIbHdJam9pYlhWc2FXNXJMV1Z1ZEhKNUsycDNjeUo5LmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWRIbHdaU0k2SW5acGMyRXVZWEJ3YkdsallYUnBiMjRpTENKMlpYSnphVzl1SWpveExDSm9iM04wSWpvaWJXNWZhWHB6Y0cxcWQyWTNiMjQzY2padVozQm9iM1oyY3pabWVuVmhNMlZ3WW5FaUxDSnpaWEVpT2pNc0luQnlaWFlpT2lJelpUUmtZVGsyWXpabFlURXdNalF6TlRSaU1qWXdPVGt6TlRRMk9XWm1PVEJpTVdFeU5qWTVNMlEwTm1SbU9XVmtOR1UzTWpnNU9XRTBPREkzTjJSaklpd2lkR2x0WlNJNklqSXdNamN0TURFdE1UVlVNVE02TURBNk1EQmFJaXdpYzNSaGRIVnpJam9pYzNWaWJXbDBkR1ZrSWl3aWMzUmxjQ0k2SW1WNVNtaGlSMk5wVDJsS1JscEZVbFJSVTBselNXMTBjRnBEU1RaSmJURjFXREowY21SdFJtdGFSMDUwV1RKME1XUkhaRE5PV0dScVkxUmFORTVxVWpKYVJGVXlUVEpTYzJGdVJUTkpNbk40U1dsM2FXUkliSGRKYW05cFlsaFdjMkZYTlhKTVdFNHdXbGhCY21GdVpIcEpiakF1WlhsS2RHUlhlSEJpYlhOcFQybEplRXhxUVdsTVEwcHFXVmhPYkVscWIybFBWRlY0VG1wQmVFNUhXWFJPYlVab1QwTXdORTU2UW1sTVYwWm9UMVJaZEU1dFJYcE9iVkUxVFdwS2JFMVVTVE5KYVhkcFl6TlNiR05EU1RaSmFsSnBUa1JGTVZwVWF6Rk1WRTE0VGtSWmRFOUVaek5aVXpGb1dsUkNhVXhVYkd0TlJFRTFUVlJaZDA1SFNtcFpVMGx6U1c1U05XTkhWV2xQYVVveVlWaE9hRXh0Um5kalIzaHdXVEpHTUdGWE9YVkphWGRwWkcxV2VXTXliSFppYVVrMlRWTjNhVmxYVGpCaFZ6bDFTV3B2YVZsWE5YcGtNbFo1U1dsM2FWbFlWakJoUnpsNVNXcHZhV0pYTldaaE1uUXlXVmRTYTFreU1XcGhNMVl3V2pOak1XUXlUbmhPYm1jeVRraGFhMDVVV1hwYVIzaHhZMVJqYVV4RFNubGlNbmhzU1dwdmFWbFlRbmRpUjJ4cVdWYzFNRWxwZDJsalIwWjVaRWhyYVU5cFNuUmliRGx5WVROYWFGcEhVbXBpVjA1eVpGaFNibVI2VmpOWk0wVXlaVVJaTUdSdFVURk9hazVyWWtkd2VFNTVOVFZPUnpWelpXNXdlbVJYY0dsaFYyc3hXa1JTTUVscGQybFpWMDR3WWpOSmFVOXVjMmxoVjFGcFQybEtkR0pzT1hKaE0xcG9Xa2RTYW1KWFRuSmtXRkp1WkhwV00xa3pSVEpsUkZrd1pHMVJNVTVxVG10aVIzQjRUbmsxTlU1SE5YTmxibkI2WkZkd2FXRlhhekZhUkZJd1NXbDNhVmxYVW10amJWWjZZM2xKTmtsdFRuTlpXRXBvVEcxU2JGb3lWblZSUnpWb1pHMUdlV0ZYUlhWYVdHaG9ZbGhDYzFwVFNYTkpiVFZvWWxkVmFVOXBTa1JpUjBaNVdWTkNSVnBYWkd4aWFVbzVURU5LTUdGWE1XeEphbTlwVFdwQmVVNTVNSGROVXpCNFRsWlJlRTE2YjNkTlJHOTNUVVp2YVV4RFNtbFpXRTVzU1dwd04wbHVUbXhqVTBrMlRXbDNhVnBIYkc1YVdFNHdTV3B2YVUweVZUQmFSMFUxVG0xTk1scFhSWGhOUkVrd1RYcFZNRmxxU1RKTlJHczFUWHBWTUU1cWJHMWFhbXQzV1dwR2FFMXFXVEpQVkU1clRrUmFhMXBxYkd4YVJGSnNUbnBKTkU5VWJHaE9SR2Q1VG5wa2ExbDVTamxNUTBwcldWaFNhRWxxY0RkSmJVWjFZek5rYkdOcFNUWkphMUp3V2xOQ1RGbFhOVFppUjFad1NVZFNiR041UWt4M04xcDFZVmRrZWt4cFNqbG1VUzVHUjJKVFFUWjRWWFZJVjFWTFFXWm5jbkZsTkVWb2IyUXlPRXhrWW1WUVZWbHhhRFpXVGtsTWIwRkRhbUo2YTBodVVYZFdTVFpFU0hKU1ZHOXNSMlIwZEd3MFQzVnNhVGx1ZUVrM1YybGxaa2R6U2s1QlFTSjkuLWdVZXRwZTBwelhnNU9lcUotYkhMOV9mTFFHWkQxRTFaU1dwYUFiOUpYQXRLbkxURWw0TkVkSTlKWlp4a3pKRzQ4cWhHRU4xTjAyUW9ZR2dVVU1lQ3cifX0.2dCXbIeqppcJ_doc5L6_vJw40lkilZJO6_oRSVjIOmEfp2HjZIS2AJko2paS0TeBXwzTJ6l2YWS9x0Qss55zAQ\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "1d9fe6ae-c22a-8eef-aeac-5b73da11bb30",
+                            "type": "case.step",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-15T13:00:00Z",
+                            "expires": "2027-02-14T13:00:00Z",
+                            "body": {
+                                "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjRiNDE1ZTk1LTMxNDYtODg3YS1hZTBiLTlkMDA5MTYwNGJjYSIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoiYW5zd2VyIiwiYXV0aG9yIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJyb2xlIjoiYXBwbGljYW50IiwicGFydHkiOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNy55NG5senpzdWpiaWk1ZDR0IiwiYWN0b3IiOnsiaWQiOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNy55NG5senpzdWpiaWk1ZDR0IiwiYWRkcmVzcyI6ImNsYXJhLmRlZ2VuQG5hdmFyaWEuZXhhbXBsZSIsIm5hbWUiOiJDbGFyYSBEZWdlbiJ9LCJ0aW1lIjoiMjAyNy0wMS0xNVQxMzowMDowMFoiLCJiYXNlIjp7InNlcSI6MiwiZGlnZXN0IjoiM2U0ZGE5NmM2ZWExMDI0MzU0YjI2MDk5MzU0NjlmZjkwYjFhMjY2OTNkNDZkZjllZDRlNzI4OTlhNDgyNzdkYyJ9LCJkYXRhIjp7ImFuc3dlciI6IkRpZSBLYW56bGVpIGRlcyBLw7ZuaWdzLiJ9fQ.FGbSA6xUuHWUKAfgrqe4Ehod28LdbePUYqh6VNILoACjbzkHnQwVI6DHrRTolGdttl4Ouli9nxI7WiefGsJNAA"
+                            }
+                        }
+                    },
+                    "message.body.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "4b415e95-3146-887a-ae0b-9d0091604bca",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "answer",
+                            "author": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "role": "applicant",
+                            "party": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                            "actor": {
+                                "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                "address": "clara.degen@navaria.example",
+                                "name": "Clara Degen"
+                            },
+                            "time": "2027-01-15T13:00:00Z",
+                            "base": {
+                                "seq": 2,
+                                "digest": "3e4da96c6ea1024354b2609935469ff90b1a26693d46df9ed4e72899a48277dc"
+                            },
+                            "data": {
+                                "answer": "Die Kanzlei des Königs."
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "1d9fe6ae-c22a-8eef-aeac-5b73da11bb30",
+                            "digest": "e2877d1f159fe63281ae2b955f3d855534c5a341eb1c67381dc16345ebf3d1cf",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-15T13:00:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "entry": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudHJ5K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwidHlwZSI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9uIjoxLCJob3N0IjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzZXEiOjMsInByZXYiOiIzZTRkYTk2YzZlYTEwMjQzNTRiMjYwOTkzNTQ2OWZmOTBiMWEyNjY5M2Q0NmRmOWVkNGU3Mjg5OWE0ODI3N2RjIiwidGltZSI6IjIwMjctMDEtMTVUMTM6MDA6MDBaIiwic3RhdHVzIjoic3VibWl0dGVkIiwic3RlcCI6ImV5SmhiR2NpT2lKRlpFUlRRU0lzSW10cFpDSTZJbTF1WDJ0cmRtRmtaR050WTJ0MWRHZDNOWGRqY1RaNE5qUjJaRFUyTTJSc2FuRTNJMnN4SWl3aWRIbHdJam9pYlhWc2FXNXJMWE4wWlhBcmFuZHpJbjAuZXlKdGRXeHBibXNpT2lJeExqQWlMQ0pqWVhObElqb2lPVFV4TmpBeE5HWXRObUZoT0MwNE56QmlMV0ZoT1RZdE5tRXpObVE1TWpKbE1USTNJaXdpYzNSbGNDSTZJalJpTkRFMVpUazFMVE14TkRZdE9EZzNZUzFoWlRCaUxUbGtNREE1TVRZd05HSmpZU0lzSW5SNWNHVWlPaUoyYVhOaExtRndjR3hwWTJGMGFXOXVJaXdpZG1WeWMybHZiaUk2TVN3aVlXTjBhVzl1SWpvaVlXNXpkMlZ5SWl3aVlYVjBhRzl5SWpvaWJXNWZhMnQyWVdSa1kyMWphM1YwWjNjMWQyTnhObmcyTkhaa05UWXpaR3hxY1RjaUxDSnliMnhsSWpvaVlYQndiR2xqWVc1MElpd2ljR0Z5ZEhraU9pSnRibDlyYTNaaFpHUmpiV05yZFhSbmR6VjNZM0UyZURZMGRtUTFOak5rYkdweE55NTVORzVzZW5wemRXcGlhV2sxWkRSMElpd2lZV04wYjNJaU9uc2lhV1FpT2lKdGJsOXJhM1poWkdSamJXTnJkWFJuZHpWM1kzRTJlRFkwZG1RMU5qTmtiR3B4Tnk1NU5HNXNlbnB6ZFdwaWFXazFaRFIwSWl3aVlXUmtjbVZ6Y3lJNkltTnNZWEpoTG1SbFoyVnVRRzVoZG1GeWFXRXVaWGhoYlhCc1pTSXNJbTVoYldVaU9pSkRiR0Z5WVNCRVpXZGxiaUo5TENKMGFXMWxJam9pTWpBeU55MHdNUzB4TlZReE16b3dNRG93TUZvaUxDSmlZWE5sSWpwN0luTmxjU0k2TWl3aVpHbG5aWE4wSWpvaU0yVTBaR0U1Tm1NMlpXRXhNREkwTXpVMFlqSTJNRGs1TXpVME5qbG1aamt3WWpGaE1qWTJPVE5rTkRaa1pqbGxaRFJsTnpJNE9UbGhORGd5Tnpka1l5SjlMQ0prWVhSaElqcDdJbUZ1YzNkbGNpSTZJa1JwWlNCTFlXNTZiR1ZwSUdSbGN5Qkx3N1p1YVdkekxpSjlmUS5GR2JTQTZ4VXVIV1VLQWZncnFlNEVob2QyOExkYmVQVVlxaDZWTklMb0FDamJ6a0huUXdWSTZESHJSVG9sR2R0dGw0T3VsaTlueEk3V2llZkdzSk5BQSJ9.-gUetpe0pzXg5OeqJ-bHL9_fLQGZD1E1ZSWpaAb9JXAtKnLTEl4NEdI9JZZxkzJG48qhGEN1N02QoYGgUUMeCw"
+                            }
+                        }
+                    },
+                    "receipt.result.entry": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entry+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "type": "visa.application",
+                            "version": 1,
+                            "host": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "seq": 3,
+                            "prev": "3e4da96c6ea1024354b2609935469ff90b1a26693d46df9ed4e72899a48277dc",
+                            "time": "2027-01-15T13:00:00Z",
+                            "status": "submitted",
+                            "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjRiNDE1ZTk1LTMxNDYtODg3YS1hZTBiLTlkMDA5MTYwNGJjYSIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoiYW5zd2VyIiwiYXV0aG9yIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJyb2xlIjoiYXBwbGljYW50IiwicGFydHkiOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNy55NG5senpzdWpiaWk1ZDR0IiwiYWN0b3IiOnsiaWQiOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNy55NG5senpzdWpiaWk1ZDR0IiwiYWRkcmVzcyI6ImNsYXJhLmRlZ2VuQG5hdmFyaWEuZXhhbXBsZSIsIm5hbWUiOiJDbGFyYSBEZWdlbiJ9LCJ0aW1lIjoiMjAyNy0wMS0xNVQxMzowMDowMFoiLCJiYXNlIjp7InNlcSI6MiwiZGlnZXN0IjoiM2U0ZGE5NmM2ZWExMDI0MzU0YjI2MDk5MzU0NjlmZjkwYjFhMjY2OTNkNDZkZjllZDRlNzI4OTlhNDgyNzdkYyJ9LCJkYXRhIjp7ImFuc3dlciI6IkRpZSBLYW56bGVpIGRlcyBLw7ZuaWdzLiJ9fQ.FGbSA6xUuHWUKAfgrqe4Ehod28LdbePUYqh6VNILoACjbzkHnQwVI6DHrRTolGdttl4Ouli9nxI7WiefGsJNAA"
+                        }
+                    },
+                    "receipt.result.entry.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "4b415e95-3146-887a-ae0b-9d0091604bca",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "answer",
+                            "author": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "role": "applicant",
+                            "party": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                            "actor": {
+                                "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                "address": "clara.degen@navaria.example",
+                                "name": "Clara Degen"
+                            },
+                            "time": "2027-01-15T13:00:00Z",
+                            "base": {
+                                "seq": 2,
+                                "digest": "3e4da96c6ea1024354b2609935469ff90b1a26693d46df9ed4e72899a48277dc"
+                            },
+                            "data": {
+                                "answer": "Die Kanzlei des Königs."
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Das Amt erteilt das Visum. Der Nachweis steckt im Feld credential des Schritts.",
+            "time": "2027-01-15T13:30:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjY2YTlkNTQwLWMxZmEtODE4MC1hMDk4LTQ2NzQ4OGQ3YjA4NiIsInR5cGUiOiJjYXNlLmVudHJ5IiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE1VDEzOjMwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE0VDEzOjMwOjAwWiIsImJvZHkiOnsiZW50cnkiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWdWRISjVLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0lpd2lkSGx3WlNJNkluWnBjMkV1WVhCd2JHbGpZWFJwYjI0aUxDSjJaWEp6YVc5dUlqb3hMQ0pvYjNOMElqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p6WlhFaU9qUXNJbkJ5WlhZaU9pSTBZVFJoT0RjMk9URTBZamRoTVRWaE9UWXhaakV3TXpoaVlqQmhaRFUxTm1WaE9XSmlPV1ZoTjJSa01XTXpaVGxtTW1VNVlqWTBZalU1TnpJME9HRTNJaXdpZEdsdFpTSTZJakl3TWpjdE1ERXRNVFZVTVRNNk16QTZNREJhSWl3aWMzUmhkSFZ6SWpvaVozSmhiblJsWkNJc0luTjBaWEFpT2lKbGVVcG9Za2RqYVU5cFNrWmFSVkpVVVZOSmMwbHRkSEJhUTBrMlNXMHhkVmd5YkRaak0wSjBZVzVrYlU0eU9YVk9NMGt5WW0xa2QyRkhPVEprYmsweVdtNXdNVmxVVG14alIwcDRTVEp6ZUVscGQybGtTR3gzU1dwdmFXSllWbk5oVnpWeVRGaE9NRnBZUVhKaGJtUjZTVzR3TG1WNVNuUmtWM2h3WW0xemFVOXBTWGhNYWtGcFRFTkthbGxZVG14SmFtOXBUMVJWZUU1cVFYaE9SMWwwVG0xR2FFOURNRFJPZWtKcFRGZEdhRTlVV1hST2JVVjZUbTFSTlUxcVNteE5WRWt6U1dsM2FXTXpVbXhqUTBrMlNXcEZOVnB0V1hwYWJVcHJURmRKTTAxVVdYUlBSR3hwVFdreGFFNVVVbXhNVjBWNlRrZEdhbGw2V20xWk1rWnNUbmxKYzBsdVVqVmpSMVZwVDJsS01tRllUbWhNYlVaM1kwZDRjRmt5UmpCaFZ6bDFTV2wzYVdSdFZubGpNbXgyWW1sSk5rMVRkMmxaVjA0d1lWYzVkVWxxYjJsYU0wcG9ZbTVSYVV4RFNtaGtXRkp2WWpOSmFVOXBTblJpYkRsd1pXNU9kMkpYY0ROYWFtUjJZbXBrZVU1dE5XNWpSMmgyWkc1YWVrNXRXalprVjBWNldsaENhV05UU1hOSmJrcDJZa2RWYVU5cFNtaGtXRkp2WWpOS2NHUklhMmxNUTBwM1dWaEtNR1ZUU1RaSmJURjFXREpzTm1NelFuUmhibVJ0VGpJNWRVNHpTVEppYldSM1lVYzVNbVJ1VFRKYWJuQXhXVlJPYkdOSFNuaE1iVTUwWVcxR2ExcHRaSHBhV0ZKcldrUmtlR1J1UVdsTVEwcG9XVE5TZG1OcFNUWmxlVXB3V2tOSk5rbHRNWFZZTW13Mll6TkNkR0Z1WkcxT01qbDFUak5KTW1KdFpIZGhSemt5Wkc1Tk1scHVjREZaVkU1c1kwZEtlRXh0Vm5kbFYzQXpZa1JhZW1ReVNtOWlibVJvWVRJMGFVeERTbWhhUjFKNVdsaE9la2xxYjJsaVYyeHpXVmMwZFdGSE9YbGlhMEo2WWpOS2FWcFhOSFZhV0dob1lsaENjMXBUU1hOSmJUVm9ZbGRWYVU5cFNrNWhWM2hvWW1sQ1NXSXpTblZKYVhkcFlqSmFiV0ZYVG14SmFtOXBWbTFzZWxsWFNteFpWekV3V2xoSmFXWlRkMmxrUjJ4MFdsTkpOa2xxU1hkTmFtTjBUVVJGZEUxVVZsVk5WRTAyVFhwQk5rMUVRbUZKYVhkcFdXMUdlbHBUU1RabGVVcDZXbGhGYVU5cVRYTkpiVkp3V2pKV2VtUkRTVFpKYWxKb1RrZEZORTU2V1RWTlZGSnBUakpGZUU1WFJUVk9ha1p0VFZSQmVrOUhTbWxOUjBaclRsUlZNbHBYUlRWWmJVazFXbGRGTTFwSFVYaFplazVzVDFkWmVWcFViR2xPYWxKcFRsUnJNMDFxVVRSWlZHTnBabE4zYVZwSFJqQlpVMGsyWlhsS01sbFhlSEJhUlZwNVlqSXdhVTlwU1hsTlJFa3pURlJCZVV4VVJYZEphWGRwWkcxR2MyRlhVbFppYmxKd1lrTkpOa2xxU1hkTmFtTjBUVVJKZEUxVVVXbE1RMHBxWWpJMWEyRllVbkJpTWpWNlNXcHZhVk15Vm5CaWJWVm5VbGhLTTFwWVNtbGpNMVJFY0VoU2NGb3lkR3hoV0ZGcFRFTkthbU50Vm10YVZ6VXdZVmRHYzBscWIybGFXR3hMWVVkS1NGa3liRkJoVlhCSFYydFdVMVpHUmxSVFdFNUtZbGhTZDFkclRrcE9hMngwVFZoV1dVMXRkekpaZWs1RFpFZEdkVnBITVU5TmFtd3hWR3BPU2sxdFNuUmFTR1JvVW5wcmVWcEhOVTVOYkhCMVkwUkdXbFpGTlhOWk1HUkxaVVZyZVdNemFFcGhXR1J3V2tWb2MyUXdiSEZpTW14cFYwWmFlbGxXWXpGamEzaFlWRzVzWVZZeFNuTlpiVFZUWTBac1dHUXpTbWhpYlZJMlUxYzBkMHh0VmpWVGJsSnJWak5vZDFsdE1YcGhWVGx3VTFob1RXRnJSbkJVUlU1TFkwWndSRk5VV2twaGEydDZWMVpTU2sxc2NFVlRXR3hOVmpBMWMxUnVjRTVrUlRsRlZGaG9UbVZVUm05VU1GSkNUVVY0VlZkWVpFOVNSWEJ5VjFod1ZtVnNjRWhXYlhCUVVUQnNlbE5YTVRCalIwcDBWVmRzVUdGVmIzbFpWbWhQWVVWc2NHUXliR3RTTW5kM1dXdGtWbUZWT1hCVGJHUm9WMFUwZUZsc1RrcGpNR3gwWWtod2FrMHhXbk5aTW14S1RtMVdOVk51Y0d0U01GbDNWMnhPU2s1cmJIUk5XRlpaVFcxM01sbDZUa05rUjBaMVdrY3hUMDFxYkRGVWFrNUtUVzFLZEZwSVpHaFNlbXQ1V2tjMVRrMXNjSFZqUkVaYVZrVTFjMWt3WkV0bFJXeHdaREpzYUZZeFJuQlVNbXhMWkVkS2MwOVlRbXhpYXpVeldXeGtkMDB4Y0hGYVNGcHBZVzFTTlZSdE1ERmliVTVJWVVoYWEySnNjRFpVYlRGaFRtMVNXRkpZY0dGWFJVcHdXVEZOTVdGdFNsaGpSMmhoVWpGd2RWbDZTbGROUm5CSVZWUk9hbGRHY0ROVFYyd3pZVmRLZEZKdVVtRlZNR3N5VTFkMFYyTkhTblZhUjJocFlsWktjMWt5TlZka1ZtOTZWRzFvYVZkR1JuQmFiRTR6WVZkTmVsWnRiR2hpVmxweFdrVk9TazV0VmpWVGJrSmhVVEJyTWxOWE1IaGtWbWQ1WkVoS2EySlZXbkpYYTJSUFpFWnJlV1JFUm10U01sRjZWR3hvYTJGdFRsVlhhbEpQWVd4SmVWZHJVbFpOYXpCNVZXNU9hR0pyVlhwVVJ6VnlUVWRLZEdWRVdteGlhelI0V1ZjeFMyTkhSbFZXYlhSUFUwWkdjRlJGVGt0a1ZteFlUVmQ0U21GdE9YQlZWRW8wWVVkT2RGSlhaRk5TTVZwMVYyeGpNR0ZWZUVSVGJXaGhVakZLTlZkc2FFOWxhMnh4WWpKc1drMXVhRzlaTWpGR1pGWndTRlp0TldGV2VsWkNXVzB4UjAxc2JGbFRia0phVlhwV2MxcFZaRWRrUjA1SVpVZDRTbUpxUW5wVFZ6RlBZekZzV0dKSVVtcGxWV3N5V2xoc1MyUXlVbGxUYm1ScFRUQTFjMU5YY0haaFZsVjZWVzFvV2xkR1NqWlhWekZYWlcxU1dGUnRPVXBoV0dSd1YxUkpOV1JXY0VoaVJFSm9WbnBzTVZremJFcE9hMnh5WkVkNGFGWjZWbk5UVlZaWFpWZFJlVlp1YkZwaWF6UjNaSHBhVTAxSFJsaGFTRXBoVmpKM2QxTlhOSGRqTUd4MVYyMW9hVkl5ZUhKVmJUVkxaRzFLVkZOVVdrcGhhMnd6VkZkd2FtUkZNVVZUV0ZKT1ZrVkdjRlJGVGt0alIwMTZWR3BHWVZZeFNrTmFSVTVLVG10c2NWTllaRTVoYlU0d1ZGVlNSbVJGTVZWV2JGWk9Wa1V3TWxSWWNFSk9hekZGVVcxR1NtRllaSEJaZWs1VFlVZFNTVlp1Y0ZkWFJYQjZVMWR3ZG1GWFJrbFZha0pxVTBVd01sUklhelZsYlVsNlUyMXNZVlo2VWpGWGJHaHZZVWRLV1ZGdVRtRlZlbXd3V2taa05HTkhTblJqTTFwcVRURktiMXBGYUZkbGEyeHdaREpzYTJKVlducFpWbVJUVm0xS2RWVnVRbWxSTUdzeVUxZHdTbVF3TVhGWk0xSk9Va1ZzTUZSV1VsSmhWWGhFVTIxd1dsZEZOWE5UVjNCMllWVTVWVlpZYUU5aGEwWTBWR3RrV21SRk5YUlNiV2hRVVhwQk1GUnVjRU5oVlhoWVVtMW9VRlpHYkRCVWJURkdaV3MxZEZWVVZrNWhhM0J6VkZaU1NrMHdiSFZOUXpWQ1ducFdUMU5yZEZkalNHeEtVakpOTlZOWWJHWlRlbXhYVjFkV2FVOVhWalJZZWtwcllrVlNlazlYYkZobFZUVndZakZzYldKRmJHbFRXRXB5VGtWR2FsTkdjSGxaVlZabVYydDBXazF0TURGV01EaDNWVmRrTlZsWFZsaGphMUpQVmxob1UyTXlOWFJOVkVwc1pGZHdSVkZUU2psbVVTNUtjSGs1TUVvMlZsTTRjVWcyWkVGcVMwSlZkWGhCV21GU1FUTTFkMjFHYmtOUGVYSkVTVGRsVlhKME4yMXJVbkZrVFZaR1ZVTXRlVVZ0U0VWQ05FWXhURVV0TUVGdVJYSnViemR0VVZsUVZUTlBWSGxDZHlKOS54czBwSHBlOFVHMHBnamJLeDVGQ21YT2hpdkNaam5FdEJrckZzeDZ4bXdDTkFhQWhiSEZVY19GdzdKVXBJTGkxLUlCd1JOYnEzX2VwX2Z5T0gxcEtBUSJ9fQ.xqEjY5wqBBU00Te2jDESCBFxpenaL1vydUo5U14KpLUdJZ2zhFzjSAb9m_D3IDJlTsqc4TTVpvctHHXbxRDmDA\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiNjZhOWQ1NDAtYzFmYS04MTgwLWEwOTgtNDY3NDg4ZDdiMDg2IiwiZGlnZXN0IjoiYjZlNTYxMjIwNjg4M2ZmOTg0MWMzOWE3NzE5OWJjZmFiNWJmY2NkMDI4YTRlMzgxZWNhYjRkZmQyNmFmNDYxZCIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNVQxMzozMDowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJzZXEiOjR9fQ.GECqA2kc5xzyqGwVnES2S9iwGchcjTf_ZoirQIDPE1nllI9eP9wOVakUH8IF9YLhieYOOKfx6WrI-KcK6BeQDw\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "66a9d540-c1fa-8180-a098-467488d7b086",
+                            "type": "case.entry",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-15T13:30:00Z",
+                            "expires": "2027-02-14T13:30:00Z",
+                            "body": {
+                                "entry": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudHJ5K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwidHlwZSI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9uIjoxLCJob3N0IjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzZXEiOjQsInByZXYiOiI0YTRhODc2OTE0YjdhMTVhOTYxZjEwMzhiYjBhZDU1NmVhOWJiOWVhN2RkMWMzZTlmMmU5YjY0YjU5NzI0OGE3IiwidGltZSI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwic3RhdHVzIjoiZ3JhbnRlZCIsInN0ZXAiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFhOMFpYQXJhbmR6SW4wLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWMzUmxjQ0k2SWpFNVptWXpabUprTFdJM01UWXRPRGxpTWkxaE5UUmxMV0V6TkdGall6Wm1ZMkZsTnlJc0luUjVjR1VpT2lKMmFYTmhMbUZ3Y0d4cFkyRjBhVzl1SWl3aWRtVnljMmx2YmlJNk1Td2lZV04wYVc5dUlqb2laM0poYm5RaUxDSmhkWFJvYjNJaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTSXNJbkp2YkdVaU9pSmhkWFJvYjNKcGRIa2lMQ0p3WVhKMGVTSTZJbTF1WDJsNmMzQnRhbmRtTjI5dU4zSTJibWR3YUc5MmRuTTJabnAxWVRObGNHSnhMbU50YW1Ga1ptZHpaWFJrWkRkeGRuQWlMQ0poWTNSdmNpSTZleUpwWkNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeExtVndlV3AzYkRaemQySm9ibmRoYTI0aUxDSmhaR1J5WlhOeklqb2liV2xzWVc0dWFHOXlia0J6YjNKaVpXNHVaWGhoYlhCc1pTSXNJbTVoYldVaU9pSk5hV3hoYmlCSWIzSnVJaXdpYjJabWFXTmxJam9pVm1sellXSmxZVzEwWlhJaWZTd2lkR2x0WlNJNklqSXdNamN0TURFdE1UVlVNVE02TXpBNk1EQmFJaXdpWW1GelpTSTZleUp6WlhFaU9qTXNJbVJwWjJWemRDSTZJalJoTkdFNE56WTVNVFJpTjJFeE5XRTVOakZtTVRBek9HSmlNR0ZrTlRVMlpXRTVZbUk1WldFM1pHUXhZek5sT1dZeVpUbGlOalJpTlRrM01qUTRZVGNpZlN3aVpHRjBZU0k2ZXlKMllXeHBaRVp5YjIwaU9pSXlNREkzTFRBeUxURXdJaXdpZG1Gc2FXUlZiblJwYkNJNklqSXdNamN0TURJdE1UUWlMQ0pqYjI1a2FYUnBiMjV6SWpvaVMyVnBibVVnUlhKM1pYSmljM1REcEhScFoydGxhWFFpTENKamNtVmtaVzUwYVdGc0lqb2laWGxLYUdKSFkybFBhVXBHV2tWU1ZGRlRTWE5KYlhSd1drTkpOa2x0TVhWWU1tdzJZek5DZEdGdVpHMU9NamwxVGpOSk1tSnRaSGRoUnpreVpHNU5NbHB1Y0RGWlZFNXNZMGRLZUVreWMzaEphWGRwWkVoc2QwbHFiMmxpV0ZaellWYzFja3hYVG5sYVYxSnNZbTVTY0ZsWGQzSmhibVI2U1c0d0xtVjVTblJrVjNod1ltMXphVTlwU1hoTWFrRnBURU5LY0ZwRFNUWkpha2t6V1ZSSk1scEVTWGxNVjA1c1RucE5kRTlFVFhoTmVURm9UMFJCTUV4VVdYZE9SRXByV1hwVmVscEhWbXBQUTBselNXMTBjR0p0VVdsUGFVb3lZVmhPYUVscGQybGtSMnd3WWtkVmFVOXBTbGRoV0U0eFlsTkpjMGx0Ykhwak0xWnNZMmxKTm1WNVNucGtSMFl3V2xOSk5rbHRNWFZZTW13Mll6TkNkR0Z1WkcxT01qbDFUak5KTW1KdFpIZGhSemt5Wkc1Tk1scHVjREZaVkU1c1kwZEtlRWxwZDJsaFYxRnBUMmxLZEdKc09YQmxiazUzWWxkd00xcHFaSFppYW1SNVRtMDFibU5IYUhaa2JscDZUbTFhTm1SWFJYcGFXRUpwWTFNMWFtSlhjR2hhUjFwdVl6SldNRnBIVVROaldGcDNTV2wzYVdKdFJuUmFVMGsyU1d0V2NHSnVaR2hpYlZKc1kyNVdkVm96VG1oaVdGRnBabE4zYVdNelZtbGhiVlpxWkVOSk5tVjVTbkJhUTBrMlNXMHhkVmd5ZEhKa2JVWnJXa2RPZEZreWRERmtSMlF6VGxoa2FtTlVXalJPYWxJeVdrUlZNazB5VW5OaGJrVXpURzVyTUdKdGVEWmxiazR4WVcxS2NHRlVWbXRPU0ZGcFRFTktkVmxYTVd4SmFtOXBVVEo0YUdOdFJXZFNSMVp1V2xjMGFVeERTbWhhUjFKNVdsaE9la2xxYjJsWk1uaG9ZMjFGZFZwSFZtNWFWelZCWW0xR01sbFlTbkJaVXpWc1pVZEdkR05IZUd4SmJqQnpTVzFPYzFsWGJIUmplVWsyWlhsS2QyUllTbmRpTTA1c1NXcHZhVlV6VW1oWldGSjZXVzFXZW1SWFRtOUphWGRwV1RJNWRWcEhiREJoVnpsMVkzbEpOa2xyZEd4aFZ6VnNTVVZXZVdReVZubFpiazR3ZHpaU01HRlhaSEphVjJ3d1NXNHdjMGx1V21oaVIyeHJVbTVLZG1KVFNUWkpha2wzVFdwamRFMUVTWFJOVkVGcFRFTktjR016VGpGYVYxSkNaRU5KTmtscVNYZE5hbU4wVFVSRmRFMVVWbFZOVkUwMlRYcEJOazFFUW1GSmFYZHBZek5TYUdSSVZucFdXRXB6U1dwdmFXRklVakJqU0UwMlRIazVlbUl6U21sYVZ6UjFXbGhvYUdKWVFuTmFVemwwWkZkNGNHSnRjM1pqTTFKb1pFaFdla2xwZDJsa2JVWnpZVmRTVm1KdVVuQmlRMGsyU1dwSmQwMXFZM1JOUkVsMFRWUlJhVXhEU21wWldFNXNTV3B2YVU5VVZYaE9ha0Y0VGtkWmRFNXRSbWhQUXpBMFRucENhVXhYUm1oUFZGbDBUbTFGZWs1dFVUVk5ha3BzVFZSSk0wbHVNQzVCWnpWT1NrdFdjSGxKUjJNNVNYbGZTemxXV1dWaU9XVjRYekprYkVSek9XbFhlVTVwYjFsbWJFbGlTWEpyTkVGalNGcHlZVVZmV2t0Wk1tMDFWMDh3VVdkNVlXVlhja1JPVlhoU2MyNXRNVEpsZFdwRVFTSjlmUS5KcHk5MEo2VlM4cUg2ZEFqS0JVdXhBWmFSQTM1d21GbkNPeXJESTdlVXJ0N21rUnFkTVZGVUMteUVtSEVCNEYxTEUtMEFuRXJubzdtUVlQVTNPVHlCdyJ9.xs0pHpe8UG0pgjbKx5FCmXOhivCZjnEtBkrFsx6xmwCNAaAhbHFUc_Fw7JUpILi1-IBwRNbq3_ep_fyOH1pKAQ"
+                            }
+                        }
+                    },
+                    "message.body.entry": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entry+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "type": "visa.application",
+                            "version": 1,
+                            "host": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "seq": 4,
+                            "prev": "4a4a876914b7a15a961f1038bb0ad556ea9bb9ea7dd1c3e9f2e9b64b597248a7",
+                            "time": "2027-01-15T13:30:00Z",
+                            "status": "granted",
+                            "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjE5ZmYzZmJkLWI3MTYtODliMi1hNTRlLWEzNGFjYzZmY2FlNyIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoiZ3JhbnQiLCJhdXRob3IiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInJvbGUiOiJhdXRob3JpdHkiLCJwYXJ0eSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmNtamFkZmdzZXRkZDdxdnAiLCJhY3RvciI6eyJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmVweWp3bDZzd2Jobndha24iLCJhZGRyZXNzIjoibWlsYW4uaG9ybkBzb3JiZW4uZXhhbXBsZSIsIm5hbWUiOiJNaWxhbiBIb3JuIiwib2ZmaWNlIjoiVmlzYWJlYW10ZXIifSwidGltZSI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwiYmFzZSI6eyJzZXEiOjMsImRpZ2VzdCI6IjRhNGE4NzY5MTRiN2ExNWE5NjFmMTAzOGJiMGFkNTU2ZWE5YmI5ZWE3ZGQxYzNlOWYyZTliNjRiNTk3MjQ4YTcifSwiZGF0YSI6eyJ2YWxpZEZyb20iOiIyMDI3LTAyLTEwIiwidmFsaWRVbnRpbCI6IjIwMjctMDItMTQiLCJjb25kaXRpb25zIjoiS2VpbmUgRXJ3ZXJic3TDpHRpZ2tlaXQiLCJjcmVkZW50aWFsIjoiZXlKaGJHY2lPaUpGWkVSVFFTSXNJbXRwWkNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeEkyc3hJaXdpZEhsd0lqb2liWFZzYVc1ckxXTnlaV1JsYm5ScFlXd3JhbmR6SW4wLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKcFpDSTZJakkzWVRJMlpESXlMV05sTnpNdE9ETXhNeTFoT0RBMExUWXdOREprWXpVelpHVmpPQ0lzSW10cGJtUWlPaUoyYVhOaElpd2lkR2wwYkdVaU9pSldhWE4xYlNJc0ltbHpjM1ZsY2lJNmV5SnpkR0YwWlNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeElpd2lhV1FpT2lKdGJsOXBlbk53YldwM1pqZHZiamR5Tm01bmNHaHZkblp6Tm1aNmRXRXpaWEJpY1M1amJXcGhaR1puYzJWMFpHUTNjWFp3SWl3aWJtRnRaU0k2SWtWcGJuZGhibVJsY25WdVozTmhiWFFpZlN3aWMzVmlhbVZqZENJNmV5SnBaQ0k2SW0xdVgydHJkbUZrWkdOdFkydDFkR2QzTlhkamNUWjROalIyWkRVMk0yUnNhbkUzTG5rMGJteDZlbk4xYW1KcGFUVmtOSFFpTENKdVlXMWxJam9pUTJ4aGNtRWdSR1ZuWlc0aUxDSmhaR1J5WlhOeklqb2lZMnhoY21FdVpHVm5aVzVBYm1GMllYSnBZUzVsZUdGdGNHeGxJbjBzSW1Oc1lXbHRjeUk2ZXlKd2RYSndiM05sSWpvaVUzUmhZWFJ6WW1WemRXTm9JaXdpWTI5dVpHbDBhVzl1Y3lJNklrdGxhVzVsSUVWeWQyVnlZbk4wdzZSMGFXZHJaV2wwSW4wc0luWmhiR2xrUm5KdmJTSTZJakl3TWpjdE1ESXRNVEFpTENKcGMzTjFaV1JCZENJNklqSXdNamN0TURFdE1UVlVNVE02TXpBNk1EQmFJaXdpYzNSaGRIVnpWWEpzSWpvaWFIUjBjSE02THk5emIzSmlaVzR1WlhoaGJYQnNaUzl0ZFd4cGJtc3ZjM1JoZEhWeklpd2lkbUZzYVdSVmJuUnBiQ0k2SWpJd01qY3RNREl0TVRRaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0luMC5BZzVOSktWcHlJR2M5SXlfSzlWWWViOWV4XzJkbERzOWlXeU5pb1lmbEliSXJrNEFjSFpyYUVfWktZMm01V08wUWd5YWVXckROVXhSc25tMTJldWpEQSJ9fQ.Jpy90J6VS8qH6dAjKBUuxAZaRA35wmFnCOyrDI7eUrt7mkRqdMVFUC-yEmHEB4F1LE-0AnErno7mQYPU3OTyBw"
+                        }
+                    },
+                    "message.body.entry.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "19ff3fbd-b716-89b2-a54e-a34acc6fcae7",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "grant",
+                            "author": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "role": "authority",
+                            "party": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                            "actor": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                "address": "milan.horn@sorben.example",
+                                "name": "Milan Horn",
+                                "office": "Visabeamter"
+                            },
+                            "time": "2027-01-15T13:30:00Z",
+                            "base": {
+                                "seq": 3,
+                                "digest": "4a4a876914b7a15a961f1038bb0ad556ea9bb9ea7dd1c3e9f2e9b64b597248a7"
+                            },
+                            "data": {
+                                "validFrom": "2027-02-10",
+                                "validUntil": "2027-02-14",
+                                "conditions": "Keine Erwerbstätigkeit",
+                                "credential": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWNyZWRlbnRpYWwrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjI3YTI2ZDIyLWNlNzMtODMxMy1hODA0LTYwNDJkYzUzZGVjOCIsImtpbmQiOiJ2aXNhIiwidGl0bGUiOiJWaXN1bSIsImlzc3VlciI6eyJzdGF0ZSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5jbWphZGZnc2V0ZGQ3cXZwIiwibmFtZSI6IkVpbndhbmRlcnVuZ3NhbXQifSwic3ViamVjdCI6eyJpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Lnk0bmx6enN1amJpaTVkNHQiLCJuYW1lIjoiQ2xhcmEgRGVnZW4iLCJhZGRyZXNzIjoiY2xhcmEuZGVnZW5AbmF2YXJpYS5leGFtcGxlIn0sImNsYWltcyI6eyJwdXJwb3NlIjoiU3RhYXRzYmVzdWNoIiwiY29uZGl0aW9ucyI6IktlaW5lIEVyd2VyYnN0w6R0aWdrZWl0In0sInZhbGlkRnJvbSI6IjIwMjctMDItMTAiLCJpc3N1ZWRBdCI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwic3RhdHVzVXJsIjoiaHR0cHM6Ly9zb3JiZW4uZXhhbXBsZS9tdWxpbmsvc3RhdHVzIiwidmFsaWRVbnRpbCI6IjIwMjctMDItMTQiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3In0.Ag5NJKVpyIGc9Iy_K9VYeb9ex_2dlDs9iWyNioYflIbIrk4AcHZraE_ZKY2m5WO0QgyaeWrDNUxRsnm12eujDA"
+                            }
+                        }
+                    },
+                    "message.body.entry.step.data.credential": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-credential+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "27a26d22-ce73-8313-a804-6042dc53dec8",
+                            "kind": "visa",
+                            "title": "Visum",
+                            "issuer": {
+                                "state": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                                "name": "Einwanderungsamt"
+                            },
+                            "subject": {
+                                "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                "name": "Clara Degen",
+                                "address": "clara.degen@navaria.example"
+                            },
+                            "claims": {
+                                "purpose": "Staatsbesuch",
+                                "conditions": "Keine Erwerbstätigkeit"
+                            },
+                            "validFrom": "2027-02-10",
+                            "issuedAt": "2027-01-15T13:30:00Z",
+                            "statusUrl": "https://sorben.example/mulink/status",
+                            "validUntil": "2027-02-14",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127"
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "66a9d540-c1fa-8180-a098-467488d7b086",
+                            "digest": "b6e5612206883ff9841c39a77199bcfab5bfccd028a4e381ecab4dfd26af461d",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-15T13:30:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "seq": 4
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Ein Dritter fragt den Status des Nachweises ab.",
+            "time": "2027-01-15T13:30:00Z",
+            "request": {
+                "method": "GET",
+                "url": "https://sorben.example/mulink/status?id=27a26d22-ce73-8313-a804-6042dc53dec8"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"status\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiMjdhMjZkMjItY2U3My04MzEzLWE4MDQtNjA0MmRjNTNkZWM4IiwiaXNzdWVyIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzdGF0dXMiOiJ2YWxpZCIsImNoZWNrZWRBdCI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwiY2hhbmdlZEF0IjoiMjAyNy0wMS0xNVQxMzozMDowMFoifQ.Gd8B0He28rRwPeajvUOWm9ckaB_B4i2P1uqKMJRJGcfieD9ISJSsOHO-EY2-ng2US8SRKrtfHrfisWtqYkM_BQ\"}"
+            },
+            "decoded": {
+                "response": {
+                    "status": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-status+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "credential": "27a26d22-ce73-8313-a804-6042dc53dec8",
+                            "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "status": "valid",
+                            "checkedAt": "2027-01-15T13:30:00Z",
+                            "changedAt": "2027-01-15T13:30:00Z"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Das Amt widerruft das Visum.",
+            "time": "2027-01-16T13:30:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImIwMDVhMzE2LWJlZGQtOGZkOC1hNTY1LWY4YWFlN2IyMDI4MSIsInR5cGUiOiJjYXNlLmVudHJ5IiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE2VDEzOjMwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE1VDEzOjMwOjAwWiIsImJvZHkiOnsiZW50cnkiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWdWRISjVLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0lpd2lkSGx3WlNJNkluWnBjMkV1WVhCd2JHbGpZWFJwYjI0aUxDSjJaWEp6YVc5dUlqb3hMQ0pvYjNOMElqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p6WlhFaU9qVXNJbkJ5WlhZaU9pSTVZak5qWkRJM1lqY3hPVE5qT1RJME5HWXpaV05sWm1ZMVpXSmxZV00wTkdZNVlqaG1NakUyTUdJM1ptRXpNbVpsTVdWaE5EZzNNMlEzT0RBMk4yUTFJaXdpZEdsdFpTSTZJakl3TWpjdE1ERXRNVFpVTVRNNk16QTZNREJhSWl3aWMzUmhkSFZ6SWpvaWNtVjJiMnRsWkNJc0luTjBaWEFpT2lKbGVVcG9Za2RqYVU5cFNrWmFSVkpVVVZOSmMwbHRkSEJhUTBrMlNXMHhkVmd5YkRaak0wSjBZVzVrYlU0eU9YVk9NMGt5WW0xa2QyRkhPVEprYmsweVdtNXdNVmxVVG14alIwcDRTVEp6ZUVscGQybGtTR3gzU1dwdmFXSllWbk5oVnpWeVRGaE9NRnBZUVhKaGJtUjZTVzR3TG1WNVNuUmtWM2h3WW0xemFVOXBTWGhNYWtGcFRFTkthbGxZVG14SmFtOXBUMVJWZUU1cVFYaE9SMWwwVG0xR2FFOURNRFJPZWtKcFRGZEdhRTlVV1hST2JVVjZUbTFSTlUxcVNteE5WRWt6U1dsM2FXTXpVbXhqUTBrMlNXcEJlVmxxVm14TlYwVXhURlJOTUUxNlRYUlBSRkpxV1ZNeGFFNUhVbWhNVkdkNlRXMVJNbGw2YTNwTk1sa3lUbE5KYzBsdVVqVmpSMVZwVDJsS01tRllUbWhNYlVaM1kwZDRjRmt5UmpCaFZ6bDFTV2wzYVdSdFZubGpNbXgyWW1sSk5rMVRkMmxaVjA0d1lWYzVkVWxxYjJsamJWWXlZakowYkVscGQybFpXRll3WVVjNWVVbHFiMmxpVnpWbVlWaHdlbU5ITVhGa01sa3pZakkwTTJOcVduVmFNMEp2WWpOYU1tTjZXbTFsYmxab1RUSldkMWx1UldsTVEwcDVZako0YkVscWIybFpXRll3WVVjNWVXRllValZKYVhkcFkwZEdlV1JJYTJsUGFVcDBZbXc1Y0dWdVRuZGlWM0F6V21wa2RtSnFaSGxPYlRWdVkwZG9kbVJ1V25wT2JWbzJaRmRGZWxwWVFtbGpVelZxWWxkd2FGcEhXbTVqTWxZd1drZFJNMk5ZV25kSmFYZHBXVmRPTUdJelNXbFBibk5wWVZkUmFVOXBTblJpYkRsd1pXNU9kMkpYY0ROYWFtUjJZbXBrZVU1dE5XNWpSMmgyWkc1YWVrNXRXalprVjBWNldsaENhV05UTld4alNHeHhaREozTW1NelpHbGhSelV6V1ZkMGRVbHBkMmxaVjFKclkyMVdlbU41U1RaSmJURndZa2RHZFV4dGFIWmpiVFZCWXpJNWVWbHRWblZNYlZZMFdWY3hkMkpIVldsTVEwcDFXVmN4YkVscWIybFVWMnh6V1ZjMFoxTkhPWGxpYVVselNXMDViVnB0YkdwYVUwazJTV3hhY0dNeVJtbGFWMFowWkVkV2VVbHVNSE5KYmxKd1lsZFZhVTlwU1hsTlJFa3pURlJCZUV4VVJUSldSRVY2VDJwTmQwOXFRWGRYYVVselNXMUthR015VldsUGJuTnBZekpXZUVscWJ6Qk1RMHByWVZka2JHTXpVV2xQYVVrMVdXcE9hbHBFU1ROWmFtTjRUMVJPYWs5VVNUQk9SMWw2V2xkT2JGcHRXVEZhVjBwc1dWZE5NRTVIV1RWWmFtaHRUV3BGTWsxSFNUTmFiVVY2VFcxYWJFMVhWbWhPUkdjelRUSlJNMDlFUVRKT01sRXhTVzR3YzBsdFVtaGtSMFZwVDI1emFXTnRWbWhqTWpsMVNXcHZhVkpIYkd4SlJWWndZbTE0YUZwSVZuVmFlVUl6WkZoS2ExcFRRalprV0V4RWRrZE9jbG95VmpaaU1tUnNZbWswYVdaWU1DNUNUVkZpZVd4TGRsTXlTbmxaU1hGV2IydHlSMWx0UjNSeE9YTjRhRVY1UjBKNlNqUnpkVmxoTW1NdGJVdDBkR0pzWmxCS1NtdElaREpwWjBWUU0yWm9XazFQTmpaMWJraDFZMkp1TVhaR1FWb3daRlpDWnlKOS5VakxyUlhISGkxUVBvTzdobDRFWWd5Y2VvaDR3YVVRN0ZsQlktdDRheklFU0JlbkpPbUpfUmNWYlQ2XzMxWE44UWhQZlpJcUlieEUzNWdaYWN2ZzJBUSJ9fQ.0v9dPtP9CIqhutCIkURINdiqGY80HZzXHCXN3o1WuPVcPQ6ZcW6sMhWOvxQR0u75C6JF1V3VMxoSyoJZYMcIAw\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiYjAwNWEzMTYtYmVkZC04ZmQ4LWE1NjUtZjhhYWU3YjIwMjgxIiwiZGlnZXN0IjoiNGVmYzM1YTQ5YjliMDFmZDlkZTJmYzYzY2UwNjhjMDRlYTQ2ZDI3NmEyMDUwYjAzOWExOGNlNDRhZjc3Y2U2MyIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNlQxMzozMDowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJzZXEiOjV9fQ.Voqp9aOtBPL67FBoENWmLml8odHJD1YeGtYpYuocSnFgfV-PpS4c11XbtxWX5v5dD4COUMAxQ2-4tYA3yc5-Cg\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "b005a316-bedd-8fd8-a565-f8aae7b20281",
+                            "type": "case.entry",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T13:30:00Z",
+                            "expires": "2027-02-15T13:30:00Z",
+                            "body": {
+                                "entry": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudHJ5K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwidHlwZSI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9uIjoxLCJob3N0IjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzZXEiOjUsInByZXYiOiI5YjNjZDI3YjcxOTNjOTI0NGYzZWNlZmY1ZWJlYWM0NGY5YjhmMjE2MGI3ZmEzMmZlMWVhNDg3M2Q3ODA2N2Q1IiwidGltZSI6IjIwMjctMDEtMTZUMTM6MzA6MDBaIiwic3RhdHVzIjoicmV2b2tlZCIsInN0ZXAiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFhOMFpYQXJhbmR6SW4wLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWMzUmxjQ0k2SWpBeVlqVmxNV0UxTFRNME16TXRPRFJqWVMxaE5HUmhMVGd6TW1RMll6a3pNMlkyTlNJc0luUjVjR1VpT2lKMmFYTmhMbUZ3Y0d4cFkyRjBhVzl1SWl3aWRtVnljMmx2YmlJNk1Td2lZV04wYVc5dUlqb2ljbVYyYjJ0bElpd2lZWFYwYUc5eUlqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p5YjJ4bElqb2lZWFYwYUc5eWFYUjVJaXdpY0dGeWRIa2lPaUp0Ymw5cGVuTndiV3AzWmpkdmJqZHlObTVuY0dodmRuWnpObVo2ZFdFelpYQmljUzVqYldwaFpHWm5jMlYwWkdRM2NYWndJaXdpWVdOMGIzSWlPbnNpYVdRaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTNWxjSGxxZDJ3MmMzZGlhRzUzWVd0dUlpd2lZV1JrY21WemN5STZJbTFwYkdGdUxtaHZjbTVBYzI5eVltVnVMbVY0WVcxd2JHVWlMQ0p1WVcxbElqb2lUV2xzWVc0Z1NHOXliaUlzSW05bVptbGpaU0k2SWxacGMyRmlaV0Z0ZEdWeUluMHNJblJwYldVaU9pSXlNREkzTFRBeExURTJWREV6T2pNd09qQXdXaUlzSW1KaGMyVWlPbnNpYzJWeElqbzBMQ0prYVdkbGMzUWlPaUk1WWpOalpESTNZamN4T1ROak9USTBOR1l6WldObFptWTFaV0psWVdNME5HWTVZamhtTWpFMk1HSTNabUV6TW1abE1XVmhORGczTTJRM09EQTJOMlExSW4wc0ltUmhkR0VpT25zaWNtVmhjMjl1SWpvaVJHbGxJRVZwYm14aFpIVnVaeUIzZFhKa1pTQjZkWExEdkdOcloyVjZiMmRsYmk0aWZYMC5CTVFieWxLdlMySnlZSXFWb2tyR1ltR3RxOXN4aEV5R0J6SjRzdVlhMmMtbUt0dGJsZlBKSmtIZDJpZ0VQM2ZoWk1PNjZ1bkh1Y2JuMXZGQVowZFZCZyJ9.UjLrRXHHi1QPoO7hl4EYgyceoh4waUQ7FlBY-t4azIESBenJOmJ_RcVbT6_31XN8QhPfZIqIbxE35gZacvg2AQ"
+                            }
+                        }
+                    },
+                    "message.body.entry": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entry+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "type": "visa.application",
+                            "version": 1,
+                            "host": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "seq": 5,
+                            "prev": "9b3cd27b7193c9244f3eceff5ebeac44f9b8f2160b7fa32fe1ea4873d78067d5",
+                            "time": "2027-01-16T13:30:00Z",
+                            "status": "revoked",
+                            "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjAyYjVlMWE1LTM0MzMtODRjYS1hNGRhLTgzMmQ2YzkzM2Y2NSIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoicmV2b2tlIiwiYXV0aG9yIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJyb2xlIjoiYXV0aG9yaXR5IiwicGFydHkiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5jbWphZGZnc2V0ZGQ3cXZwIiwiYWN0b3IiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5lcHlqd2w2c3diaG53YWtuIiwiYWRkcmVzcyI6Im1pbGFuLmhvcm5Ac29yYmVuLmV4YW1wbGUiLCJuYW1lIjoiTWlsYW4gSG9ybiIsIm9mZmljZSI6IlZpc2FiZWFtdGVyIn0sInRpbWUiOiIyMDI3LTAxLTE2VDEzOjMwOjAwWiIsImJhc2UiOnsic2VxIjo0LCJkaWdlc3QiOiI5YjNjZDI3YjcxOTNjOTI0NGYzZWNlZmY1ZWJlYWM0NGY5YjhmMjE2MGI3ZmEzMmZlMWVhNDg3M2Q3ODA2N2Q1In0sImRhdGEiOnsicmVhc29uIjoiRGllIEVpbmxhZHVuZyB3dXJkZSB6dXLDvGNrZ2V6b2dlbi4ifX0.BMQbylKvS2JyYIqVokrGYmGtq9sxhEyGBzJ4suYa2c-mKttblfPJJkHd2igEP3fhZMO66unHucbn1vFAZ0dVBg"
+                        }
+                    },
+                    "message.body.entry.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "02b5e1a5-3433-84ca-a4da-832d6c933f65",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "revoke",
+                            "author": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "role": "authority",
+                            "party": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                            "actor": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                "address": "milan.horn@sorben.example",
+                                "name": "Milan Horn",
+                                "office": "Visabeamter"
+                            },
+                            "time": "2027-01-16T13:30:00Z",
+                            "base": {
+                                "seq": 4,
+                                "digest": "9b3cd27b7193c9244f3eceff5ebeac44f9b8f2160b7fa32fe1ea4873d78067d5"
+                            },
+                            "data": {
+                                "reason": "Die Einladung wurde zurückgezogen."
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "b005a316-bedd-8fd8-a565-f8aae7b20281",
+                            "digest": "4efc35a49b9b01fd9de2fc63ce068c04ea46d276a2050b039a18ce44af77ce63",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T13:30:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "seq": 5
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Sorben meldet den neuen Status zusätzlich an den Heimatstaat des Inhabers.",
+            "time": "2027-01-16T13:30:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImY5OWU0MGZjLWM4M2ItODZjNC1hNzQ2LTQ2OWQ2Nzc1MzVlYSIsInR5cGUiOiJjcmVkZW50aWFsLnN0YXR1cyIsImZyb20iOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInRvIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0aW1lIjoiMjAyNy0wMS0xNlQxMzozMDowMFoiLCJleHBpcmVzIjoiMjAyNy0wMi0xNVQxMzozMDowMFoiLCJib2R5Ijp7InN0YXR1cyI6ImV5SmhiR2NpT2lKRlpFUlRRU0lzSW10cFpDSTZJbTF1WDJsNmMzQnRhbmRtTjI5dU4zSTJibWR3YUc5MmRuTTJabnAxWVRObGNHSnhJMnN4SWl3aWRIbHdJam9pYlhWc2FXNXJMWE4wWVhSMWN5dHFkM01pZlEuZXlKdGRXeHBibXNpT2lJeExqQWlMQ0pqY21Wa1pXNTBhV0ZzSWpvaU1qZGhNalprTWpJdFkyVTNNeTA0TXpFekxXRTRNRFF0TmpBME1tUmpOVE5rWldNNElpd2lhWE56ZFdWeUlqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p6ZEdGMGRYTWlPaUp5WlhadmEyVmtJaXdpWTJobFkydGxaRUYwSWpvaU1qQXlOeTB3TVMweE5sUXhNem96TURvd01Gb2lMQ0pqYUdGdVoyVmtRWFFpT2lJeU1ESTNMVEF4TFRFMlZERXpPak13T2pBd1dpSjkuOHMtQk1qY0dCV2hqVEdIM2pETW1TM3hCdHVEVTZENnBXY0prYWRNRW1MRjVnZEFUYzZZWjI3S0dHVE9Sak5zbXl4UkVrV3J4NUppbkZVVW8yRE5TRGcifX0.k9vXmJCdFU-Nmkl7QPwpZVibUL1YGp1wiNHH2k2LU4Hh2rEsSsVZdiFwFmD_P4-RykhoihEy2Fmx3c5JP0lyDg\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiZjk5ZTQwZmMtYzgzYi04NmM0LWE3NDYtNDY5ZDY3NzUzNWVhIiwiZGlnZXN0IjoiNmI5YzVlMmRlNWRiYWViZjgwMmYyNmQ5NDJjYmE0MjBmMWVhMGQxNjZkYjBkYTFiOTQ2ZTU0NmVjZjllMmU3NCIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNlQxMzozMDowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJrbm93biI6dHJ1ZX19.7TLXh0_OCblIjtdDp4cjm2c0bJpwe8r4GfN-gA9pmQD_FbXAxXFYe1gKsI3K40k47BZ7oA4PXLY3CU0o4COuAg\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "f99e40fc-c83b-86c4-a746-469d677535ea",
+                            "type": "credential.status",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T13:30:00Z",
+                            "expires": "2027-02-15T13:30:00Z",
+                            "body": {
+                                "status": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiMjdhMjZkMjItY2U3My04MzEzLWE4MDQtNjA0MmRjNTNkZWM4IiwiaXNzdWVyIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzdGF0dXMiOiJyZXZva2VkIiwiY2hlY2tlZEF0IjoiMjAyNy0wMS0xNlQxMzozMDowMFoiLCJjaGFuZ2VkQXQiOiIyMDI3LTAxLTE2VDEzOjMwOjAwWiJ9.8s-BMjcGBWhjTGH3jDMmS3xBtuDU6D6pWcJkadMEmLF5gdATc6YZ27KGGTORjNsmyxREkWrx5JinFUUo2DNSDg"
+                            }
+                        }
+                    },
+                    "message.body.status": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-status+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "credential": "27a26d22-ce73-8313-a804-6042dc53dec8",
+                            "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "status": "revoked",
+                            "checkedAt": "2027-01-16T13:30:00Z",
+                            "changedAt": "2027-01-16T13:30:00Z"
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "f99e40fc-c83b-86c4-a746-469d677535ea",
+                            "digest": "6b9c5e2de5dbaebf802f26d942cba420f1ea0d166db0da1b946e546ecf9e2e74",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T13:30:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "known": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Die nächste Statusabfrage zeigt den Widerruf.",
+            "time": "2027-01-16T13:30:00Z",
+            "request": {
+                "method": "GET",
+                "url": "https://sorben.example/mulink/status?id=27a26d22-ce73-8313-a804-6042dc53dec8"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"status\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0YXR1cytqd3MifQ.eyJtdWxpbmsiOiIxLjAiLCJjcmVkZW50aWFsIjoiMjdhMjZkMjItY2U3My04MzEzLWE4MDQtNjA0MmRjNTNkZWM4IiwiaXNzdWVyIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzdGF0dXMiOiJyZXZva2VkIiwiY2hlY2tlZEF0IjoiMjAyNy0wMS0xNlQxMzozMDowMFoiLCJjaGFuZ2VkQXQiOiIyMDI3LTAxLTE2VDEzOjMwOjAwWiJ9.8s-BMjcGBWhjTGH3jDMmS3xBtuDU6D6pWcJkadMEmLF5gdATc6YZ27KGGTORjNsmyxREkWrx5JinFUUo2DNSDg\"}"
+            },
+            "decoded": {
+                "response": {
+                    "status": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-status+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "credential": "27a26d22-ce73-8313-a804-6042dc53dec8",
+                            "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "status": "revoked",
+                            "checkedAt": "2027-01-16T13:30:00Z",
+                            "changedAt": "2027-01-16T13:30:00Z"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Navaria gleicht den Vorgang ab, zum Beispiel nach einer Rücksicherung. Sorben schickt alle Einträge nach Nummer 3.",
+            "time": "2027-01-16T13:30:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://sorben.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjRiMGIyZGI2LTM0MGItOGJjOS1hMmZjLWExMzZjMjFiNmZmZCIsInR5cGUiOiJjYXNlLnN5bmMiLCJmcm9tIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0byI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidGltZSI6IjIwMjctMDEtMTZUMTM6MzA6MDBaIiwiZXhwaXJlcyI6IjIwMjctMDItMTVUMTM6MzA6MDBaIiwiYm9keSI6eyJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwiYWZ0ZXIiOjN9fQ.bWdRRvg38rhe_ieQWCh10Q3bjmOXFQK9cFX1HTn0EpXj1utceYdfZy-9gwXED9PM_4V-BWyREbDtnvQU5AQoAg\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiNGIwYjJkYjYtMzQwYi04YmM5LWEyZmMtYTEzNmMyMWI2ZmZkIiwiZGlnZXN0IjoiM2M3YTRkNWE1ZWQ2YjQ4MDM4YTE4OTUwMDE2M2QyZjAzMzg5NmU0MTAyMmExYjY0ZmY2MGY2YmQzM2MyMjI5MSIsImZyb20iOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInRvIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0aW1lIjoiMjAyNy0wMS0xNlQxMzozMDowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJrbm93biI6dHJ1ZSwiZW50cmllcyI6WyJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWdWRISjVLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0lpd2lkSGx3WlNJNkluWnBjMkV1WVhCd2JHbGpZWFJwYjI0aUxDSjJaWEp6YVc5dUlqb3hMQ0pvYjNOMElqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p6WlhFaU9qUXNJbkJ5WlhZaU9pSTBZVFJoT0RjMk9URTBZamRoTVRWaE9UWXhaakV3TXpoaVlqQmhaRFUxTm1WaE9XSmlPV1ZoTjJSa01XTXpaVGxtTW1VNVlqWTBZalU1TnpJME9HRTNJaXdpZEdsdFpTSTZJakl3TWpjdE1ERXRNVFZVTVRNNk16QTZNREJhSWl3aWMzUmhkSFZ6SWpvaVozSmhiblJsWkNJc0luTjBaWEFpT2lKbGVVcG9Za2RqYVU5cFNrWmFSVkpVVVZOSmMwbHRkSEJhUTBrMlNXMHhkVmd5YkRaak0wSjBZVzVrYlU0eU9YVk9NMGt5WW0xa2QyRkhPVEprYmsweVdtNXdNVmxVVG14alIwcDRTVEp6ZUVscGQybGtTR3gzU1dwdmFXSllWbk5oVnpWeVRGaE9NRnBZUVhKaGJtUjZTVzR3TG1WNVNuUmtWM2h3WW0xemFVOXBTWGhNYWtGcFRFTkthbGxZVG14SmFtOXBUMVJWZUU1cVFYaE9SMWwwVG0xR2FFOURNRFJPZWtKcFRGZEdhRTlVV1hST2JVVjZUbTFSTlUxcVNteE5WRWt6U1dsM2FXTXpVbXhqUTBrMlNXcEZOVnB0V1hwYWJVcHJURmRKTTAxVVdYUlBSR3hwVFdreGFFNVVVbXhNVjBWNlRrZEdhbGw2V20xWk1rWnNUbmxKYzBsdVVqVmpSMVZwVDJsS01tRllUbWhNYlVaM1kwZDRjRmt5UmpCaFZ6bDFTV2wzYVdSdFZubGpNbXgyWW1sSk5rMVRkMmxaVjA0d1lWYzVkVWxxYjJsYU0wcG9ZbTVSYVV4RFNtaGtXRkp2WWpOSmFVOXBTblJpYkRsd1pXNU9kMkpYY0ROYWFtUjJZbXBrZVU1dE5XNWpSMmgyWkc1YWVrNXRXalprVjBWNldsaENhV05UU1hOSmJrcDJZa2RWYVU5cFNtaGtXRkp2WWpOS2NHUklhMmxNUTBwM1dWaEtNR1ZUU1RaSmJURjFXREpzTm1NelFuUmhibVJ0VGpJNWRVNHpTVEppYldSM1lVYzVNbVJ1VFRKYWJuQXhXVlJPYkdOSFNuaE1iVTUwWVcxR2ExcHRaSHBhV0ZKcldrUmtlR1J1UVdsTVEwcG9XVE5TZG1OcFNUWmxlVXB3V2tOSk5rbHRNWFZZTW13Mll6TkNkR0Z1WkcxT01qbDFUak5KTW1KdFpIZGhSemt5Wkc1Tk1scHVjREZaVkU1c1kwZEtlRXh0Vm5kbFYzQXpZa1JhZW1ReVNtOWlibVJvWVRJMGFVeERTbWhhUjFKNVdsaE9la2xxYjJsaVYyeHpXVmMwZFdGSE9YbGlhMEo2WWpOS2FWcFhOSFZhV0dob1lsaENjMXBUU1hOSmJUVm9ZbGRWYVU5cFNrNWhWM2hvWW1sQ1NXSXpTblZKYVhkcFlqSmFiV0ZYVG14SmFtOXBWbTFzZWxsWFNteFpWekV3V2xoSmFXWlRkMmxrUjJ4MFdsTkpOa2xxU1hkTmFtTjBUVVJGZEUxVVZsVk5WRTAyVFhwQk5rMUVRbUZKYVhkcFdXMUdlbHBUU1RabGVVcDZXbGhGYVU5cVRYTkpiVkp3V2pKV2VtUkRTVFpKYWxKb1RrZEZORTU2V1RWTlZGSnBUakpGZUU1WFJUVk9ha1p0VFZSQmVrOUhTbWxOUjBaclRsUlZNbHBYUlRWWmJVazFXbGRGTTFwSFVYaFplazVzVDFkWmVWcFViR2xPYWxKcFRsUnJNMDFxVVRSWlZHTnBabE4zYVZwSFJqQlpVMGsyWlhsS01sbFhlSEJhUlZwNVlqSXdhVTlwU1hsTlJFa3pURlJCZVV4VVJYZEphWGRwWkcxR2MyRlhVbFppYmxKd1lrTkpOa2xxU1hkTmFtTjBUVVJKZEUxVVVXbE1RMHBxWWpJMWEyRllVbkJpTWpWNlNXcHZhVk15Vm5CaWJWVm5VbGhLTTFwWVNtbGpNMVJFY0VoU2NGb3lkR3hoV0ZGcFRFTkthbU50Vm10YVZ6VXdZVmRHYzBscWIybGFXR3hMWVVkS1NGa3liRkJoVlhCSFYydFdVMVpHUmxSVFdFNUtZbGhTZDFkclRrcE9hMngwVFZoV1dVMXRkekpaZWs1RFpFZEdkVnBITVU5TmFtd3hWR3BPU2sxdFNuUmFTR1JvVW5wcmVWcEhOVTVOYkhCMVkwUkdXbFpGTlhOWk1HUkxaVVZyZVdNemFFcGhXR1J3V2tWb2MyUXdiSEZpTW14cFYwWmFlbGxXWXpGamEzaFlWRzVzWVZZeFNuTlpiVFZUWTBac1dHUXpTbWhpYlZJMlUxYzBkMHh0VmpWVGJsSnJWak5vZDFsdE1YcGhWVGx3VTFob1RXRnJSbkJVUlU1TFkwWndSRk5VV2twaGEydDZWMVpTU2sxc2NFVlRXR3hOVmpBMWMxUnVjRTVrUlRsRlZGaG9UbVZVUm05VU1GSkNUVVY0VlZkWVpFOVNSWEJ5VjFod1ZtVnNjRWhXYlhCUVVUQnNlbE5YTVRCalIwcDBWVmRzVUdGVmIzbFpWbWhQWVVWc2NHUXliR3RTTW5kM1dXdGtWbUZWT1hCVGJHUm9WMFUwZUZsc1RrcGpNR3gwWWtod2FrMHhXbk5aTW14S1RtMVdOVk51Y0d0U01GbDNWMnhPU2s1cmJIUk5XRlpaVFcxM01sbDZUa05rUjBaMVdrY3hUMDFxYkRGVWFrNUtUVzFLZEZwSVpHaFNlbXQ1V2tjMVRrMXNjSFZqUkVaYVZrVTFjMWt3WkV0bFJXeHdaREpzYUZZeFJuQlVNbXhMWkVkS2MwOVlRbXhpYXpVeldXeGtkMDB4Y0hGYVNGcHBZVzFTTlZSdE1ERmliVTVJWVVoYWEySnNjRFpVYlRGaFRtMVNXRkpZY0dGWFJVcHdXVEZOTVdGdFNsaGpSMmhoVWpGd2RWbDZTbGROUm5CSVZWUk9hbGRHY0ROVFYyd3pZVmRLZEZKdVVtRlZNR3N5VTFkMFYyTkhTblZhUjJocFlsWktjMWt5TlZka1ZtOTZWRzFvYVZkR1JuQmFiRTR6WVZkTmVsWnRiR2hpVmxweFdrVk9TazV0VmpWVGJrSmhVVEJyTWxOWE1IaGtWbWQ1WkVoS2EySlZXbkpYYTJSUFpFWnJlV1JFUm10U01sRjZWR3hvYTJGdFRsVlhhbEpQWVd4SmVWZHJVbFpOYXpCNVZXNU9hR0pyVlhwVVJ6VnlUVWRLZEdWRVdteGlhelI0V1ZjeFMyTkhSbFZXYlhSUFUwWkdjRlJGVGt0a1ZteFlUVmQ0U21GdE9YQlZWRW8wWVVkT2RGSlhaRk5TTVZwMVYyeGpNR0ZWZUVSVGJXaGhVakZLTlZkc2FFOWxhMnh4WWpKc1drMXVhRzlaTWpGR1pGWndTRlp0TldGV2VsWkNXVzB4UjAxc2JGbFRia0phVlhwV2MxcFZaRWRrUjA1SVpVZDRTbUpxUW5wVFZ6RlBZekZzV0dKSVVtcGxWV3N5V2xoc1MyUXlVbGxUYm1ScFRUQTFjMU5YY0haaFZsVjZWVzFvV2xkR1NqWlhWekZYWlcxU1dGUnRPVXBoV0dSd1YxUkpOV1JXY0VoaVJFSm9WbnBzTVZremJFcE9hMnh5WkVkNGFGWjZWbk5UVlZaWFpWZFJlVlp1YkZwaWF6UjNaSHBhVTAxSFJsaGFTRXBoVmpKM2QxTlhOSGRqTUd4MVYyMW9hVkl5ZUhKVmJUVkxaRzFLVkZOVVdrcGhhMnd6VkZkd2FtUkZNVVZUV0ZKT1ZrVkdjRlJGVGt0alIwMTZWR3BHWVZZeFNrTmFSVTVLVG10c2NWTllaRTVoYlU0d1ZGVlNSbVJGTVZWV2JGWk9Wa1V3TWxSWWNFSk9hekZGVVcxR1NtRllaSEJaZWs1VFlVZFNTVlp1Y0ZkWFJYQjZVMWR3ZG1GWFJrbFZha0pxVTBVd01sUklhelZsYlVsNlUyMXNZVlo2VWpGWGJHaHZZVWRLV1ZGdVRtRlZlbXd3V2taa05HTkhTblJqTTFwcVRURktiMXBGYUZkbGEyeHdaREpzYTJKVlducFpWbVJUVm0xS2RWVnVRbWxSTUdzeVUxZHdTbVF3TVhGWk0xSk9Va1ZzTUZSV1VsSmhWWGhFVTIxd1dsZEZOWE5UVjNCMllWVTVWVlpZYUU5aGEwWTBWR3RrV21SRk5YUlNiV2hRVVhwQk1GUnVjRU5oVlhoWVVtMW9VRlpHYkRCVWJURkdaV3MxZEZWVVZrNWhhM0J6VkZaU1NrMHdiSFZOUXpWQ1ducFdUMU5yZEZkalNHeEtVakpOTlZOWWJHWlRlbXhYVjFkV2FVOVhWalJZZWtwcllrVlNlazlYYkZobFZUVndZakZzYldKRmJHbFRXRXB5VGtWR2FsTkdjSGxaVlZabVYydDBXazF0TURGV01EaDNWVmRrTlZsWFZsaGphMUpQVmxob1UyTXlOWFJOVkVwc1pGZHdSVkZUU2psbVVTNUtjSGs1TUVvMlZsTTRjVWcyWkVGcVMwSlZkWGhCV21GU1FUTTFkMjFHYmtOUGVYSkVTVGRsVlhKME4yMXJVbkZrVFZaR1ZVTXRlVVZ0U0VWQ05FWXhURVV0TUVGdVJYSnViemR0VVZsUVZUTlBWSGxDZHlKOS54czBwSHBlOFVHMHBnamJLeDVGQ21YT2hpdkNaam5FdEJrckZzeDZ4bXdDTkFhQWhiSEZVY19GdzdKVXBJTGkxLUlCd1JOYnEzX2VwX2Z5T0gxcEtBUSIsImV5SmhiR2NpT2lKRlpFUlRRU0lzSW10cFpDSTZJbTF1WDJsNmMzQnRhbmRtTjI5dU4zSTJibWR3YUc5MmRuTTJabnAxWVRObGNHSnhJMnN4SWl3aWRIbHdJam9pYlhWc2FXNXJMV1Z1ZEhKNUsycDNjeUo5LmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWRIbHdaU0k2SW5acGMyRXVZWEJ3YkdsallYUnBiMjRpTENKMlpYSnphVzl1SWpveExDSm9iM04wSWpvaWJXNWZhWHB6Y0cxcWQyWTNiMjQzY2padVozQm9iM1oyY3pabWVuVmhNMlZ3WW5FaUxDSnpaWEVpT2pVc0luQnlaWFlpT2lJNVlqTmpaREkzWWpjeE9UTmpPVEkwTkdZelpXTmxabVkxWldKbFlXTTBOR1k1WWpobU1qRTJNR0kzWm1Fek1tWmxNV1ZoTkRnM00yUTNPREEyTjJRMUlpd2lkR2x0WlNJNklqSXdNamN0TURFdE1UWlVNVE02TXpBNk1EQmFJaXdpYzNSaGRIVnpJam9pY21WMmIydGxaQ0lzSW5OMFpYQWlPaUpsZVVwb1lrZGphVTlwU2taYVJWSlVVVk5KYzBsdGRIQmFRMGsyU1cweGRWZ3liRFpqTTBKMFlXNWtiVTR5T1hWT00wa3lZbTFrZDJGSE9USmtiazB5V201d01WbFVUbXhqUjBwNFNUSnplRWxwZDJsa1NHeDNTV3B2YVdKWVZuTmhWelZ5VEZoT01GcFlRWEpoYm1SNlNXNHdMbVY1U25Sa1YzaHdZbTF6YVU5cFNYaE1ha0ZwVEVOS2FsbFlUbXhKYW05cFQxUlZlRTVxUVhoT1IxbDBUbTFHYUU5RE1EUk9la0pwVEZkR2FFOVVXWFJPYlVWNlRtMVJOVTFxU214TlZFa3pTV2wzYVdNelVteGpRMGsyU1dwQmVWbHFWbXhOVjBVeFRGUk5NRTE2VFhSUFJGSnFXVk14YUU1SFVtaE1WR2Q2VFcxUk1sbDZhM3BOTWxreVRsTkpjMGx1VWpWalIxVnBUMmxLTW1GWVRtaE1iVVozWTBkNGNGa3lSakJoVnpsMVNXbDNhV1J0Vm5sak1teDJZbWxKTmsxVGQybFpWMDR3WVZjNWRVbHFiMmxqYlZZeVlqSjBiRWxwZDJsWldGWXdZVWM1ZVVscWIybGlWelZtWVZod2VtTkhNWEZrTWxrellqSTBNMk5xV25WYU0wSnZZak5hTW1ONldtMWxibFpvVFRKV2QxbHVSV2xNUTBwNVlqSjRiRWxxYjJsWldGWXdZVWM1ZVdGWVVqVkphWGRwWTBkR2VXUklhMmxQYVVwMFltdzVjR1Z1VG5kaVYzQXpXbXBrZG1KcVpIbE9iVFZ1WTBkb2RtUnVXbnBPYlZvMlpGZEZlbHBZUW1salV6VnFZbGR3YUZwSFdtNWpNbFl3V2tkUk0yTllXbmRKYVhkcFdWZE9NR0l6U1dsUGJuTnBZVmRSYVU5cFNuUmliRGx3Wlc1T2QySlhjRE5hYW1SMlltcGtlVTV0Tlc1alIyaDJaRzVhZWs1dFdqWmtWMFY2V2xoQ2FXTlROV3hqU0d4eFpESjNNbU16WkdsaFJ6VXpXVmQwZFVscGQybFpWMUpyWTIxV2VtTjVTVFpKYlRGd1lrZEdkVXh0YUhaamJUVkJZekk1ZVZsdFZuVk1iVlkwV1ZjeGQySkhWV2xNUTBwMVdWY3hiRWxxYjJsVVYyeHpXVmMwWjFOSE9YbGlhVWx6U1cwNWJWcHRiR3BhVTBrMlNXeGFjR015Um1sYVYwWjBaRWRXZVVsdU1ITkpibEp3WWxkVmFVOXBTWGxOUkVrelRGUkJlRXhVUlRKV1JFVjZUMnBOZDA5cVFYZFhhVWx6U1cxS2FHTXlWV2xQYm5OcFl6SldlRWxxYnpCTVEwcHJZVmRrYkdNelVXbFBhVWsxV1dwT2FscEVTVE5aYW1ONFQxUk9hazlVU1RCT1IxbDZXbGRPYkZwdFdURmFWMHBzV1ZkTk1FNUhXVFZaYW1odFRXcEZNazFIU1ROYWJVVjZUVzFhYkUxWFZtaE9SR2N6VFRKUk0wOUVRVEpPTWxFeFNXNHdjMGx0VW1oa1IwVnBUMjV6YVdOdFZtaGpNamwxU1dwdmFWSkhiR3hKUlZad1ltMTRhRnBJVm5WYWVVSXpaRmhLYTFwVFFqWmtXRXhFZGtkT2Nsb3lWalppTW1Sc1ltazBhV1pZTUM1Q1RWRmllV3hMZGxNeVNubFpTWEZXYjJ0eVIxbHRSM1J4T1hONGFFVjVSMEo2U2pSemRWbGhNbU10YlV0MGRHSnNabEJLU210SVpESnBaMFZRTTJab1drMVBOaloxYmtoMVkySnVNWFpHUVZvd1pGWkNaeUo5LlVqTHJSWEhIaTFRUG9PN2hsNEVZZ3ljZW9oNHdhVVE3RmxCWS10NGF6SUVTQmVuSk9tSl9SY1ZiVDZfMzFYTjhRaFBmWklxSWJ4RTM1Z1phY3ZnMkFRIl0sImhlYWQiOnsic2VxIjo1LCJkaWdlc3QiOiIyMjBlNmFiNTIxNWU1ZmNkNzMzZTg5MGQ5MDk2M2YzNDFiMGQxMmUxYWY2OWMwZmRhOWY4ODNkZDIzN2I4NzVlIn19fQ.XqFOpqvAFfvtE7iJQDq-0S7yXZg-rfHo1mynwKZYWICt6HT-HuoR7WVykSeGL7ZA1qWcTADe56JTGRQLRj_DCA\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "4b0b2db6-340b-8bc9-a2fc-a136c21b6ffd",
+                            "type": "case.sync",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T13:30:00Z",
+                            "expires": "2027-02-15T13:30:00Z",
+                            "body": {
+                                "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                                "after": 3
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "4b0b2db6-340b-8bc9-a2fc-a136c21b6ffd",
+                            "digest": "3c7a4d5a5ed6b48038a189500163d2f033896e41022a1b64ff60f6bd33c22291",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T13:30:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "known": true,
+                                "entries": [
+                                    "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudHJ5K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwidHlwZSI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9uIjoxLCJob3N0IjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzZXEiOjQsInByZXYiOiI0YTRhODc2OTE0YjdhMTVhOTYxZjEwMzhiYjBhZDU1NmVhOWJiOWVhN2RkMWMzZTlmMmU5YjY0YjU5NzI0OGE3IiwidGltZSI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwic3RhdHVzIjoiZ3JhbnRlZCIsInN0ZXAiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFhOMFpYQXJhbmR6SW4wLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWMzUmxjQ0k2SWpFNVptWXpabUprTFdJM01UWXRPRGxpTWkxaE5UUmxMV0V6TkdGall6Wm1ZMkZsTnlJc0luUjVjR1VpT2lKMmFYTmhMbUZ3Y0d4cFkyRjBhVzl1SWl3aWRtVnljMmx2YmlJNk1Td2lZV04wYVc5dUlqb2laM0poYm5RaUxDSmhkWFJvYjNJaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTSXNJbkp2YkdVaU9pSmhkWFJvYjNKcGRIa2lMQ0p3WVhKMGVTSTZJbTF1WDJsNmMzQnRhbmRtTjI5dU4zSTJibWR3YUc5MmRuTTJabnAxWVRObGNHSnhMbU50YW1Ga1ptZHpaWFJrWkRkeGRuQWlMQ0poWTNSdmNpSTZleUpwWkNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeExtVndlV3AzYkRaemQySm9ibmRoYTI0aUxDSmhaR1J5WlhOeklqb2liV2xzWVc0dWFHOXlia0J6YjNKaVpXNHVaWGhoYlhCc1pTSXNJbTVoYldVaU9pSk5hV3hoYmlCSWIzSnVJaXdpYjJabWFXTmxJam9pVm1sellXSmxZVzEwWlhJaWZTd2lkR2x0WlNJNklqSXdNamN0TURFdE1UVlVNVE02TXpBNk1EQmFJaXdpWW1GelpTSTZleUp6WlhFaU9qTXNJbVJwWjJWemRDSTZJalJoTkdFNE56WTVNVFJpTjJFeE5XRTVOakZtTVRBek9HSmlNR0ZrTlRVMlpXRTVZbUk1WldFM1pHUXhZek5sT1dZeVpUbGlOalJpTlRrM01qUTRZVGNpZlN3aVpHRjBZU0k2ZXlKMllXeHBaRVp5YjIwaU9pSXlNREkzTFRBeUxURXdJaXdpZG1Gc2FXUlZiblJwYkNJNklqSXdNamN0TURJdE1UUWlMQ0pqYjI1a2FYUnBiMjV6SWpvaVMyVnBibVVnUlhKM1pYSmljM1REcEhScFoydGxhWFFpTENKamNtVmtaVzUwYVdGc0lqb2laWGxLYUdKSFkybFBhVXBHV2tWU1ZGRlRTWE5KYlhSd1drTkpOa2x0TVhWWU1tdzJZek5DZEdGdVpHMU9NamwxVGpOSk1tSnRaSGRoUnpreVpHNU5NbHB1Y0RGWlZFNXNZMGRLZUVreWMzaEphWGRwWkVoc2QwbHFiMmxpV0ZaellWYzFja3hYVG5sYVYxSnNZbTVTY0ZsWGQzSmhibVI2U1c0d0xtVjVTblJrVjNod1ltMXphVTlwU1hoTWFrRnBURU5LY0ZwRFNUWkpha2t6V1ZSSk1scEVTWGxNVjA1c1RucE5kRTlFVFhoTmVURm9UMFJCTUV4VVdYZE9SRXByV1hwVmVscEhWbXBQUTBselNXMTBjR0p0VVdsUGFVb3lZVmhPYUVscGQybGtSMnd3WWtkVmFVOXBTbGRoV0U0eFlsTkpjMGx0Ykhwak0xWnNZMmxKTm1WNVNucGtSMFl3V2xOSk5rbHRNWFZZTW13Mll6TkNkR0Z1WkcxT01qbDFUak5KTW1KdFpIZGhSemt5Wkc1Tk1scHVjREZaVkU1c1kwZEtlRWxwZDJsaFYxRnBUMmxLZEdKc09YQmxiazUzWWxkd00xcHFaSFppYW1SNVRtMDFibU5IYUhaa2JscDZUbTFhTm1SWFJYcGFXRUpwWTFNMWFtSlhjR2hhUjFwdVl6SldNRnBIVVROaldGcDNTV2wzYVdKdFJuUmFVMGsyU1d0V2NHSnVaR2hpYlZKc1kyNVdkVm96VG1oaVdGRnBabE4zYVdNelZtbGhiVlpxWkVOSk5tVjVTbkJhUTBrMlNXMHhkVmd5ZEhKa2JVWnJXa2RPZEZreWRERmtSMlF6VGxoa2FtTlVXalJPYWxJeVdrUlZNazB5VW5OaGJrVXpURzVyTUdKdGVEWmxiazR4WVcxS2NHRlVWbXRPU0ZGcFRFTktkVmxYTVd4SmFtOXBVVEo0YUdOdFJXZFNSMVp1V2xjMGFVeERTbWhhUjFKNVdsaE9la2xxYjJsWk1uaG9ZMjFGZFZwSFZtNWFWelZCWW0xR01sbFlTbkJaVXpWc1pVZEdkR05IZUd4SmJqQnpTVzFPYzFsWGJIUmplVWsyWlhsS2QyUllTbmRpTTA1c1NXcHZhVlV6VW1oWldGSjZXVzFXZW1SWFRtOUphWGRwV1RJNWRWcEhiREJoVnpsMVkzbEpOa2xyZEd4aFZ6VnNTVVZXZVdReVZubFpiazR3ZHpaU01HRlhaSEphVjJ3d1NXNHdjMGx1V21oaVIyeHJVbTVLZG1KVFNUWkpha2wzVFdwamRFMUVTWFJOVkVGcFRFTktjR016VGpGYVYxSkNaRU5KTmtscVNYZE5hbU4wVFVSRmRFMVVWbFZOVkUwMlRYcEJOazFFUW1GSmFYZHBZek5TYUdSSVZucFdXRXB6U1dwdmFXRklVakJqU0UwMlRIazVlbUl6U21sYVZ6UjFXbGhvYUdKWVFuTmFVemwwWkZkNGNHSnRjM1pqTTFKb1pFaFdla2xwZDJsa2JVWnpZVmRTVm1KdVVuQmlRMGsyU1dwSmQwMXFZM1JOUkVsMFRWUlJhVXhEU21wWldFNXNTV3B2YVU5VVZYaE9ha0Y0VGtkWmRFNXRSbWhQUXpBMFRucENhVXhYUm1oUFZGbDBUbTFGZWs1dFVUVk5ha3BzVFZSSk0wbHVNQzVCWnpWT1NrdFdjSGxKUjJNNVNYbGZTemxXV1dWaU9XVjRYekprYkVSek9XbFhlVTVwYjFsbWJFbGlTWEpyTkVGalNGcHlZVVZmV2t0Wk1tMDFWMDh3VVdkNVlXVlhja1JPVlhoU2MyNXRNVEpsZFdwRVFTSjlmUS5KcHk5MEo2VlM4cUg2ZEFqS0JVdXhBWmFSQTM1d21GbkNPeXJESTdlVXJ0N21rUnFkTVZGVUMteUVtSEVCNEYxTEUtMEFuRXJubzdtUVlQVTNPVHlCdyJ9.xs0pHpe8UG0pgjbKx5FCmXOhivCZjnEtBkrFsx6xmwCNAaAhbHFUc_Fw7JUpILi1-IBwRNbq3_ep_fyOH1pKAQ",
+                                    "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWVudHJ5K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3IiwidHlwZSI6InZpc2EuYXBwbGljYXRpb24iLCJ2ZXJzaW9uIjoxLCJob3N0IjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzZXEiOjUsInByZXYiOiI5YjNjZDI3YjcxOTNjOTI0NGYzZWNlZmY1ZWJlYWM0NGY5YjhmMjE2MGI3ZmEzMmZlMWVhNDg3M2Q3ODA2N2Q1IiwidGltZSI6IjIwMjctMDEtMTZUMTM6MzA6MDBaIiwic3RhdHVzIjoicmV2b2tlZCIsInN0ZXAiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFhOMFpYQXJhbmR6SW4wLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKallYTmxJam9pT1RVeE5qQXhOR1l0Tm1GaE9DMDROekJpTFdGaE9UWXRObUV6Tm1RNU1qSmxNVEkzSWl3aWMzUmxjQ0k2SWpBeVlqVmxNV0UxTFRNME16TXRPRFJqWVMxaE5HUmhMVGd6TW1RMll6a3pNMlkyTlNJc0luUjVjR1VpT2lKMmFYTmhMbUZ3Y0d4cFkyRjBhVzl1SWl3aWRtVnljMmx2YmlJNk1Td2lZV04wYVc5dUlqb2ljbVYyYjJ0bElpd2lZWFYwYUc5eUlqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRWlMQ0p5YjJ4bElqb2lZWFYwYUc5eWFYUjVJaXdpY0dGeWRIa2lPaUp0Ymw5cGVuTndiV3AzWmpkdmJqZHlObTVuY0dodmRuWnpObVo2ZFdFelpYQmljUzVqYldwaFpHWm5jMlYwWkdRM2NYWndJaXdpWVdOMGIzSWlPbnNpYVdRaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTNWxjSGxxZDJ3MmMzZGlhRzUzWVd0dUlpd2lZV1JrY21WemN5STZJbTFwYkdGdUxtaHZjbTVBYzI5eVltVnVMbVY0WVcxd2JHVWlMQ0p1WVcxbElqb2lUV2xzWVc0Z1NHOXliaUlzSW05bVptbGpaU0k2SWxacGMyRmlaV0Z0ZEdWeUluMHNJblJwYldVaU9pSXlNREkzTFRBeExURTJWREV6T2pNd09qQXdXaUlzSW1KaGMyVWlPbnNpYzJWeElqbzBMQ0prYVdkbGMzUWlPaUk1WWpOalpESTNZamN4T1ROak9USTBOR1l6WldObFptWTFaV0psWVdNME5HWTVZamhtTWpFMk1HSTNabUV6TW1abE1XVmhORGczTTJRM09EQTJOMlExSW4wc0ltUmhkR0VpT25zaWNtVmhjMjl1SWpvaVJHbGxJRVZwYm14aFpIVnVaeUIzZFhKa1pTQjZkWExEdkdOcloyVjZiMmRsYmk0aWZYMC5CTVFieWxLdlMySnlZSXFWb2tyR1ltR3RxOXN4aEV5R0J6SjRzdVlhMmMtbUt0dGJsZlBKSmtIZDJpZ0VQM2ZoWk1PNjZ1bkh1Y2JuMXZGQVowZFZCZyJ9.UjLrRXHHi1QPoO7hl4EYgyceoh4waUQ7FlBY-t4azIESBenJOmJ_RcVbT6_31XN8QhPfZIqIbxE35gZacvg2AQ"
+                                ],
+                                "head": {
+                                    "seq": 5,
+                                    "digest": "220e6ab5215e5fcd733e890d90963f341b0d12e1af69c0fda9f883dd237b875e"
+                                }
+                            }
+                        }
+                    },
+                    "receipt.result.entries.0": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entry+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "type": "visa.application",
+                            "version": 1,
+                            "host": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "seq": 4,
+                            "prev": "4a4a876914b7a15a961f1038bb0ad556ea9bb9ea7dd1c3e9f2e9b64b597248a7",
+                            "time": "2027-01-15T13:30:00Z",
+                            "status": "granted",
+                            "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjE5ZmYzZmJkLWI3MTYtODliMi1hNTRlLWEzNGFjYzZmY2FlNyIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoiZ3JhbnQiLCJhdXRob3IiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInJvbGUiOiJhdXRob3JpdHkiLCJwYXJ0eSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmNtamFkZmdzZXRkZDdxdnAiLCJhY3RvciI6eyJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmVweWp3bDZzd2Jobndha24iLCJhZGRyZXNzIjoibWlsYW4uaG9ybkBzb3JiZW4uZXhhbXBsZSIsIm5hbWUiOiJNaWxhbiBIb3JuIiwib2ZmaWNlIjoiVmlzYWJlYW10ZXIifSwidGltZSI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwiYmFzZSI6eyJzZXEiOjMsImRpZ2VzdCI6IjRhNGE4NzY5MTRiN2ExNWE5NjFmMTAzOGJiMGFkNTU2ZWE5YmI5ZWE3ZGQxYzNlOWYyZTliNjRiNTk3MjQ4YTcifSwiZGF0YSI6eyJ2YWxpZEZyb20iOiIyMDI3LTAyLTEwIiwidmFsaWRVbnRpbCI6IjIwMjctMDItMTQiLCJjb25kaXRpb25zIjoiS2VpbmUgRXJ3ZXJic3TDpHRpZ2tlaXQiLCJjcmVkZW50aWFsIjoiZXlKaGJHY2lPaUpGWkVSVFFTSXNJbXRwWkNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeEkyc3hJaXdpZEhsd0lqb2liWFZzYVc1ckxXTnlaV1JsYm5ScFlXd3JhbmR6SW4wLmV5SnRkV3hwYm1zaU9pSXhMakFpTENKcFpDSTZJakkzWVRJMlpESXlMV05sTnpNdE9ETXhNeTFoT0RBMExUWXdOREprWXpVelpHVmpPQ0lzSW10cGJtUWlPaUoyYVhOaElpd2lkR2wwYkdVaU9pSldhWE4xYlNJc0ltbHpjM1ZsY2lJNmV5SnpkR0YwWlNJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeElpd2lhV1FpT2lKdGJsOXBlbk53YldwM1pqZHZiamR5Tm01bmNHaHZkblp6Tm1aNmRXRXpaWEJpY1M1amJXcGhaR1puYzJWMFpHUTNjWFp3SWl3aWJtRnRaU0k2SWtWcGJuZGhibVJsY25WdVozTmhiWFFpZlN3aWMzVmlhbVZqZENJNmV5SnBaQ0k2SW0xdVgydHJkbUZrWkdOdFkydDFkR2QzTlhkamNUWjROalIyWkRVMk0yUnNhbkUzTG5rMGJteDZlbk4xYW1KcGFUVmtOSFFpTENKdVlXMWxJam9pUTJ4aGNtRWdSR1ZuWlc0aUxDSmhaR1J5WlhOeklqb2lZMnhoY21FdVpHVm5aVzVBYm1GMllYSnBZUzVsZUdGdGNHeGxJbjBzSW1Oc1lXbHRjeUk2ZXlKd2RYSndiM05sSWpvaVUzUmhZWFJ6WW1WemRXTm9JaXdpWTI5dVpHbDBhVzl1Y3lJNklrdGxhVzVsSUVWeWQyVnlZbk4wdzZSMGFXZHJaV2wwSW4wc0luWmhiR2xrUm5KdmJTSTZJakl3TWpjdE1ESXRNVEFpTENKcGMzTjFaV1JCZENJNklqSXdNamN0TURFdE1UVlVNVE02TXpBNk1EQmFJaXdpYzNSaGRIVnpWWEpzSWpvaWFIUjBjSE02THk5emIzSmlaVzR1WlhoaGJYQnNaUzl0ZFd4cGJtc3ZjM1JoZEhWeklpd2lkbUZzYVdSVmJuUnBiQ0k2SWpJd01qY3RNREl0TVRRaUxDSmpZWE5sSWpvaU9UVXhOakF4TkdZdE5tRmhPQzA0TnpCaUxXRmhPVFl0Tm1Fek5tUTVNakpsTVRJM0luMC5BZzVOSktWcHlJR2M5SXlfSzlWWWViOWV4XzJkbERzOWlXeU5pb1lmbEliSXJrNEFjSFpyYUVfWktZMm01V08wUWd5YWVXckROVXhSc25tMTJldWpEQSJ9fQ.Jpy90J6VS8qH6dAjKBUuxAZaRA35wmFnCOyrDI7eUrt7mkRqdMVFUC-yEmHEB4F1LE-0AnErno7mQYPU3OTyBw"
+                        }
+                    },
+                    "receipt.result.entries.0.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "19ff3fbd-b716-89b2-a54e-a34acc6fcae7",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "grant",
+                            "author": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "role": "authority",
+                            "party": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                            "actor": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                "address": "milan.horn@sorben.example",
+                                "name": "Milan Horn",
+                                "office": "Visabeamter"
+                            },
+                            "time": "2027-01-15T13:30:00Z",
+                            "base": {
+                                "seq": 3,
+                                "digest": "4a4a876914b7a15a961f1038bb0ad556ea9bb9ea7dd1c3e9f2e9b64b597248a7"
+                            },
+                            "data": {
+                                "validFrom": "2027-02-10",
+                                "validUntil": "2027-02-14",
+                                "conditions": "Keine Erwerbstätigkeit",
+                                "credential": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWNyZWRlbnRpYWwrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjI3YTI2ZDIyLWNlNzMtODMxMy1hODA0LTYwNDJkYzUzZGVjOCIsImtpbmQiOiJ2aXNhIiwidGl0bGUiOiJWaXN1bSIsImlzc3VlciI6eyJzdGF0ZSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5jbWphZGZnc2V0ZGQ3cXZwIiwibmFtZSI6IkVpbndhbmRlcnVuZ3NhbXQifSwic3ViamVjdCI6eyJpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Lnk0bmx6enN1amJpaTVkNHQiLCJuYW1lIjoiQ2xhcmEgRGVnZW4iLCJhZGRyZXNzIjoiY2xhcmEuZGVnZW5AbmF2YXJpYS5leGFtcGxlIn0sImNsYWltcyI6eyJwdXJwb3NlIjoiU3RhYXRzYmVzdWNoIiwiY29uZGl0aW9ucyI6IktlaW5lIEVyd2VyYnN0w6R0aWdrZWl0In0sInZhbGlkRnJvbSI6IjIwMjctMDItMTAiLCJpc3N1ZWRBdCI6IjIwMjctMDEtMTVUMTM6MzA6MDBaIiwic3RhdHVzVXJsIjoiaHR0cHM6Ly9zb3JiZW4uZXhhbXBsZS9tdWxpbmsvc3RhdHVzIiwidmFsaWRVbnRpbCI6IjIwMjctMDItMTQiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3In0.Ag5NJKVpyIGc9Iy_K9VYeb9ex_2dlDs9iWyNioYflIbIrk4AcHZraE_ZKY2m5WO0QgyaeWrDNUxRsnm12eujDA"
+                            }
+                        }
+                    },
+                    "receipt.result.entries.0.step.data.credential": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-credential+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "27a26d22-ce73-8313-a804-6042dc53dec8",
+                            "kind": "visa",
+                            "title": "Visum",
+                            "issuer": {
+                                "state": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                                "name": "Einwanderungsamt"
+                            },
+                            "subject": {
+                                "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                "name": "Clara Degen",
+                                "address": "clara.degen@navaria.example"
+                            },
+                            "claims": {
+                                "purpose": "Staatsbesuch",
+                                "conditions": "Keine Erwerbstätigkeit"
+                            },
+                            "validFrom": "2027-02-10",
+                            "issuedAt": "2027-01-15T13:30:00Z",
+                            "statusUrl": "https://sorben.example/mulink/status",
+                            "validUntil": "2027-02-14",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127"
+                        }
+                    },
+                    "receipt.result.entries.1": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-entry+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "type": "visa.application",
+                            "version": 1,
+                            "host": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "seq": 5,
+                            "prev": "9b3cd27b7193c9244f3eceff5ebeac44f9b8f2160b7fa32fe1ea4873d78067d5",
+                            "time": "2027-01-16T13:30:00Z",
+                            "status": "revoked",
+                            "step": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXN0ZXArandzIn0.eyJtdWxpbmsiOiIxLjAiLCJjYXNlIjoiOTUxNjAxNGYtNmFhOC04NzBiLWFhOTYtNmEzNmQ5MjJlMTI3Iiwic3RlcCI6IjAyYjVlMWE1LTM0MzMtODRjYS1hNGRhLTgzMmQ2YzkzM2Y2NSIsInR5cGUiOiJ2aXNhLmFwcGxpY2F0aW9uIiwidmVyc2lvbiI6MSwiYWN0aW9uIjoicmV2b2tlIiwiYXV0aG9yIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJyb2xlIjoiYXV0aG9yaXR5IiwicGFydHkiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5jbWphZGZnc2V0ZGQ3cXZwIiwiYWN0b3IiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5lcHlqd2w2c3diaG53YWtuIiwiYWRkcmVzcyI6Im1pbGFuLmhvcm5Ac29yYmVuLmV4YW1wbGUiLCJuYW1lIjoiTWlsYW4gSG9ybiIsIm9mZmljZSI6IlZpc2FiZWFtdGVyIn0sInRpbWUiOiIyMDI3LTAxLTE2VDEzOjMwOjAwWiIsImJhc2UiOnsic2VxIjo0LCJkaWdlc3QiOiI5YjNjZDI3YjcxOTNjOTI0NGYzZWNlZmY1ZWJlYWM0NGY5YjhmMjE2MGI3ZmEzMmZlMWVhNDg3M2Q3ODA2N2Q1In0sImRhdGEiOnsicmVhc29uIjoiRGllIEVpbmxhZHVuZyB3dXJkZSB6dXLDvGNrZ2V6b2dlbi4ifX0.BMQbylKvS2JyYIqVokrGYmGtq9sxhEyGBzJ4suYa2c-mKttblfPJJkHd2igEP3fhZMO66unHucbn1vFAZ0dVBg"
+                        }
+                    },
+                    "receipt.result.entries.1.step": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-step+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "case": "9516014f-6aa8-870b-aa96-6a36d922e127",
+                            "step": "02b5e1a5-3433-84ca-a4da-832d6c933f65",
+                            "type": "visa.application",
+                            "version": 1,
+                            "action": "revoke",
+                            "author": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "role": "authority",
+                            "party": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                            "actor": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                "address": "milan.horn@sorben.example",
+                                "name": "Milan Horn",
+                                "office": "Visabeamter"
+                            },
+                            "time": "2027-01-16T13:30:00Z",
+                            "base": {
+                                "seq": 4,
+                                "digest": "9b3cd27b7193c9244f3eceff5ebeac44f9b8f2160b7fa32fe1ea4873d78067d5"
+                            },
+                            "data": {
+                                "reason": "Die Einladung wurde zurückgezogen."
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

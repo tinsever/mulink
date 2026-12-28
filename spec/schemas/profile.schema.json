@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Staatsprofil",
+  "description": "Inhalt eines JWS vom Typ mulink-profile+jws. Das ganze JWS hat höchstens 131072 Byte.",
+  "type": "object",
+  "required": ["mulink", "id", "revision", "time", "status", "address", "name", "endpoints", "capabilities", "keyLog"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/stateId" },
+    "revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Steigt mit jeder Änderung" },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "status": { "enum": ["active", "closing", "closed", "moved"] },
+    "address": { "$ref": "common.schema.json#/$defs/stateAddress" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 3000 },
+    "language": { "type": "string", "maxLength": 35, "description": "Hauptsprache nach BCP 47, etwa \"de\"" },
+    "endpoints": {
+      "type": "object",
+      "required": ["inbox"],
+      "properties": { "inbox": { "$ref": "common.schema.json#/$defs/webUrl" } },
+      "additionalProperties": { "$ref": "common.schema.json#/$defs/webUrl" },
+      "description": "Adressen der Endpunkte. Unbekannte Namen werden ignoriert."
+    },
+    "capabilities": { "type": "array", "items": { "$ref": "#/$defs/capability" } },
+    "limits": { "type": "object", "properties": { "maxMessageBytes": { "type": "integer", "minimum": 65536 } } },
+    "peers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "address", "name"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/stateId" },
+          "address": { "$ref": "common.schema.json#/$defs/stateAddress" },
+          "name": { "type": "string", "maxLength": 120 }
+        }
+      },
+      "maxItems": 200,
+      "description": "Freiwillige Liste verbundener Staaten"
+    },
+    "keyLog": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/jws" },
+      "minItems": 1,
+      "maxItems": 500,
+      "description": "Vollständige Schlüsselakte, ältester Eintrag zuerst"
+    },
+    "flag": {
+      "type": "string",
+      "pattern": "^(?:https://\\S+|data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*)$",
+      "description": "Flagge als Webadresse oder eingebettetes Bild, höchstens etwa 50 KB"
+    },
+    "website": { "$ref": "common.schema.json#/$defs/webUrl" },
+    "contact": { "type": "string", "maxLength": 300 },
+    "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+    "successor": { "type": "string", "minLength": 1, "maxLength": 300, "description": "Adresse des Nachfolgers" }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "required": ["id", "versions"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Name der Fähigkeit oder Vorgangsart" },
+        "versions": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 1 },
+        "title": { "type": "string", "maxLength": 200 },
+        "definition": { "$ref": "common.schema.json#/$defs/webUrl", "description": "Beschreibung einer Vorgangsart mit Namensraum" }
+      }
+    }
+  }
+}

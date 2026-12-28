@@ -1,0 +1,214 @@
+{
+    "title": "Post mit Anhang und amtliche Antwort",
+    "keys": "schluessel.json",
+    "exchanges": [
+        {
+            "note": "Clara Degen schreibt an zwei Empfänger in Sorben. Eine dritte Kennung ist dort unbekannt und steht in unknown.",
+            "time": "2027-01-16T17:52:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://sorben.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjRkMTAxY2JmLTJlMzEtODZhYi1hMjdkLTIwNDliYzlmMGI0ZCIsInR5cGUiOiJtYWlsLnNlbmQiLCJmcm9tIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0byI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidGltZSI6IjIwMjctMDEtMTZUMTc6NTI6MDBaIiwiZXhwaXJlcyI6IjIwMjctMDItMTVUMTc6NTI6MDBaIiwiYm9keSI6eyJtYWlsIjp7ImlkIjoiNzY5ZTBlOGMtZTgxZC04NjMyLWE2YWYtZWEyM2RiYTk3MjE2IiwidGhyZWFkIjoiNzY5ZTBlOGMtZTgxZC04NjMyLWE2YWYtZWEyM2RiYTk3MjE2IiwiZnJvbSI6eyJpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Lnk0bmx6enN1amJpaTVkNHQiLCJuYW1lIjoiQ2xhcmEgRGVnZW4iLCJhZGRyZXNzIjoiY2xhcmEuZGVnZW5AbmF2YXJpYS5leGFtcGxlIiwia2luZCI6InBlcnNvbiJ9LCJ0byI6W3siaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5lcHlqd2w2c3diaG53YWtuIiwibmFtZSI6Ik1pbGFuIEhvcm4iLCJhZGRyZXNzIjoibWlsYW4uaG9ybkBzb3JiZW4uZXhhbXBsZSIsImtpbmQiOiJwZXJzb24ifSx7ImlkIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEuY21qYWRmZ3NldGRkN3F2cCIsIm5hbWUiOiJFaW53YW5kZXJ1bmdzYW10IiwiYWRkcmVzcyI6ImVpbndhbmRlcnVuZ3NhbXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoiaW5zdGl0dXRpb24ifV0sInN1YmplY3QiOiJQcm9ncmFtbSBkZXMgQmVzdWNocyIsInRleHQiOiJHdXRlbiBUYWcsXG5cbmltIEFuaGFuZyBzdGVodCBkYXMgKipQcm9ncmFtbSoqLlxuXG5DbGFyYSBEZWdlbiIsIm9mZmljaWFsIjpmYWxzZSwic2VudEF0IjoiMjAyNy0wMS0xNlQxNzo1MjowMFoiLCJhdHRhY2htZW50cyI6W3sibmFtZSI6InByb2dyYW1tLnR4dCIsIm1lZGlhVHlwZSI6InRleHQvcGxhaW4iLCJzaXplIjozMCwiZGlnZXN0IjoiYTI0M2YzNDhhZDZhNjIzOWUyZjZhZmY1Zjg0NWFlYzUwZmMwODkzNGYwNmFkNjkzNzZkYjAxZDY1ZGU5ZWNlMSIsImNvbnRlbnQiOiJVSEp2WjNKaGJXMEtNVEF1SUVabFluSjFZWEk2SUVGdWEzVnVablFLIn1dfSwicmVjaXBpZW50cyI6WyJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5lcHlqd2w2c3diaG53YWtuIiwibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEuY21qYWRmZ3NldGRkN3F2cCIsIm1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLjZ6ZnZ6MmZicHNxaWxhaWciXX19.aBKMXpeS-jnPb1aUFpoWqxg8VjzgAxGcwp7FXK0_BgOwI7uqF7s4qnotOJPLnCGsLaj3rh_lLrUSVf6eWR1BBQ\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiNGQxMDFjYmYtMmUzMS04NmFiLWEyN2QtMjA0OWJjOWYwYjRkIiwiZGlnZXN0IjoiZTA3OTUxMzEwMmViMDM0YzI4MjcwYTQ3YjQ2YzlkYWI3MmI4YzM4ZWQxYzU0MzVlYjg0Mzc1ZThmZGNjYWQyMSIsImZyb20iOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInRvIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0aW1lIjoiMjAyNy0wMS0xNlQxNzo1MjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJkZWxpdmVyZWQiOlsibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEuZXB5andsNnN3Ymhud2FrbiIsIm1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmNtamFkZmdzZXRkZDdxdnAiXSwidW5rbm93biI6WyJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS42emZ2ejJmYnBzcWlsYWlnIl19fQ.LK-KR-n16kHe-51fT1HqWiygHcgV2Y92aBl6tSmouoAzawd9Wmq_-PG-ir5uiTdiaL6tuHJ-d04efA72ahM9BA\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "4d101cbf-2e31-86ab-a27d-2049bc9f0b4d",
+                            "type": "mail.send",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T17:52:00Z",
+                            "expires": "2027-02-15T17:52:00Z",
+                            "body": {
+                                "mail": {
+                                    "id": "769e0e8c-e81d-8632-a6af-ea23dba97216",
+                                    "thread": "769e0e8c-e81d-8632-a6af-ea23dba97216",
+                                    "from": {
+                                        "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                        "name": "Clara Degen",
+                                        "address": "clara.degen@navaria.example",
+                                        "kind": "person"
+                                    },
+                                    "to": [
+                                        {
+                                            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                            "name": "Milan Horn",
+                                            "address": "milan.horn@sorben.example",
+                                            "kind": "person"
+                                        },
+                                        {
+                                            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                                            "name": "Einwanderungsamt",
+                                            "address": "einwanderungsamt@sorben.example",
+                                            "kind": "institution"
+                                        }
+                                    ],
+                                    "subject": "Programm des Besuchs",
+                                    "text": "Guten Tag,\n\nim Anhang steht das **Programm**.\n\nClara Degen",
+                                    "official": false,
+                                    "sentAt": "2027-01-16T17:52:00Z",
+                                    "attachments": [
+                                        {
+                                            "name": "programm.txt",
+                                            "mediaType": "text/plain",
+                                            "size": 30,
+                                            "digest": "a243f348ad6a6239e2f6aff5f845aec50fc08934f06ad69376db01d65de9ece1",
+                                            "content": "UHJvZ3JhbW0KMTAuIEZlYnJ1YXI6IEFua3VuZnQK"
+                                        }
+                                    ]
+                                },
+                                "recipients": [
+                                    "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                    "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                                    "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.6zfvz2fbpsqilaig"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "4d101cbf-2e31-86ab-a27d-2049bc9f0b4d",
+                            "digest": "e079513102eb034c28270a47b46c9dab72b8c38ed1c5435eb84375e8fdccad21",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T17:52:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "delivered": [
+                                    "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                    "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp"
+                                ],
+                                "unknown": [
+                                    "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.6zfvz2fbpsqilaig"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Das Amt antwortet. Amtliche Post nennt in actor, wer sie geschrieben hat.",
+            "time": "2027-01-16T18:02:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjYwMWQ1ZGE5LTQzOTQtODY3ZS1hNzlkLTU5NTFlZGQyZDliNSIsInR5cGUiOiJtYWlsLnNlbmQiLCJmcm9tIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0byI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3IiwidGltZSI6IjIwMjctMDEtMTZUMTg6MDI6MDBaIiwiZXhwaXJlcyI6IjIwMjctMDItMTVUMTg6MDI6MDBaIiwiYm9keSI6eyJtYWlsIjp7ImlkIjoiZjdhMDJjMmItNzk0OC04ZGUxLWFhNTctYzliMzMyMDA2MDAzIiwidGhyZWFkIjoiNzY5ZTBlOGMtZTgxZC04NjMyLWE2YWYtZWEyM2RiYTk3MjE2IiwiZnJvbSI6eyJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmNtamFkZmdzZXRkZDdxdnAiLCJuYW1lIjoiRWlud2FuZGVydW5nc2FtdCIsImFkZHJlc3MiOiJlaW53YW5kZXJ1bmdzYW10QHNvcmJlbi5leGFtcGxlIiwia2luZCI6Imluc3RpdHV0aW9uIiwiYWN0b3IiOnsibmFtZSI6Ik1pbGFuIEhvcm4iLCJpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxLmVweWp3bDZzd2Jobndha24iLCJhZGRyZXNzIjoibWlsYW4uaG9ybkBzb3JiZW4uZXhhbXBsZSIsIm9mZmljZSI6IlZpc2FiZWFtdGVyIn19LCJ0byI6W3siaWQiOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNy55NG5senpzdWpiaWk1ZDR0IiwibmFtZSI6IkNsYXJhIERlZ2VuIiwiYWRkcmVzcyI6ImNsYXJhLmRlZ2VuQG5hdmFyaWEuZXhhbXBsZSIsImtpbmQiOiJwZXJzb24ifV0sInN1YmplY3QiOiJSZTogUHJvZ3JhbW0gZGVzIEJlc3VjaHMiLCJ0ZXh0IjoiRGFzIEFtdCBoYXQgZGFzIFByb2dyYW1tIGVyaGFsdGVuLiIsIm9mZmljaWFsIjp0cnVlLCJzZW50QXQiOiIyMDI3LTAxLTE2VDE4OjAyOjAwWiIsInJlcGx5VG8iOiI3NjllMGU4Yy1lODFkLTg2MzItYTZhZi1lYTIzZGJhOTcyMTYifSwicmVjaXBpZW50cyI6WyJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNy55NG5senpzdWpiaWk1ZDR0Il19fQ.j3r2N2c7zGlLiccO2qm4AKSDUkL9QnSLXWEv_rieme2WqMPl6Dnxy_O9i_AhFfk5A94rcuYEf6ZPkPbMuYMCAg\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiNjAxZDVkYTktNDM5NC04NjdlLWE3OWQtNTk1MWVkZDJkOWI1IiwiZGlnZXN0IjoiNWM2YWI4MzM4MTdiYWMxZjE3NjVkNmNkMThjMTA2MzM1MTQwZmU1YmY0NzlmZTc5ZTQzYjZiMzJkZTQxMDhiMyIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNlQxODowMjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJkZWxpdmVyZWQiOlsibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTcueTRubHp6c3VqYmlpNWQ0dCJdfX0.awiax-qXlZTDA2-YUlSgyd3buYlKMGXBNo4Ng6Ya2rbiGpMemDB0ZMfpdpX-girspsrmbSLAfE86vuuDACcZCA\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "601d5da9-4394-867e-a79d-5951edd2d9b5",
+                            "type": "mail.send",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T18:02:00Z",
+                            "expires": "2027-02-15T18:02:00Z",
+                            "body": {
+                                "mail": {
+                                    "id": "f7a02c2b-7948-8de1-aa57-c9b332006003",
+                                    "thread": "769e0e8c-e81d-8632-a6af-ea23dba97216",
+                                    "from": {
+                                        "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.cmjadfgsetdd7qvp",
+                                        "name": "Einwanderungsamt",
+                                        "address": "einwanderungsamt@sorben.example",
+                                        "kind": "institution",
+                                        "actor": {
+                                            "name": "Milan Horn",
+                                            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.epyjwl6swbhnwakn",
+                                            "address": "milan.horn@sorben.example",
+                                            "office": "Visabeamter"
+                                        }
+                                    },
+                                    "to": [
+                                        {
+                                            "id": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                                            "name": "Clara Degen",
+                                            "address": "clara.degen@navaria.example",
+                                            "kind": "person"
+                                        }
+                                    ],
+                                    "subject": "Re: Programm des Besuchs",
+                                    "text": "Das Amt hat das Programm erhalten.",
+                                    "official": true,
+                                    "sentAt": "2027-01-16T18:02:00Z",
+                                    "replyTo": "769e0e8c-e81d-8632-a6af-ea23dba97216"
+                                },
+                                "recipients": [
+                                    "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "601d5da9-4394-867e-a79d-5951edd2d9b5",
+                            "digest": "5c6ab833817bac1f1765d6cd18c106335140fe5bf479fe79e43b6b32de4108b3",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T18:02:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "delivered": [
+                                    "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

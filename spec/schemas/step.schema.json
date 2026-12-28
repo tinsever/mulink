@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Schritt",
+  "description": "Inhalt eines JWS vom Typ mulink-step+jws. Ob data zur Vorgangsart passt, prüft die Auswertung nach 05-vorgaenge.md.",
+  "type": "object",
+  "required": ["mulink", "case", "step", "type", "version", "action", "author", "role", "party", "actor", "time", "base", "data"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "case": { "$ref": "common.schema.json#/$defs/uuid" },
+    "step": { "$ref": "common.schema.json#/$defs/uuid" },
+    "type": { "$ref": "common.schema.json#/$defs/caseType" },
+    "version": { "type": "integer", "minimum": 1 },
+    "action": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+    "author": { "$ref": "common.schema.json#/$defs/stateId", "description": "Staat, der unterschreibt" },
+    "role": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+    "party": { "$ref": "common.schema.json#/$defs/entityId", "description": "Teilnehmer, für den gehandelt wird" },
+    "actor": { "$ref": "common.schema.json#/$defs/actor" },
+    "time": { "$ref": "common.schema.json#/$defs/time" },
+    "base": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["seq", "digest"],
+          "properties": { "seq": { "type": "integer", "minimum": 1 }, "digest": { "$ref": "common.schema.json#/$defs/digest" } }
+        },
+        { "type": "null" }
+      ],
+      "description": "Stand, auf den sich der Schritt bezieht"
+    },
+    "data": { "type": "object" },
+    "pins": {
+      "type": "object",
+      "additionalProperties": { "$ref": "common.schema.json#/$defs/digest" },
+      "description": "Prüfsummen der Felder, denen der Schritt zustimmt"
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "parties": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9_]{0,40}$" },
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/member" }, "minItems": 1, "maxItems": 50 }
+    },
+    "related": { "$ref": "common.schema.json#/$defs/uuid", "description": "Anderer Vorgang, auf den sich dieser bezieht" },
+    "definition": { "$ref": "case-type.schema.json" }
+  },
+  "if": { "properties": { "action": { "const": "open" } } },
+  "then": { "required": ["title", "parties"], "properties": { "base": { "type": "null" } } },
+  "else": { "properties": { "base": { "type": "object" } } },
+  "$defs": {
+    "member": {
+      "type": "object",
+      "required": ["state", "id", "name", "kind"],
+      "properties": {
+        "state": { "$ref": "common.schema.json#/$defs/stateId" },
+        "id": { "$ref": "common.schema.json#/$defs/entityId" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "$ref": "common.schema.json#/$defs/entityAddress" },
+        "kind": { "$ref": "common.schema.json#/$defs/kind" }
+      }
+    }
+  }
+}

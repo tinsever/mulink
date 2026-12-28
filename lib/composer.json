@@ -1,0 +1,35 @@
+{
+    "name": "mulink/mulink",
+    "description": "µLink: offener, dezentraler Standard für Micronationen. PHP-Bibliothek mit Protokoll, Vorgängen und Modulen.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "brick/math": "^0.12",
+        "paragonie/sodium_compat": "^2.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "firebase/php-jwt": "^6.10 || ^7.0",
+        "opis/json-schema": "^2.3",
+        "phpstan/phpstan": "^2.0"
+    },
+    "suggest": {
+        "ext-sodium": "Schnellere Signaturen",
+        "ext-curl": "Zuverlässigere Verbindungen zu Partnern",
+        "ext-xmlreader": "Fremde Feeds einlesen"
+    },
+    "autoload": {
+        "psr-4": { "MuLink\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "MuLink\\Tests\\": "tests/" }
+    },
+    "config": {
+        "platform": { "php": "8.1.2" },
+        "sort-packages": true
+    }
+}

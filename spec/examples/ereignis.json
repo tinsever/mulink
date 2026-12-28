@@ -1,0 +1,680 @@
+{
+    "title": "Abo, Nachricht, Anerkennung, Rückzug, Börse und Nachladen",
+    "keys": "schluessel.json",
+    "exchanges": [
+        {
+            "note": "Navaria abonniert alle Nachrichten von Sorben und die Meldungen der Börse.",
+            "time": "2027-01-16T19:02:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://sorben.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImVkODU0YjQ4LWFjMjItODVhNi1hZWU4LTFmNDE4MjkyODY3NSIsInR5cGUiOiJldmVudC5zdWJzY3JpYmUiLCJmcm9tIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0byI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidGltZSI6IjIwMjctMDEtMTZUMTk6MDI6MDBaIiwiZXhwaXJlcyI6IjIwMjctMDItMTVUMTk6MDI6MDBaIiwiYm9keSI6eyJ0b3BpY3MiOlsibmV3cy4qIiwiZGlwbG9tYWN5LioiLCJleGNoYW5nZS4qIl19fQ.diWNXLTg0k6Tg7xCZfXnKmEP0wkDk9C_l9bxj9JjMde7z9CrMbBuTrzjbrCHVwgJBxCz5wmOpmbPfGL_zDYIDg\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiZWQ4NTRiNDgtYWMyMi04NWE2LWFlZTgtMWY0MTgyOTI4Njc1IiwiZGlnZXN0IjoiMGY1YTk1MTU1NjEzOGY5NTg1ZjQzMWZlYjJjNDc3NzJhMGM0MDZiMjNiZWE4ZTEwMTRkY2YwYWQ5MDI4MTFjZSIsImZyb20iOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSIsInRvIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJ0aW1lIjoiMjAyNy0wMS0xNlQxOTowMjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6eyJkZW5pZWQiOltdfX0.BrNqAKZJ57OVrTTXzug0cMMjnTTO9SBEDzCjGZfD-b9acnTsysokBr65hlcbJC7xdrBF_bnyI_em6x2Lwmv9Dg\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "ed854b48-ac22-85a6-aee8-1f4182928675",
+                            "type": "event.subscribe",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T19:02:00Z",
+                            "expires": "2027-02-15T19:02:00Z",
+                            "body": {
+                                "topics": [
+                                    "news.*",
+                                    "diplomacy.*",
+                                    "exchange.*"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "ed854b48-ac22-85a6-aee8-1f4182928675",
+                            "digest": "0f5a951556138f9585f431feb2c47772a0c406b23bea8e1014dcf0ad902811ce",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T19:02:00Z",
+                            "status": "accepted",
+                            "result": {
+                                "denied": []
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Sorben veröffentlicht eine Nachricht.",
+            "time": "2027-01-16T19:02:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjY0ODU4ZDQ4LWIyYTctODVjMC1hMTBmLTlkNThmZjhhMjU0OSIsInR5cGUiOiJldmVudC5wdWJsaXNoIiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE2VDE5OjAyOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE1VDE5OjAyOjAwWiIsImJvZHkiOnsiZXZlbnQiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWMlpXNTBLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSnBaQ0k2SWpCbFpEaGtPR00yTFdVMll6Z3RPREE0TVMxaFpXWm1MVFpoTURNNE9HTXhZemM0WXlJc0luUnZjR2xqSWpvaWJtVjNjeTVoY25ScFkyeGxJaXdpYjNKcFoybHVJam9pYlc1ZmFYcHpjRzFxZDJZM2IyNDNjalp1WjNCb2IzWjJjelptZW5WaE0yVndZbkVpTENKemIzVnlZMlVpT25zaWFXUWlPaUp0Ymw5cGVuTndiV3AzWmpkdmJqZHlObTVuY0dodmRuWnpObVo2ZFdFelpYQmljUzV6ZEdGMFpTSXNJbTVoYldVaU9pSlRiM0ppWlc0aUxDSmhaR1J5WlhOeklqb2ljM1JoWVhSQWMyOXlZbVZ1TG1WNFlXMXdiR1VpTENKcmFXNWtJam9pYzNSaGRHVWlMQ0poWTNSdmNpSTZleUp1WVcxbElqb2lRWFYwYjIxaGRHbHpZMmhsSUVKbFlYSmlaV2wwZFc1bklpd2lZWFYwYjIxaGRHVmtJanAwY25WbGZYMHNJblJwYldVaU9pSXlNREkzTFRBeExURTJWREU1T2pBeU9qQXdXaUlzSW5ScGRHeGxJam9pUW1WemRXTm9JR0YxY3lCT1lYWmhjbWxoSWl3aWMzVnRiV0Z5ZVNJNklrTnNZWEpoSUVSbFoyVnVJR3R2YlcxMElHbHRJRVpsWW5KMVlYSXVJaXdpZG1semFXSnBiR2wwZVNJNkluQjFZbXhwWXlJc0ltUmhkR0VpT250OUxDSmliMlI1SWpvaVJHRnpJRXZEdG01cFozSmxhV05vSUdKbGNtVnBkR1YwSUdWcGJtVnVJQ29xVTNSaFlYUnpZbVZ6ZFdOb0tpb2dkbTl5TGlKOS5NZTNKVzQ0UXdCcGZ6VDNaeVBibUtpQ1NNcHhqMTI0UXY4RTVudUdMUzNFSHdlQjFwS0JNOHpEaG55NjR4dUNFR1M5ZngwOHFTZUZSX0FscXZ6WWxBUSJ9fQ.kOAa6hVsJd_CWUL-2h-UPWJLVLiSrc1Wrs5WodCcpjAp9GaGAm0fk2bTOlA5g8FMGaI7CN55J5v9adex_bCoAQ\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiNjQ4NThkNDgtYjJhNy04NWMwLWExMGYtOWQ1OGZmOGEyNTQ5IiwiZGlnZXN0IjoiMGY3MWJkNjMzNTM3Y2ZhMWJlMGU2YzdjMjBiMzM4ZDczMzY3N2E5YmYzZGFiM2IxMjU3ZTFmYjdkZDBkMjlhMyIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNlQxOTowMjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6e319.1k1IrAEk84IftJZvRfQz0Ly1l45UJ-Jp2tZxS1odVvEGKR8ShQujDzhRde0sBgS4iEwsdMAh9gOo0qOiaXA4Bg\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "64858d48-b2a7-85c0-a10f-9d58ff8a2549",
+                            "type": "event.publish",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T19:02:00Z",
+                            "expires": "2027-02-15T19:02:00Z",
+                            "body": {
+                                "event": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWV2ZW50K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjBlZDhkOGM2LWU2YzgtODA4MS1hZWZmLTZhMDM4OGMxYzc4YyIsInRvcGljIjoibmV3cy5hcnRpY2xlIiwib3JpZ2luIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzb3VyY2UiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5zdGF0ZSIsIm5hbWUiOiJTb3JiZW4iLCJhZGRyZXNzIjoic3RhYXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoic3RhdGUiLCJhY3RvciI6eyJuYW1lIjoiQXV0b21hdGlzY2hlIEJlYXJiZWl0dW5nIiwiYXV0b21hdGVkIjp0cnVlfX0sInRpbWUiOiIyMDI3LTAxLTE2VDE5OjAyOjAwWiIsInRpdGxlIjoiQmVzdWNoIGF1cyBOYXZhcmlhIiwic3VtbWFyeSI6IkNsYXJhIERlZ2VuIGtvbW10IGltIEZlYnJ1YXIuIiwidmlzaWJpbGl0eSI6InB1YmxpYyIsImRhdGEiOnt9LCJib2R5IjoiRGFzIEvDtm5pZ3JlaWNoIGJlcmVpdGV0IGVpbmVuICoqU3RhYXRzYmVzdWNoKiogdm9yLiJ9.Me3JW44QwBpfzT3ZyPbmKiCSMpxj124Qv8E5nuGLS3EHweB1pKBM8zDhny64xuCEGS9fx08qSeFR_AlqvzYlAQ"
+                            }
+                        }
+                    },
+                    "message.body.event": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-event+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "0ed8d8c6-e6c8-8081-aeff-6a0388c1c78c",
+                            "topic": "news.article",
+                            "origin": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "source": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.state",
+                                "name": "Sorben",
+                                "address": "staat@sorben.example",
+                                "kind": "state",
+                                "actor": {
+                                    "name": "Automatische Bearbeitung",
+                                    "automated": true
+                                }
+                            },
+                            "time": "2027-01-16T19:02:00Z",
+                            "title": "Besuch aus Navaria",
+                            "summary": "Clara Degen kommt im Februar.",
+                            "visibility": "public",
+                            "data": {},
+                            "body": "Das Königreich bereitet einen **Staatsbesuch** vor."
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "64858d48-b2a7-85c0-a10f-9d58ff8a2549",
+                            "digest": "0f71bd633537cfa1be0e6c7c20b338d733677a9bf3dab3b1257e1fb7dd0d29a3",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T19:02:00Z",
+                            "status": "accepted",
+                            "result": {}
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Sorben erkennt Navaria an. Dieses Ereignis geht auch ohne Abo an den betroffenen Staat.",
+            "time": "2027-01-16T19:12:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjFjM2QyY2E5LWU2MTEtOGNmYS1hYWM5LTg5MzhkYTZlMzAyMSIsInR5cGUiOiJldmVudC5wdWJsaXNoIiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE2VDE5OjEyOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE1VDE5OjEyOjAwWiIsImJvZHkiOnsiZXZlbnQiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWMlpXNTBLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSnBaQ0k2SWpNellUTm1NV015TFRRd01XWXRPRFV3TkMxaE5qQmpMVFEwTlRneU1qWmhaVE5tT1NJc0luUnZjR2xqSWpvaVpHbHdiRzl0WVdONUxuSmxZMjluYm1sMGFXOXVJaXdpYjNKcFoybHVJam9pYlc1ZmFYcHpjRzFxZDJZM2IyNDNjalp1WjNCb2IzWjJjelptZW5WaE0yVndZbkVpTENKemIzVnlZMlVpT25zaWFXUWlPaUp0Ymw5cGVuTndiV3AzWmpkdmJqZHlObTVuY0dodmRuWnpObVo2ZFdFelpYQmljUzV6ZEdGMFpTSXNJbTVoYldVaU9pSlRiM0ppWlc0aUxDSmhaR1J5WlhOeklqb2ljM1JoWVhSQWMyOXlZbVZ1TG1WNFlXMXdiR1VpTENKcmFXNWtJam9pYzNSaGRHVWlMQ0poWTNSdmNpSTZleUp1WVcxbElqb2lRWFYwYjIxaGRHbHpZMmhsSUVKbFlYSmlaV2wwZFc1bklpd2lZWFYwYjIxaGRHVmtJanAwY25WbGZYMHNJblJwYldVaU9pSXlNREkzTFRBeExURTJWREU1T2pFeU9qQXdXaUlzSW5ScGRHeGxJam9pVTI5eVltVnVJR1Z5YTJWdWJuUWdUbUYyWVhKcFlTQmhiaUlzSW5OMWJXMWhjbmtpT2lJaUxDSjJhWE5wWW1sc2FYUjVJam9pY0hWaWJHbGpJaXdpWkdGMFlTSTZleUp6ZEdGMFpTSTZJbTF1WDJ0cmRtRmtaR050WTJ0MWRHZDNOWGRqY1RaNE5qUjJaRFUyTTJSc2FuRTNJaXdpYzNSaGRIVnpJam9pY21WamIyZHVhWHBsWkNKOWZRLmlLbDJYUmpZeldFYTAwYU5xQnFtTVFZVExxWWdwbGRkUWozRWpaWWJhNUIzRWxZWEFMZzVZMFdRX2hETlg5UG5QMjV1eVhvWUhjcWpBOG1Wam14MERRIn19.VyQOwEMyZKDKX8F08l03bJrva_7fdI5uX1MIFj4654dsglNdaZEKRmcDMl7DGg1E72M1CPh7x0-EYxgn0fbQCg\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiMWMzZDJjYTktZTYxMS04Y2ZhLWFhYzktODkzOGRhNmUzMDIxIiwiZGlnZXN0IjoiZDEzYWY2ZmM5MjM5MDQ2NGU0MzZlNDhkOTdhZTIzZTFiZWVlYzMwNmE0ZDg0MzYwNDk2YzEwOTU0NzllMzgwNCIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNlQxOToxMjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6e319.hk51MeBaOLwiEMlZ90Pxy6vkWK0w6HGNxkXmB-Bp7XaltZYrq0FmwkgEQYMwdb-KMk_NcIPEu0vbhZweVFMWAQ\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "1c3d2ca9-e611-8cfa-aac9-8938da6e3021",
+                            "type": "event.publish",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T19:12:00Z",
+                            "expires": "2027-02-15T19:12:00Z",
+                            "body": {
+                                "event": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWV2ZW50K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjMzYTNmMWMyLTQwMWYtODUwNC1hNjBjLTQ0NTgyMjZhZTNmOSIsInRvcGljIjoiZGlwbG9tYWN5LnJlY29nbml0aW9uIiwib3JpZ2luIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzb3VyY2UiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5zdGF0ZSIsIm5hbWUiOiJTb3JiZW4iLCJhZGRyZXNzIjoic3RhYXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoic3RhdGUiLCJhY3RvciI6eyJuYW1lIjoiQXV0b21hdGlzY2hlIEJlYXJiZWl0dW5nIiwiYXV0b21hdGVkIjp0cnVlfX0sInRpbWUiOiIyMDI3LTAxLTE2VDE5OjEyOjAwWiIsInRpdGxlIjoiU29yYmVuIGVya2VubnQgTmF2YXJpYSBhbiIsInN1bW1hcnkiOiIiLCJ2aXNpYmlsaXR5IjoicHVibGljIiwiZGF0YSI6eyJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic3RhdHVzIjoicmVjb2duaXplZCJ9fQ.iKl2XRjYzWEa00aNqBqmMQYTLqYgplddQj3EjZYba5B3ElYXALg5Y0WQ_hDNX9PnP25uyXoYHcqjA8mVjmx0DQ"
+                            }
+                        }
+                    },
+                    "message.body.event": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-event+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "33a3f1c2-401f-8504-a60c-4458226ae3f9",
+                            "topic": "diplomacy.recognition",
+                            "origin": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "source": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.state",
+                                "name": "Sorben",
+                                "address": "staat@sorben.example",
+                                "kind": "state",
+                                "actor": {
+                                    "name": "Automatische Bearbeitung",
+                                    "automated": true
+                                }
+                            },
+                            "time": "2027-01-16T19:12:00Z",
+                            "title": "Sorben erkennt Navaria an",
+                            "summary": "",
+                            "visibility": "public",
+                            "data": {
+                                "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                                "status": "recognized"
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "1c3d2ca9-e611-8cfa-aac9-8938da6e3021",
+                            "digest": "d13af6fc92390464e436e48d97ae23e1beeec306a4d84360496c1095479e3804",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T19:12:00Z",
+                            "status": "accepted",
+                            "result": {}
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Sorben zieht die Nachricht zurück. replaces nennt das frühere Ereignis.",
+            "time": "2027-01-16T19:22:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImUyOTU4YmM2LWQzZjEtODI4ZS1hMTQzLTgyZjYzYzNkOTNiZSIsInR5cGUiOiJldmVudC5wdWJsaXNoIiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE2VDE5OjIyOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE1VDE5OjIyOjAwWiIsImJvZHkiOnsiZXZlbnQiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWMlpXNTBLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSnBaQ0k2SW1KaE5qRm1OR0l6TFRrd01UWXRPRE14WkMxaFpUa3hMVE14WXpWbU9EWTBPV0l6WlNJc0luUnZjR2xqSWpvaWJtVjNjeTVoY25ScFkyeGxJaXdpYjNKcFoybHVJam9pYlc1ZmFYcHpjRzFxZDJZM2IyNDNjalp1WjNCb2IzWjJjelptZW5WaE0yVndZbkVpTENKemIzVnlZMlVpT25zaWFXUWlPaUp0Ymw5cGVuTndiV3AzWmpkdmJqZHlObTVuY0dodmRuWnpObVo2ZFdFelpYQmljUzV6ZEdGMFpTSXNJbTVoYldVaU9pSlRiM0ppWlc0aUxDSmhaR1J5WlhOeklqb2ljM1JoWVhSQWMyOXlZbVZ1TG1WNFlXMXdiR1VpTENKcmFXNWtJam9pYzNSaGRHVWlMQ0poWTNSdmNpSTZleUp1WVcxbElqb2lRWFYwYjIxaGRHbHpZMmhsSUVKbFlYSmlaV2wwZFc1bklpd2lZWFYwYjIxaGRHVmtJanAwY25WbGZYMHNJblJwYldVaU9pSXlNREkzTFRBeExURTJWREU1T2pJeU9qQXdXaUlzSW5ScGRHeGxJam9pV25WeXc3eGphMmRsZW05blpXNDZJRUpsYzNWamFDQmhkWE1nVG1GMllYSnBZU0lzSW5OMWJXMWhjbmtpT2lKRVpYSWdTR1Z5WVhWeloyVmlaWElnYUdGMElHUnBaWE5sSUU1aFkyaHlhV05vZENCNmRYTER2R05yWjJWNmIyZGxiaTRpTENKMmFYTnBZbWxzYVhSNUlqb2ljSFZpYkdsaklpd2laR0YwWVNJNmUzMHNJbkpsY0d4aFkyVnpJam9pTUdWa09HUTRZell0WlRaak9DMDRNRGd4TFdGbFptWXRObUV3TXpnNFl6RmpOemhqSW4wLmZxdUVIZncyd2FrOUlCNUJaVGRhSUQ1ZmtIZS1FSEZTdDh0Ql9uNDNSTUd6ZjlSZHQ2eWlMTlo5WE8tcmtRT0JKOEJLUWozZTlQZUZfRW9CVEFWQ0JRIn19.h9NjFRFKNiberzH4vi1ztcQlApU1S3D3G_Lin1jELcEBTVHwcGOyQyrXA8oWRqSTsBRuEOCIttbXBN4bo1pjAA\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiZTI5NThiYzYtZDNmMS04MjhlLWExNDMtODJmNjNjM2Q5M2JlIiwiZGlnZXN0IjoiMDg2MDY5MGMzNDczMDhjYjEyZjk2NmY4MjQyNWIwNmFmNTc5YTk4N2UwODUyMDNlOGE4N2ZlZDM3NWZiYTY4OSIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNlQxOToyMjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6e319.pepGSgMr3QYSn-1SjP94sL5NI61OklG-3Y0IqZX-UoXyEA8KAMqPAtuEIEfdnl1cfW4KIeFGnZ0RKDiePm2lCQ\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "e2958bc6-d3f1-828e-a143-82f63c3d93be",
+                            "type": "event.publish",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T19:22:00Z",
+                            "expires": "2027-02-15T19:22:00Z",
+                            "body": {
+                                "event": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWV2ZW50K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImJhNjFmNGIzLTkwMTYtODMxZC1hZTkxLTMxYzVmODY0OWIzZSIsInRvcGljIjoibmV3cy5hcnRpY2xlIiwib3JpZ2luIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzb3VyY2UiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5zdGF0ZSIsIm5hbWUiOiJTb3JiZW4iLCJhZGRyZXNzIjoic3RhYXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoic3RhdGUiLCJhY3RvciI6eyJuYW1lIjoiQXV0b21hdGlzY2hlIEJlYXJiZWl0dW5nIiwiYXV0b21hdGVkIjp0cnVlfX0sInRpbWUiOiIyMDI3LTAxLTE2VDE5OjIyOjAwWiIsInRpdGxlIjoiWnVyw7xja2dlem9nZW46IEJlc3VjaCBhdXMgTmF2YXJpYSIsInN1bW1hcnkiOiJEZXIgSGVyYXVzZ2ViZXIgaGF0IGRpZXNlIE5hY2hyaWNodCB6dXLDvGNrZ2V6b2dlbi4iLCJ2aXNpYmlsaXR5IjoicHVibGljIiwiZGF0YSI6e30sInJlcGxhY2VzIjoiMGVkOGQ4YzYtZTZjOC04MDgxLWFlZmYtNmEwMzg4YzFjNzhjIn0.fquEHfw2wak9IB5BZTdaID5fkHe-EHFSt8tB_n43RMGzf9Rdt6yiLNZ9XO-rkQOBJ8BKQj3e9PeF_EoBTAVCBQ"
+                            }
+                        }
+                    },
+                    "message.body.event": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-event+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "ba61f4b3-9016-831d-ae91-31c5f8649b3e",
+                            "topic": "news.article",
+                            "origin": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "source": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.state",
+                                "name": "Sorben",
+                                "address": "staat@sorben.example",
+                                "kind": "state",
+                                "actor": {
+                                    "name": "Automatische Bearbeitung",
+                                    "automated": true
+                                }
+                            },
+                            "time": "2027-01-16T19:22:00Z",
+                            "title": "Zurückgezogen: Besuch aus Navaria",
+                            "summary": "Der Herausgeber hat diese Nachricht zurückgezogen.",
+                            "visibility": "public",
+                            "data": {},
+                            "replaces": "0ed8d8c6-e6c8-8081-aeff-6a0388c1c78c"
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "e2958bc6-d3f1-828e-a143-82f63c3d93be",
+                            "digest": "0860690c347308cb12f966f82425b06af579a987e085203e8a87fed375fba689",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T19:22:00Z",
+                            "status": "accepted",
+                            "result": {}
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Die Börse meldet eine Emission. Sichtbar ist sie nur für Partner.",
+            "time": "2027-01-16T19:32:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImVmMTliM2Y0LTc5OTUtOGM5YS1hYmVlLTRlYTY2OWJhOGFiNCIsInR5cGUiOiJldmVudC5wdWJsaXNoIiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE2VDE5OjMyOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE1VDE5OjMyOjAwWiIsImJvZHkiOnsiZXZlbnQiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWMlpXNTBLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSnBaQ0k2SW1Jd04yVmlPV05rTFRBM05XWXRPRGRpTWkxaE5qWTFMVEU1TjJObU56TmpPVGN5TXlJc0luUnZjR2xqSWpvaVpYaGphR0Z1WjJVdWJHbHpkR2x1WnlJc0ltOXlhV2RwYmlJNkltMXVYMmw2YzNCdGFuZG1OMjl1TjNJMmJtZHdhRzkyZG5NMlpucDFZVE5sY0dKeElpd2ljMjkxY21ObElqcDdJbWxrSWpvaWJXNWZhWHB6Y0cxcWQyWTNiMjQzY2padVozQm9iM1oyY3pabWVuVmhNMlZ3WW5FdWFtaHdjR3B6YlRSb1ltUXpiMmR4TWlJc0ltNWhiV1VpT2lKQ3c3WnljMlVnVG1WMWMzUmhaSFFpTENKaFpHUnlaWE56SWpvaVltOWxjbk5sUUhOdmNtSmxiaTVsZUdGdGNHeGxJaXdpYTJsdVpDSTZJbWx1YzNScGRIVjBhVzl1SWl3aVlXTjBiM0lpT25zaWJtRnRaU0k2SWtGMWRHOXRZWFJwYzJOb1pTQkNaV0Z5WW1WcGRIVnVaeUlzSW1GMWRHOXRZWFJsWkNJNmRISjFaWDE5TENKMGFXMWxJam9pTWpBeU55MHdNUzB4TmxReE9Ub3pNam93TUZvaUxDSjBhWFJzWlNJNklrNWxkV1VnUlcxcGMzTnBiMjQ2SUVKeVlYVmxjbVZwSUU1bGRYTjBZV1IwSWl3aWMzVnRiV0Z5ZVNJNklqVXdNQ0JUZE1POFkyc2dlblVnT1N3MU1DQlRUMHN1SWl3aWRtbHphV0pwYkdsMGVTSTZJbkJoY25SdVpYSnpJaXdpWkdGMFlTSTZleUpsZG1WdWRDSTZJbWx6YzNWbElpd2lhWE56ZFdVaU9pSmhPVEU1WlRSbU1TMDJaVGhpTFRoalkyWXRZVEJoTmkwd01Ea3pPVGhrTWpsbU5qY2lMQ0p3Y21salpTSTZleUpoYlc5MWJuUWlPaUk1TGpVd0lpd2lZM1Z5Y21WdVkza2lPaUpUVDBzaUxDSnBjM04xWlhJaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTSjlMQ0p4ZFdGdWRHbDBlU0k2TlRBd0xDSmpiRzl6WlhOQmRDSTZJakl3TWpjdE1ERXRNekZVTVRJNk1EQTZNREJhSWl3aWMyVmpkWEpwZEhraU9pSm1NVEU0WkdFek55MWlPR1kyTFRnNE1XWXRZV1k0WXkwM09EazVPR1JoWW1SbU9ERWlMQ0p6ZVcxaWIyd2lPaUpDVWtGVklpd2libUZ0WlNJNklrSnlZWFZsY21WcElFNWxkWE4wWVdSMElpd2lhMmx1WkNJNkluTm9ZWEpsSWl3aVkzVnljbVZ1WTNraU9uc2lZMjlrWlNJNklsTlBTeUlzSW1semMzVmxjaUk2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4SW4xOWZRLklkQlFyWThOX2M0ZFhHUVM3VE1rOWpmSWpPTm1rUFdVUTdOWnBMNjVlU3gxdUdYenppZWlNY3Q0dTllVHdrVlN5UjJPMmFydVM2dWxQZl9temQ5ZURnIn19.V-jTP8sTNNwo3H2kOsr00jCReXjdNYEwvohmr6QaRECv98ahg40ii_lj62FEPREBijFnRxk09GgpkiMO9v58Cg\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiZWYxOWIzZjQtNzk5NS04YzlhLWFiZWUtNGVhNjY5YmE4YWI0IiwiZGlnZXN0IjoiNmU3ZjY4NzQ2OWE2YWI2NWNjOTllM2ViZjIxYWQ3Yjk5YzI1ODJiOTFmOWMwZDBiNTM5NTM5MmZmMGQ0MTgzMyIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xNlQxOTozMjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6e319.vHWmCU_019gkKzFj1L8qqTbMitjZTDCIKcd14_sdjKJy1bwMoTIjgiNNdqf_3zoGpT8SUOH1wWDq-iy-WO_TDA\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "ef19b3f4-7995-8c9a-abee-4ea669ba8ab4",
+                            "type": "event.publish",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-16T19:32:00Z",
+                            "expires": "2027-02-15T19:32:00Z",
+                            "body": {
+                                "event": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWV2ZW50K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImIwN2ViOWNkLTA3NWYtODdiMi1hNjY1LTE5N2NmNzNjOTcyMyIsInRvcGljIjoiZXhjaGFuZ2UubGlzdGluZyIsIm9yaWdpbiI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwic291cmNlIjp7ImlkIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEuamhwcGpzbTRoYmQzb2dxMiIsIm5hbWUiOiJCw7Zyc2UgTmV1c3RhZHQiLCJhZGRyZXNzIjoiYm9lcnNlQHNvcmJlbi5leGFtcGxlIiwia2luZCI6Imluc3RpdHV0aW9uIiwiYWN0b3IiOnsibmFtZSI6IkF1dG9tYXRpc2NoZSBCZWFyYmVpdHVuZyIsImF1dG9tYXRlZCI6dHJ1ZX19LCJ0aW1lIjoiMjAyNy0wMS0xNlQxOTozMjowMFoiLCJ0aXRsZSI6Ik5ldWUgRW1pc3Npb246IEJyYXVlcmVpIE5ldXN0YWR0Iiwic3VtbWFyeSI6IjUwMCBTdMO8Y2sgenUgOSw1MCBTT0suIiwidmlzaWJpbGl0eSI6InBhcnRuZXJzIiwiZGF0YSI6eyJldmVudCI6Imlzc3VlIiwiaXNzdWUiOiJhOTE5ZTRmMS02ZThiLThjY2YtYTBhNi0wMDkzOThkMjlmNjciLCJwcmljZSI6eyJhbW91bnQiOiI5LjUwIiwiY3VycmVuY3kiOiJTT0siLCJpc3N1ZXIiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSJ9LCJxdWFudGl0eSI6NTAwLCJjbG9zZXNBdCI6IjIwMjctMDEtMzFUMTI6MDA6MDBaIiwic2VjdXJpdHkiOiJmMTE4ZGEzNy1iOGY2LTg4MWYtYWY4Yy03ODk5OGRhYmRmODEiLCJzeW1ib2wiOiJCUkFVIiwibmFtZSI6IkJyYXVlcmVpIE5ldXN0YWR0Iiwia2luZCI6InNoYXJlIiwiY3VycmVuY3kiOnsiY29kZSI6IlNPSyIsImlzc3VlciI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIn19fQ.IdBQrY8N_c4dXGQS7TMk9jfIjONmkPWUQ7NZpL65eSx1uGXzzieiMct4u9eTwkVSyR2O2aruS6ulPf_mzd9eDg"
+                            }
+                        }
+                    },
+                    "message.body.event": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-event+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "b07eb9cd-075f-87b2-a665-197cf73c9723",
+                            "topic": "exchange.listing",
+                            "origin": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "source": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.jhppjsm4hbd3ogq2",
+                                "name": "Börse Neustadt",
+                                "address": "boerse@sorben.example",
+                                "kind": "institution",
+                                "actor": {
+                                    "name": "Automatische Bearbeitung",
+                                    "automated": true
+                                }
+                            },
+                            "time": "2027-01-16T19:32:00Z",
+                            "title": "Neue Emission: Brauerei Neustadt",
+                            "summary": "500 Stück zu 9,50 SOK.",
+                            "visibility": "partners",
+                            "data": {
+                                "event": "issue",
+                                "issue": "a919e4f1-6e8b-8ccf-a0a6-009398d29f67",
+                                "price": {
+                                    "amount": "9.50",
+                                    "currency": "SOK",
+                                    "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq"
+                                },
+                                "quantity": 500,
+                                "closesAt": "2027-01-31T12:00:00Z",
+                                "security": "f118da37-b8f6-881f-af8c-78998dabdf81",
+                                "symbol": "BRAU",
+                                "name": "Brauerei Neustadt",
+                                "kind": "share",
+                                "currency": {
+                                    "code": "SOK",
+                                    "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq"
+                                }
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "ef19b3f4-7995-8c9a-abee-4ea669ba8ab4",
+                            "digest": "6e7f687469a6ab65cc99e3ebf21ad7b99c2582b91f9c0d0b5395392ff0d41833",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-16T19:32:00Z",
+                            "status": "accepted",
+                            "result": {}
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Nach Mitternacht veröffentlicht die Börse die Kursliste des vergangenen Handelstags. Die Anleihe wurde noch nie gehandelt, deshalb fehlen dort Kurs und Umsatz.",
+            "time": "2027-01-17T00:32:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/inbox",
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": "{\"message\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLW1lc3NhZ2UrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJpZCI6Ijg4Njc1NjRlLWE2NTYtOGMwZi1hNGJhLTU3MmEzOTA1YTE1MSIsInR5cGUiOiJldmVudC5wdWJsaXNoIiwiZnJvbSI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxIiwidG8iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRpbWUiOiIyMDI3LTAxLTE3VDAwOjMyOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAyLTE2VDAwOjMyOjAwWiIsImJvZHkiOnsiZXZlbnQiOiJleUpoYkdjaU9pSkZaRVJUUVNJc0ltdHBaQ0k2SW0xdVgybDZjM0J0YW5kbU4yOXVOM0kyYm1kd2FHOTJkbk0yWm5wMVlUTmxjR0p4STJzeElpd2lkSGx3SWpvaWJYVnNhVzVyTFdWMlpXNTBLMnAzY3lKOS5leUp0ZFd4cGJtc2lPaUl4TGpBaUxDSnBaQ0k2SWprelpqUXpaVEkwTFdJMllqTXRPRGs0WmkxaFltSTNMVEZoTm1ReU9USm1ZVE5rWmlJc0luUnZjR2xqSWpvaVpYaGphR0Z1WjJVdWNISnBZMlZ6SWl3aWIzSnBaMmx1SWpvaWJXNWZhWHB6Y0cxcWQyWTNiMjQzY2padVozQm9iM1oyY3pabWVuVmhNMlZ3WW5FaUxDSnpiM1Z5WTJVaU9uc2lhV1FpT2lKdGJsOXBlbk53YldwM1pqZHZiamR5Tm01bmNHaHZkblp6Tm1aNmRXRXpaWEJpY1M1cWFIQndhbk50TkdoaVpETnZaM0V5SWl3aWJtRnRaU0k2SWtMRHRuSnpaU0JPWlhWemRHRmtkQ0lzSW1Ga1pISmxjM01pT2lKaWIyVnljMlZBYzI5eVltVnVMbVY0WVcxd2JHVWlMQ0pyYVc1a0lqb2lhVzV6ZEdsMGRYUnBiMjRpTENKaFkzUnZjaUk2ZXlKdVlXMWxJam9pUVhWMGIyMWhkR2x6WTJobElFSmxZWEppWldsMGRXNW5JaXdpWVhWMGIyMWhkR1ZrSWpwMGNuVmxmWDBzSW5ScGJXVWlPaUl5TURJM0xUQXhMVEUzVkRBd09qTXlPakF3V2lJc0luUnBkR3hsSWpvaVUyTm9iSFZ6YzJ0MWNuTmxJSFp2YlNBeE5pNHdNUzR5TURJM0lpd2ljM1Z0YldGeWVTSTZJaUlzSW5acGMybGlhV3hwZEhraU9pSndZWEowYm1WeWN5SXNJbVJoZEdFaU9uc2laR0Y1SWpvaU1qQXlOeTB3TVMweE5pSXNJbVY0WTJoaGJtZGxJanA3SW1sa0lqb2liVzVmYVhwemNHMXFkMlkzYjI0M2NqWnVaM0JvYjNaMmN6Wm1lblZoTTJWd1luRXVhbWh3Y0dwemJUUm9ZbVF6YjJkeE1pSXNJbTVoYldVaU9pSkN3N1p5YzJVZ1RtVjFjM1JoWkhRaUxDSmhaR1J5WlhOeklqb2lZbTlsY25ObFFITnZjbUpsYmk1bGVHRnRjR3hsSWl3aWEybHVaQ0k2SW1sdWMzUnBkSFYwYVc5dUluMHNJbU4xY25KbGJtTjVJanA3SW1OdlpHVWlPaUpUVDBzaUxDSnBjM04xWlhJaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTSjlMQ0p6WldOMWNtbDBhV1Z6SWpwYmV5SnBaQ0k2SW1ZeE1UaGtZVE0zTFdJNFpqWXRPRGd4WmkxaFpqaGpMVGM0T1RrNFpHRmlaR1k0TVNJc0luTjViV0p2YkNJNklrSlNRVlVpTENKdVlXMWxJam9pUW5KaGRXVnlaV2tnVG1WMWMzUmhaSFFpTENKcmFXNWtJam9pYzJoaGNtVWlMQ0pwYzNOMVpYSWlPbnNpYVdRaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTNDJaMk15TWpJMllYQnBibVowYTNJM0lpd2libUZ0WlNJNklrSnlZWFZsY21WcElFNWxkWE4wWVdSMElpd2lZV1JrY21WemN5STZJbUp5WVhWbGNtVnBRSE52Y21KbGJpNWxlR0Z0Y0d4bElpd2lhMmx1WkNJNkltTnZiWEJoYm5raWZTd2ljM1JoZEhWeklqb2liR2x6ZEdWa0lpd2ljSEpwWTJVaU9uc2lZVzF2ZFc1MElqb2lPUzR3TUNJc0ltTjFjbkpsYm1ONUlqb2lVMDlMSWl3aWFYTnpkV1Z5SWpvaWJXNWZhWHB6Y0cxcWQyWTNiMjQzY2padVozQm9iM1oyY3pabWVuVmhNMlZ3WW5FaWZTd2ljSEpwWTJWRVlYa2lPaUl5TURJM0xUQXhMVEUySWl3aVkyaGhibWRsSWpvaUxURXdJaXdpZG05c2RXMWxJam94TWl3aWFYTnpkV1ZRY21salpTSTZleUpoYlc5MWJuUWlPaUk1TGpVd0lpd2lZM1Z5Y21WdVkza2lPaUpUVDBzaUxDSnBjM04xWlhJaU9pSnRibDlwZW5Od2JXcDNaamR2YmpkeU5tNW5jR2h2ZG5aek5tWjZkV0V6WlhCaWNTSjlmU3g3SW1sa0lqb2lZelppWTJaak1EVXRZV1JpWlMwNFpXVTVMV0V5WVdNdE4yWmlaV00wWVdNM016ZzRJaXdpYzNsdFltOXNJam9pVTA5U01qa2lMQ0p1WVcxbElqb2lVM1JoWVhSellXNXNaV2xvWlNBeU1ESTVJaXdpYTJsdVpDSTZJbUp2Ym1RaUxDSnBjM04xWlhJaU9uc2lhV1FpT2lKdGJsOXBlbk53YldwM1pqZHZiamR5Tm01bmNHaHZkblp6Tm1aNmRXRXpaWEJpY1M1emRHRjBaU0lzSW01aGJXVWlPaUpUYjNKaVpXNGlMQ0poWkdSeVpYTnpJam9pYzNSaFlYUkFjMjl5WW1WdUxtVjRZVzF3YkdVaUxDSnJhVzVrSWpvaWMzUmhkR1VpZlN3aWMzUmhkSFZ6SWpvaWJHbHpkR1ZrSW4xZGZYMC5EUkN3bXBFV2RNYmdXR0EtdXRLNC1Lb21ISEI1d2p4eTBRelZ1bjZXZ0JNLXQ0OUQxRkZtTHRobmZaYmZKUDdOQ1FHVjdhbHNfNmJHMUx4bkUyU2dEUSJ9fQ.J4eMrT4IX8zSk_K17IaO0k52YOsSiIDXcxJFCQ-UnM09ilU6W0PJMl2gSP8ivVTsAw_33Gt1vkJVp-OkXQAGBg\"}"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"receipt\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoibXVsaW5rLXJlY2VpcHQrandzIn0.eyJtdWxpbmsiOiIxLjAiLCJtZXNzYWdlIjoiODg2NzU2NGUtYTY1Ni04YzBmLWE0YmEtNTcyYTM5MDVhMTUxIiwiZGlnZXN0IjoiOGQ3ZTViYzNkZGE4NjU3NTRhNDFkMTU2NWMyNDY4Y2NlZTAwZjYxYjVmMDk2YzdjZmQzNmFiMmI4Mzc2NTNmZiIsImZyb20iOiJtbl9ra3ZhZGRjbWNrdXRndzV3Y3E2eDY0dmQ1NjNkbGpxNyIsInRvIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJ0aW1lIjoiMjAyNy0wMS0xN1QwMDozMjowMFoiLCJzdGF0dXMiOiJhY2NlcHRlZCIsInJlc3VsdCI6e319.UYNC3nAS3hkw67VstEzM4UauxvgYMQ3wUpidM0CX6sudXbAgW0M8xnDFMmauA_ETbkww9BupKA2nvrLjuPWWDA\"}"
+            },
+            "decoded": {
+                "request": {
+                    "message": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-message+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "8867564e-a656-8c0f-a4ba-572a3905a151",
+                            "type": "event.publish",
+                            "from": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "to": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "time": "2027-01-17T00:32:00Z",
+                            "expires": "2027-02-16T00:32:00Z",
+                            "body": {
+                                "event": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWV2ZW50K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjkzZjQzZTI0LWI2YjMtODk4Zi1hYmI3LTFhNmQyOTJmYTNkZiIsInRvcGljIjoiZXhjaGFuZ2UucHJpY2VzIiwib3JpZ2luIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzb3VyY2UiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5qaHBwanNtNGhiZDNvZ3EyIiwibmFtZSI6IkLDtnJzZSBOZXVzdGFkdCIsImFkZHJlc3MiOiJib2Vyc2VAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoiaW5zdGl0dXRpb24iLCJhY3RvciI6eyJuYW1lIjoiQXV0b21hdGlzY2hlIEJlYXJiZWl0dW5nIiwiYXV0b21hdGVkIjp0cnVlfX0sInRpbWUiOiIyMDI3LTAxLTE3VDAwOjMyOjAwWiIsInRpdGxlIjoiU2NobHVzc2t1cnNlIHZvbSAxNi4wMS4yMDI3Iiwic3VtbWFyeSI6IiIsInZpc2liaWxpdHkiOiJwYXJ0bmVycyIsImRhdGEiOnsiZGF5IjoiMjAyNy0wMS0xNiIsImV4Y2hhbmdlIjp7ImlkIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEuamhwcGpzbTRoYmQzb2dxMiIsIm5hbWUiOiJCw7Zyc2UgTmV1c3RhZHQiLCJhZGRyZXNzIjoiYm9lcnNlQHNvcmJlbi5leGFtcGxlIiwia2luZCI6Imluc3RpdHV0aW9uIn0sImN1cnJlbmN5Ijp7ImNvZGUiOiJTT0siLCJpc3N1ZXIiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSJ9LCJzZWN1cml0aWVzIjpbeyJpZCI6ImYxMThkYTM3LWI4ZjYtODgxZi1hZjhjLTc4OTk4ZGFiZGY4MSIsInN5bWJvbCI6IkJSQVUiLCJuYW1lIjoiQnJhdWVyZWkgTmV1c3RhZHQiLCJraW5kIjoic2hhcmUiLCJpc3N1ZXIiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS42Z2MyMjI2YXBpbmZ0a3I3IiwibmFtZSI6IkJyYXVlcmVpIE5ldXN0YWR0IiwiYWRkcmVzcyI6ImJyYXVlcmVpQHNvcmJlbi5leGFtcGxlIiwia2luZCI6ImNvbXBhbnkifSwic3RhdHVzIjoibGlzdGVkIiwicHJpY2UiOnsiYW1vdW50IjoiOS4wMCIsImN1cnJlbmN5IjoiU09LIiwiaXNzdWVyIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEifSwicHJpY2VEYXkiOiIyMDI3LTAxLTE2IiwiY2hhbmdlIjoiLTEwIiwidm9sdW1lIjoxMiwiaXNzdWVQcmljZSI6eyJhbW91bnQiOiI5LjUwIiwiY3VycmVuY3kiOiJTT0siLCJpc3N1ZXIiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicSJ9fSx7ImlkIjoiYzZiY2ZjMDUtYWRiZS04ZWU5LWEyYWMtN2ZiZWM0YWM3Mzg4Iiwic3ltYm9sIjoiU09SMjkiLCJuYW1lIjoiU3RhYXRzYW5sZWloZSAyMDI5Iiwia2luZCI6ImJvbmQiLCJpc3N1ZXIiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5zdGF0ZSIsIm5hbWUiOiJTb3JiZW4iLCJhZGRyZXNzIjoic3RhYXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoic3RhdGUifSwic3RhdHVzIjoibGlzdGVkIn1dfX0.DRCwmpEWdMbgWGA-utK4-KomHHB5wjxy0QzVun6WgBM-t49D1FFmLthnfZbfJP7NCQGV7als_6bG1LxnE2SgDQ"
+                            }
+                        }
+                    },
+                    "message.body.event": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-event+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "93f43e24-b6b3-898f-abb7-1a6d292fa3df",
+                            "topic": "exchange.prices",
+                            "origin": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "source": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.jhppjsm4hbd3ogq2",
+                                "name": "Börse Neustadt",
+                                "address": "boerse@sorben.example",
+                                "kind": "institution",
+                                "actor": {
+                                    "name": "Automatische Bearbeitung",
+                                    "automated": true
+                                }
+                            },
+                            "time": "2027-01-17T00:32:00Z",
+                            "title": "Schlusskurse vom 16.01.2027",
+                            "summary": "",
+                            "visibility": "partners",
+                            "data": {
+                                "day": "2027-01-16",
+                                "exchange": {
+                                    "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.jhppjsm4hbd3ogq2",
+                                    "name": "Börse Neustadt",
+                                    "address": "boerse@sorben.example",
+                                    "kind": "institution"
+                                },
+                                "currency": {
+                                    "code": "SOK",
+                                    "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq"
+                                },
+                                "securities": [
+                                    {
+                                        "id": "f118da37-b8f6-881f-af8c-78998dabdf81",
+                                        "symbol": "BRAU",
+                                        "name": "Brauerei Neustadt",
+                                        "kind": "share",
+                                        "issuer": {
+                                            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.6gc2226apinftkr7",
+                                            "name": "Brauerei Neustadt",
+                                            "address": "brauerei@sorben.example",
+                                            "kind": "company"
+                                        },
+                                        "status": "listed",
+                                        "price": {
+                                            "amount": "9.00",
+                                            "currency": "SOK",
+                                            "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq"
+                                        },
+                                        "priceDay": "2027-01-16",
+                                        "change": "-10",
+                                        "volume": 12,
+                                        "issuePrice": {
+                                            "amount": "9.50",
+                                            "currency": "SOK",
+                                            "issuer": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq"
+                                        }
+                                    },
+                                    {
+                                        "id": "c6bcfc05-adbe-8ee9-a2ac-7fbec4ac7388",
+                                        "symbol": "SOR29",
+                                        "name": "Staatsanleihe 2029",
+                                        "kind": "bond",
+                                        "issuer": {
+                                            "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.state",
+                                            "name": "Sorben",
+                                            "address": "staat@sorben.example",
+                                            "kind": "state"
+                                        },
+                                        "status": "listed"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                "response": {
+                    "receipt": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "mulink-receipt+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "message": "8867564e-a656-8c0f-a4ba-572a3905a151",
+                            "digest": "8d7e5bc3dda865754a41d1565c2468ccee00f61b5f096c7cfd36ab2b837653ff",
+                            "from": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "to": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "time": "2027-01-17T00:32:00Z",
+                            "status": "accepted",
+                            "result": {}
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Jeder kann öffentliche Ereignisse nachladen. Das zurückgezogene fehlt, ebenso die beiden Meldungen der Börse nur für Partner.",
+            "time": "2027-01-17T00:32:00Z",
+            "request": {
+                "method": "GET",
+                "url": "https://sorben.example/mulink/events?topic=%2A&limit=10"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"events\":[\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWV2ZW50K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJpZCI6ImJhNjFmNGIzLTkwMTYtODMxZC1hZTkxLTMxYzVmODY0OWIzZSIsInRvcGljIjoibmV3cy5hcnRpY2xlIiwib3JpZ2luIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzb3VyY2UiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5zdGF0ZSIsIm5hbWUiOiJTb3JiZW4iLCJhZGRyZXNzIjoic3RhYXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoic3RhdGUiLCJhY3RvciI6eyJuYW1lIjoiQXV0b21hdGlzY2hlIEJlYXJiZWl0dW5nIiwiYXV0b21hdGVkIjp0cnVlfX0sInRpbWUiOiIyMDI3LTAxLTE2VDE5OjIyOjAwWiIsInRpdGxlIjoiWnVyw7xja2dlem9nZW46IEJlc3VjaCBhdXMgTmF2YXJpYSIsInN1bW1hcnkiOiJEZXIgSGVyYXVzZ2ViZXIgaGF0IGRpZXNlIE5hY2hyaWNodCB6dXLDvGNrZ2V6b2dlbi4iLCJ2aXNpYmlsaXR5IjoicHVibGljIiwiZGF0YSI6e30sInJlcGxhY2VzIjoiMGVkOGQ4YzYtZTZjOC04MDgxLWFlZmYtNmEwMzg4YzFjNzhjIn0.fquEHfw2wak9IB5BZTdaID5fkHe-EHFSt8tB_n43RMGzf9Rdt6yiLNZ9XO-rkQOBJ8BKQj3e9PeF_EoBTAVCBQ\",\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2l6c3BtandmN29uN3I2bmdwaG92dnM2Znp1YTNlcGJxI2sxIiwidHlwIjoibXVsaW5rLWV2ZW50K2p3cyJ9.eyJtdWxpbmsiOiIxLjAiLCJpZCI6IjMzYTNmMWMyLTQwMWYtODUwNC1hNjBjLTQ0NTgyMjZhZTNmOSIsInRvcGljIjoiZGlwbG9tYWN5LnJlY29nbml0aW9uIiwib3JpZ2luIjoibW5faXpzcG1qd2Y3b243cjZuZ3Bob3Z2czZmenVhM2VwYnEiLCJzb3VyY2UiOnsiaWQiOiJtbl9penNwbWp3ZjdvbjdyNm5ncGhvdnZzNmZ6dWEzZXBicS5zdGF0ZSIsIm5hbWUiOiJTb3JiZW4iLCJhZGRyZXNzIjoic3RhYXRAc29yYmVuLmV4YW1wbGUiLCJraW5kIjoic3RhdGUiLCJhY3RvciI6eyJuYW1lIjoiQXV0b21hdGlzY2hlIEJlYXJiZWl0dW5nIiwiYXV0b21hdGVkIjp0cnVlfX0sInRpbWUiOiIyMDI3LTAxLTE2VDE5OjEyOjAwWiIsInRpdGxlIjoiU29yYmVuIGVya2VubnQgTmF2YXJpYSBhbiIsInN1bW1hcnkiOiIiLCJ2aXNpYmlsaXR5IjoicHVibGljIiwiZGF0YSI6eyJzdGF0ZSI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Iiwic3RhdHVzIjoicmVjb2duaXplZCJ9fQ.iKl2XRjYzWEa00aNqBqmMQYTLqYgplddQj3EjZYba5B3ElYXALg5Y0WQ_hDNX9PnP25uyXoYHcqjA8mVjmx0DQ\"],\"next\":\"2\"}"
+            },
+            "decoded": {
+                "response": {
+                    "events.0": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-event+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "ba61f4b3-9016-831d-ae91-31c5f8649b3e",
+                            "topic": "news.article",
+                            "origin": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "source": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.state",
+                                "name": "Sorben",
+                                "address": "staat@sorben.example",
+                                "kind": "state",
+                                "actor": {
+                                    "name": "Automatische Bearbeitung",
+                                    "automated": true
+                                }
+                            },
+                            "time": "2027-01-16T19:22:00Z",
+                            "title": "Zurückgezogen: Besuch aus Navaria",
+                            "summary": "Der Herausgeber hat diese Nachricht zurückgezogen.",
+                            "visibility": "public",
+                            "data": {},
+                            "replaces": "0ed8d8c6-e6c8-8081-aeff-6a0388c1c78c"
+                        }
+                    },
+                    "events.1": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq#k1",
+                            "typ": "mulink-event+jws"
+                        },
+                        "payload": {
+                            "mulink": "1.0",
+                            "id": "33a3f1c2-401f-8504-a60c-4458226ae3f9",
+                            "topic": "diplomacy.recognition",
+                            "origin": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq",
+                            "source": {
+                                "id": "mn_izspmjwf7on7r6ngphovvs6fzua3epbq.state",
+                                "name": "Sorben",
+                                "address": "staat@sorben.example",
+                                "kind": "state",
+                                "actor": {
+                                    "name": "Automatische Bearbeitung",
+                                    "automated": true
+                                }
+                            },
+                            "time": "2027-01-16T19:12:00Z",
+                            "title": "Sorben erkennt Navaria an",
+                            "summary": "",
+                            "visibility": "public",
+                            "data": {
+                                "state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                                "status": "recognized"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

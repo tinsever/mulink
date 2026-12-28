@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/6.0/cronjob.xsd">
+	<import>
+		<cronjob name="com.tinsever.wcf.mulink.run">
+			<classname>wcf\system\cronjob\MulinkCronjob</classname>
+			<description>Delivers messages to other states and handles deadlines</description>
+			<description language="de">Stellt Nachrichten an andere Staaten zu und bearbeitet Fristen</description>
+			<expression>* * * * *</expression>
+			<canbeedited>1</canbeedited>
+			<canbedisabled>1</canbedisabled>
+		</cronjob>
+	</import>
+</data>

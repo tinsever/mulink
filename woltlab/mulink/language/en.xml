@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/6.0/language.xsd" languagecode="en" languagename="English" countrycode="gb">
+	<import>
+		<category name="wcf.acp.group">
+			<item name="wcf.acp.group.option.admin.mulink.canManage"><![CDATA[Can operate µLink]]></item>
+			<item name="wcf.acp.group.option.admin.mulink.canManage.description"><![CDATA[May set up states and manage partners, modules, keys and backups.]]></item>
+			<item name="wcf.acp.group.option.category.admin.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.group.option.category.mod.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.group.option.category.user.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.group.option.mod.mulink.canManageState"><![CDATA[Is a game master]]></item>
+			<item name="wcf.acp.group.option.mod.mulink.canManageState.description"><![CDATA[May manage agencies, offices, services and registers of all states in this forum and may intervene with characters.]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canCreateFigure"><![CDATA[Can create characters]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canCreateFigure.description"><![CDATA[With a character, members write mail, file applications and hold offices.]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canUse"><![CDATA[Can view the pages of the state]]></item>
+			<item name="wcf.acp.group.option.user.mulink.canUse.description"><![CDATA[Guests only see public content such as news and registers.]]></item>
+			<item name="wcf.acp.group.option.user.mulink.maxFigures"><![CDATA[Maximum number of characters]]></item>
+			<item name="wcf.acp.group.option.user.mulink.maxFigures.description"><![CDATA[Archived characters do not count. -1 means unlimited.]]></item>
+		</category>
+		<category name="wcf.acp.menu">
+			<item name="wcf.acp.menu.link.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.menu.link.mulink.overview"><![CDATA[Overview]]></item>
+			<item name="wcf.acp.menu.link.mulink.selfTest"><![CDATA[Self-Test]]></item>
+		</category>
+		<category name="wcf.acp.mulink">
+			<item name="wcf.acp.mulink.backgroundQuiet"><![CDATA[{if $lastRun}The last background run was {time time=$lastRun}.{else}The background run has never been active.{/if} Without it, messages to other states are not delivered. The <a href="{link controller='MulinkSelfTest'}{/link}">self-test</a> shows what you can do.]]></item>
+			<item name="wcf.acp.mulink.cli.canceled"><![CDATA[Canceled. Nothing has been changed.]]></item>
+			<item name="wcf.acp.mulink.cli.checked"><![CDATA[The file is complete. It dates from {$time} and has {#$count} rows.]]></item>
+			<item name="wcf.acp.mulink.cli.saved"><![CDATA[The backup has been written.]]></item>
+			<item name="wcf.acp.mulink.cli.sure"><![CDATA[All current µLink data will be replaced. Type “yes” to continue]]></item>
+			<item name="wcf.acp.mulink.cli.usage"><![CDATA[Usage: mulink sichern FILE to create a backup or mulink einspielen FILE to restore one]]></item>
+			<item name="wcf.acp.mulink.done.moved"><![CDATA[The move is confirmed. Your partners will receive the new address.]]></item>
+			<item name="wcf.acp.mulink.done.new"><![CDATA[Your state has been created. Download the recovery file now.]]></item>
+			<item name="wcf.acp.mulink.done.restored"><![CDATA[Your state is back. Open cases are now being synchronized with your partners.]]></item>
+			<item name="wcf.acp.mulink.empty"><![CDATA[No state has been set up yet]]></item>
+			<item name="wcf.acp.mulink.empty.text"><![CDATA[<p>The setup takes about five minutes:</p><ol><li>You name your state and choose modules.</li><li>You download the recovery file and store it safely.</li><li>The self-test checks whether other states can reach you.</li></ol><p>Your state will then be available at the address <kbd>{$newAddress}</kbd>.</p><p>Have you used µLink somewhere else before? Then restore your backup.</p>]]></item>
+			<item name="wcf.acp.mulink.error"><![CDATA[{$message}]]></item>
+			<item name="wcf.acp.mulink.file"><![CDATA[File .well-known/mulink.json]]></item>
+			<item name="wcf.acp.mulink.file.apache"><![CDATA[Rule for Apache]]></item>
+			<item name="wcf.acp.mulink.file.apache.description"><![CDATA[For the file .htaccess in the main directory of the domain. Only required if the file cannot be retrieved.]]></item>
+			<item name="wcf.acp.mulink.file.content"><![CDATA[Content of the File]]></item>
+			<item name="wcf.acp.mulink.file.content.description"><![CDATA[The content changes with your profile and your keys. One of the two rules below is the better permanent solution.]]></item>
+			<item name="wcf.acp.mulink.file.description"><![CDATA[{if $fileCurrent}The file is located at {$filePath} and is kept up to date automatically.{else}The file belongs to {$filePath}. µLink keeps it up to date as soon as the directory is writable.{/if}{if $inSubfolder} Your forum is located in the subdirectory {$forumPath}. Other states first look in the main directory of the domain and then there.{/if}]]></item>
+			<item name="wcf.acp.mulink.file.nginx"><![CDATA[Rule for nginx]]></item>
+			<item name="wcf.acp.mulink.file.nginx.description"><![CDATA[For the server block of the domain. Only required if the file cannot be retrieved.]]></item>
+			<item name="wcf.acp.mulink.moduleError"><![CDATA[The module “{$id}” cannot be loaded: {$message}]]></item>
+			<item name="wcf.acp.mulink.moved"><![CDATA[This forum has a new address. µLink is paused until you decide.]]></item>
+			<item name="wcf.acp.mulink.moved.confirm"><![CDATA[Confirm Move]]></item>
+			<item name="wcf.acp.mulink.moved.text"><![CDATA[<p>Before: <kbd>{$oldAddress}</kbd><br>Now: <kbd>{$newAddress}</kbd></p><ul><li><strong>The forum has moved.</strong> Confirm the move. All partners receive the new address, cases and records remain valid.</li><li><strong>This is a test copy.</strong> Do nothing. That way the copy does not send messages on behalf of the real state.</li></ul>]]></item>
+			<item name="wcf.acp.mulink.moved.title"><![CDATA[Move or copy?]]></item>
+			<item name="wcf.acp.mulink.next"><![CDATA[Next Steps]]></item>
+			<item name="wcf.acp.mulink.next.text"><![CDATA[<ol><li>Run the <a href="{link controller='MulinkSelfTest'}{/link}">self-test</a>.</li><li>Review the <a href="{link controller='UserGroupList'}{/link}">user groups</a>: who is a game master, and who may create characters?</li><li><a href="{$administrationUrl}">Set up the administration.</a> This creates agencies, offices, and services in one step.</li><li><a href="{$peersUrl}">Connect to another state.</a> All you need is its address.</li></ol>]]></item>
+			<item name="wcf.acp.mulink.overview"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.mulink.overview.description"><![CDATA[Connects your state with other micronations.]]></item>
+			<item name="wcf.acp.mulink.overview.open"><![CDATA[Open in Forum]]></item>
+			<item name="wcf.acp.mulink.pages"><![CDATA[Administration]]></item>
+			<item name="wcf.acp.mulink.pages.description"><![CDATA[These pages open in the forum.]]></item>
+			<item name="wcf.acp.mulink.recovery"><![CDATA[Recovery file for {$state[name]}]]></item>
+			<item name="wcf.acp.mulink.recovery.download"><![CDATA[Download File]]></item>
+			<item name="wcf.acp.mulink.recovery.text"><![CDATA[<p>Only this file allows you to regain your state after a break-in or data loss. Store it outside of the server, ideally in two places. Do not share it: whoever has it can impersonate your state.</p>]]></item>
+			<item name="wcf.acp.mulink.restore"><![CDATA[Restore State]]></item>
+			<item name="wcf.acp.mulink.restore.backup"><![CDATA[Restore Backup]]></item>
+			<item name="wcf.acp.mulink.restore.backup.description"><![CDATA[The backup may come from a forum or from the standalone application. Characters find their accounts by email address if this forum requires addresses to be confirmed. The game masters assign all others.]]></item>
+			<item name="wcf.acp.mulink.restore.file"><![CDATA[Backup]]></item>
+			<item name="wcf.acp.mulink.restore.file.error.size"><![CDATA[The file is larger than your server allows. Increase upload_max_filesize and post_max_size.]]></item>
+			<item name="wcf.acp.mulink.restore.intro"><![CDATA[Brings a state back to this place.]]></item>
+			<item name="wcf.acp.mulink.restore.password"><![CDATA[Backup Password]]></item>
+			<item name="wcf.acp.mulink.restore.secret"><![CDATA[Upload Key File]]></item>
+			<item name="wcf.acp.mulink.restore.secret.description"><![CDATA[The file is called {$secretFile} and is located in the main directory of the old forum. With it, all current data is preserved.]]></item>
+			<item name="wcf.acp.mulink.restore.secret.error.wrong"><![CDATA[This file does not match the database of this forum.]]></item>
+			<item name="wcf.acp.mulink.restore.secret.file"><![CDATA[Key File]]></item>
+			<item name="wcf.acp.mulink.restore.secret.submit"><![CDATA[Upload]]></item>
+			<item name="wcf.acp.mulink.restore.submit"><![CDATA[Restore]]></item>
+			<item name="wcf.acp.mulink.restore.sure"><![CDATA[The current µLink data may be replaced]]></item>
+			<item name="wcf.acp.mulink.restore.sure.error"><![CDATA[Please confirm that the current data will be replaced.]]></item>
+			<item name="wcf.acp.mulink.secret"><![CDATA[The key file is missing or belongs to another forum. µLink is paused.]]></item>
+			<item name="wcf.acp.mulink.secret.text"><![CDATA[<p>The keys of your state are stored in the database in encrypted form. µLink needs this file to open them:</p><p><kbd>{$secretFile}</kbd></p><p>It often gets lost during a move when only the database is copied. You have two options:</p><ol><li>Copy the file from the old server to the same location, or upload it on the next page.</li><li>Restore a backup.</li></ol>]]></item>
+			<item name="wcf.acp.mulink.secret.title"><![CDATA[What to do next]]></item>
+			<item name="wcf.acp.mulink.selfTest.address"><![CDATA[Address and HTTPS]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.local"><![CDATA[<kbd>{$host}</kbd> only exists on this computer. Other states need a public domain.]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.ok"><![CDATA[<kbd>{$address}</kbd> is reachable via an encrypted connection.]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.status"><![CDATA[The forum responds with error {$status}. Check the error log of the forum.]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.tls"><![CDATA[The certificate for <kbd>{$host}</kbd> is invalid. Other states will therefore not connect. Message: {$error}]]></item>
+			<item name="wcf.acp.mulink.selfTest.address.unreachable"><![CDATA[<kbd>{$host}</kbd> does not respond to its own server. Open the address in a browser. If it works there, your web host only blocks requests to itself and partners can still reach you. Message: {$error}]]></item>
+			<item name="wcf.acp.mulink.selfTest.again"><![CDATA[Check Again]]></item>
+			<item name="wcf.acp.mulink.selfTest.authorization"><![CDATA[Access for Applications]]></item>
+			<item name="wcf.acp.mulink.selfTest.authorization.missing"><![CDATA[The web server removes the “Authorization” header. Bots and custom programs cannot log in. With Apache, this line in the file .htaccess helps: <kbd>SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1</kbd>. This is not required for the connection with states.]]></item>
+			<item name="wcf.acp.mulink.selfTest.authorization.ok"><![CDATA[Access keys arrive.]]></item>
+			<item name="wcf.acp.mulink.selfTest.background"><![CDATA[Background Run]]></item>
+			<item name="wcf.acp.mulink.selfTest.background.never"><![CDATA[It has never run. The forum starts it on page views. Wait a minute and check again. Set up a cron job at your web host that requests this address every minute: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.background.ok"><![CDATA[Last active: {time time=$time}. The forum starts it on page views. For quiet forums, a cron job at your web host is recommended that requests this address every minute: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.background.old"><![CDATA[Last active: {time time=$time}. The forum only starts it on page views. Set up a cron job at your web host that requests this address every minute: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.description"><![CDATA[Queries this forum via its public address, just as other states do.]]></item>
+			<item name="wcf.acp.mulink.selfTest.fine"><![CDATA[Everything is fine. Other states can reach your forum.]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox"><![CDATA[Inbox of the State]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox.blocked"><![CDATA[The web server or a security feature rejects messages (status {$status}). Allow this address: <kbd>{$url}</kbd>]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox.broken"><![CDATA[There is no response from µLink at <kbd>{$url}</kbd>{if $status} (status {$status}){/if}. {$error}]]></item>
+			<item name="wcf.acp.mulink.selfTest.inbox.ok"><![CDATA[Messages from other states arrive.]]></item>
+			<item name="wcf.acp.mulink.selfTest.module"><![CDATA[Modules]]></item>
+			<item name="wcf.acp.mulink.selfTest.module.error"><![CDATA[“{$id}” cannot be loaded: {$message}]]></item>
+			<item name="wcf.acp.mulink.selfTest.problems"><![CDATA[{if $problems == 1}One item needs{else}{$problems} items need{/if} your attention.]]></item>
+			<item name="wcf.acp.mulink.selfTest.results"><![CDATA[Results]]></item>
+			<item name="wcf.acp.mulink.selfTest.secret"><![CDATA[Key File]]></item>
+			<item name="wcf.acp.mulink.selfTest.secret.ok"><![CDATA[{$file} cannot be read from outside.]]></item>
+			<item name="wcf.acp.mulink.selfTest.secret.open"><![CDATA[{$file} can be read from outside. Your web server does not execute PHP. Take the forum offline and contact your web host. Replace the keys afterwards.]]></item>
+			<item name="wcf.acp.mulink.selfTest.server"><![CDATA[Server]]></item>
+			<item name="wcf.acp.mulink.selfTest.server.math"><![CDATA[PHP {$php} with all required functions. The extension gmp or bcmath would speed up calculations.]]></item>
+			<item name="wcf.acp.mulink.selfTest.server.ok"><![CDATA[PHP {$php} with all required functions.]]></item>
+			<item name="wcf.acp.mulink.selfTest.server.slow"><![CDATA[The PHP extension sodium is missing. µLink uses a slow replacement. Ask your web host to enable sodium.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown"><![CDATA[File for Other States]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.blocked"><![CDATA[The file exists but cannot be retrieved via <kbd>{$forumUrl}</kbd>. Your web server probably blocks directories that start with a dot. Below is a rule for this case.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.foreign"><![CDATA[Another state or an outdated version responds at <kbd>{$url}</kbd>. If the file belongs to a second installation on this domain, one of them needs its own subdomain.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.missing"><![CDATA[µLink is not allowed to create the file. Below you find the finished content and a rule that works without a file.]]></item>
+			<item name="wcf.acp.mulink.selfTest.wellKnown.ok"><![CDATA[Other states find your profile at <kbd>{$url}</kbd>.]]></item>
+			<item name="wcf.acp.mulink.setup"><![CDATA[Set Up State]]></item>
+			<item name="wcf.acp.mulink.setup.description"><![CDATA[Description]]></item>
+			<item name="wcf.acp.mulink.setup.description.description"><![CDATA[Other states see this text in your profile.]]></item>
+			<item name="wcf.acp.mulink.setup.extent"><![CDATA[Scope]]></item>
+			<item name="wcf.acp.mulink.setup.extent.bank"><![CDATA[Bank only: accounts, currency, transfers and mail]]></item>
+			<item name="wcf.acp.mulink.setup.extent.choice"><![CDATA[What do you need?]]></item>
+			<item name="wcf.acp.mulink.setup.extent.description"><![CDATA[With “Bank only”, all other areas are disabled, such as visas, diplomacy and news. You can enable them at any time in the administration of the state.]]></item>
+			<item name="wcf.acp.mulink.setup.extent.whole"><![CDATA[Whole state: all areas]]></item>
+			<item name="wcf.acp.mulink.setup.handle"><![CDATA[Short Name]]></item>
+			<item name="wcf.acp.mulink.setup.handle.description"><![CDATA[Lowercase letters, digits and hyphens. It is part of technical addresses and cannot be changed later. If left empty, it is derived from the name.]]></item>
+			<item name="wcf.acp.mulink.setup.intro"><![CDATA[Everything except the short name can be changed later.]]></item>
+			<item name="wcf.acp.mulink.setup.module"><![CDATA[{$title}]]></item>
+			<item name="wcf.acp.mulink.setup.module.description"><![CDATA[{$description}{if $needs} Also enables {$needs}.{/if}]]></item>
+			<item name="wcf.acp.mulink.setup.modules"><![CDATA[Modules]]></item>
+			<item name="wcf.acp.mulink.setup.modules.description"><![CDATA[Modules add cases for specific fields. You can enable and disable them at any time.]]></item>
+			<item name="wcf.acp.mulink.setup.name"><![CDATA[Name of the State]]></item>
+			<item name="wcf.acp.mulink.setup.name.description"><![CDATA[The suggestion is taken from the title of your forum.]]></item>
+			<item name="wcf.acp.mulink.setup.state"><![CDATA[Your State]]></item>
+			<item name="wcf.acp.mulink.states"><![CDATA[States]]></item>
+			<item name="wcf.acp.mulink.states.address"><![CDATA[Address]]></item>
+			<item name="wcf.acp.mulink.states.modules"><![CDATA[Modules]]></item>
+			<item name="wcf.acp.mulink.states.modules.none"><![CDATA[None]]></item>
+			<item name="wcf.acp.mulink.states.name"><![CDATA[State]]></item>
+			<item name="wcf.acp.mulink.states.peers"><![CDATA[Partners]]></item>
+			<item name="wcf.acp.mulink.unsupported"><![CDATA[Your server is missing these PHP functions: {$missingFeatures}. Ask your web host to enable the extensions sodium, zlib and mbstring.]]></item>
+		</category>
+		<category name="wcf.acp.option">
+			<item name="wcf.acp.option.category.mulink"><![CDATA[µLink]]></item>
+			<item name="wcf.acp.option.category.mulink.general"><![CDATA[General]]></item>
+			<item name="wcf.acp.option.mulink_allow_spiders"><![CDATA[Allow search engines to index public pages]]></item>
+			<item name="wcf.acp.option.mulink_allow_spiders.description"><![CDATA[Only affects pages that guests can see. All other pages are always excluded.]]></item>
+			<item name="wcf.acp.option.mulink_run_seconds"><![CDATA[Duration of a background run]]></item>
+			<item name="wcf.acp.option.mulink_run_seconds.description"><![CDATA[A run may deliver messages for this many seconds. Lower the value if your web host aborts long requests.]]></item>
+		</category>
+		<category name="wcf.mulink">
+			<item name="wcf.mulink.figure.acting"><![CDATA[You act as <strong>{$mulinkFigure->name}</strong>]]></item>
+			<item name="wcf.mulink.figure.active"><![CDATA[Acting Character]]></item>
+			<item name="wcf.mulink.figure.switch"><![CDATA[Switch Character]]></item>
+			<item name="wcf.mulink.figure.switch.submit"><![CDATA[Switch]]></item>
+			<item name="wcf.mulink.menu.count"><![CDATA[{if $count == 1}One open item{else}{#$count} open items{/if}]]></item>
+			<item name="wcf.mulink.states"><![CDATA[States]]></item>
+			<item name="wcf.mulink.status.moved"><![CDATA[The forum has a new address. An operator has to confirm the move in the admin panel.]]></item>
+			<item name="wcf.mulink.status.secret"><![CDATA[The key file is missing. An operator finds help in the admin panel.]]></item>
+			<item name="wcf.mulink.status.unsupported"><![CDATA[The server lacks required PHP functions. Details can be found in the admin panel.]]></item>
+			<item name="wcf.mulink.unavailable.acp"><![CDATA[Go to Setup]]></item>
+			<item name="wcf.mulink.unavailable.empty"><![CDATA[This will be the presence of our state. It has not been set up yet.]]></item>
+			<item name="wcf.mulink.unavailable.paused"><![CDATA[This area is briefly closed for maintenance. Please try again later.]]></item>
+		</category>
+		<category name="wcf.user.notification">
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink"><![CDATA[µLink: mail, cases and offices]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.alert"><![CDATA[Something within your responsibility is overdue]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.case"><![CDATA[A case awaits you or changes]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.credential"><![CDATA[New or changed credential]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.diplomacy"><![CDATA[News about relations with other states]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.mail"><![CDATA[New mail to one of your characters]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.office"><![CDATA[An office is assigned to you or withdrawn]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.operator"><![CDATA[Notices for operators]]></item>
+			<item name="wcf.user.notification.com.tinsever.wcf.mulink.notification.other"><![CDATA[Other notices, for example from modules]]></item>
+		</category>
+	</import>
+</language>

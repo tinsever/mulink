@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/6.0/option.xsd">
+	<import>
+		<categories>
+			<category name="mulink"><showorder>110</showorder></category>
+			<category name="mulink.general"><parent>mulink</parent></category>
+		</categories>
+		<options>
+			<option name="mulink_allow_spiders">
+				<categoryname>mulink.general</categoryname>
+				<optiontype>boolean</optiontype>
+				<defaultvalue>1</defaultvalue>
+			</option>
+			<option name="mulink_run_seconds">
+				<categoryname>mulink.general</categoryname>
+				<optiontype>integer</optiontype>
+				<defaultvalue>20</defaultvalue>
+				<minvalue>5</minvalue>
+				<maxvalue>50</maxvalue>
+				<suffix>seconds</suffix>
+			</option>
+		</options>
+	</import>
+</data>

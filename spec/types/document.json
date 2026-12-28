@@ -1,0 +1,106 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "document",
+  "version": 1,
+  "title": "Gemeinsames Dokument",
+  "description": "Mehrere Beteiligte schreiben an einem Dokument, unterschreiben dieselbe Fassung und können es später widerrufen oder befristen. Jede neue Fassung löscht frühere Unterschriften.",
+  "category": "documents",
+  "subject": "name",
+  "roles": {
+    "owner": { "title": "Herausgeber", "kinds": ["person", "institution", "company", "organization", "state"] },
+    "participant": { "title": "Beteiligte", "kinds": ["person", "institution", "company", "organization", "state"], "many": true }
+  },
+  "opener": "owner",
+  "host": "owner",
+  "states": {
+    "draft": { "title": "In Bearbeitung", "tone": "info" },
+    "signature": { "title": "Zur Unterschrift", "tone": "warning", "deadline": { "field": "signUntil", "action": "lapse" } },
+    "effective": { "title": "Wirksam", "tone": "success", "deadline": { "field": "validUntil", "action": "expire" } },
+    "rejected": { "title": "Abgelehnt", "tone": "danger", "final": true },
+    "lapsed": { "title": "Frist verstrichen", "final": true },
+    "expired": { "title": "Abgelaufen", "final": true },
+    "revoked": { "title": "Widerrufen", "tone": "danger", "final": true },
+    "discarded": { "title": "Verworfen", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Dokument anlegen",
+      "to": "draft",
+      "fields": [
+        { "name": "name", "type": "text", "title": "Titel", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Text", "required": true },
+        { "name": "note", "type": "longtext", "title": "Anmerkung zur Fassung", "max": 5000 },
+        { "name": "annexes", "type": "files", "title": "Anlagen" }
+      ]
+    },
+    "revise": {
+      "title": "Neue Fassung speichern",
+      "by": ["owner", "participant"],
+      "from": ["draft"],
+      "resets": ["sign"],
+      "clears": ["note"],
+      "fields": [
+        { "name": "name", "type": "text", "title": "Titel", "required": true, "max": 200 },
+        { "name": "text", "type": "longtext", "title": "Text", "required": true },
+        { "name": "note", "type": "longtext", "title": "Anmerkung zur Fassung", "max": 5000 }
+      ]
+    },
+    "comment": {
+      "title": "Anmerkung schreiben",
+      "by": ["owner", "participant"],
+      "from": ["draft", "signature", "effective"],
+      "concurrent": true,
+      "fields": [{ "name": "comment", "type": "longtext", "title": "Anmerkung", "required": true, "max": 10000 }]
+    },
+    "submit": {
+      "title": "Zur Unterschrift vorlegen",
+      "by": ["owner"],
+      "from": ["draft"],
+      "to": "signature",
+      "style": "primary",
+      "resets": ["sign"],
+      "clears": ["signUntil", "validUntil"],
+      "pins": ["name", "text"],
+      "fields": [
+        { "name": "signUntil", "type": "date", "title": "Unterschrift bis", "help": "Danach verfällt das Dokument" },
+        { "name": "validUntil", "type": "date", "title": "Befristet bis" }
+      ]
+    },
+    "reopen": { "title": "Noch einmal bearbeiten", "by": ["owner"], "from": ["signature"], "to": "draft", "resets": ["sign"] },
+    "sign": {
+      "title": "Unterschreiben",
+      "by": ["owner", "participant"],
+      "from": ["signature"],
+      "to": "effective",
+      "when": "all",
+      "pins": ["name", "text"],
+      "style": "primary"
+    },
+    "reject": {
+      "title": "Unterschrift ablehnen",
+      "by": ["participant"],
+      "from": ["draft", "signature"],
+      "to": "rejected",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "acknowledge": { "title": "Empfang bestätigen", "by": ["participant"], "from": ["effective"], "when": "all", "concurrent": true },
+    "revoke": {
+      "title": "Dokument widerrufen",
+      "by": ["owner"],
+      "from": ["effective"],
+      "to": "revoked",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "discard": { "title": "Entwurf verwerfen", "by": ["owner"], "from": ["draft", "signature"], "to": "discarded", "style": "danger" },
+    "lapse": {
+      "title": "Frist zur Unterschrift ist verstrichen",
+      "by": ["owner"],
+      "from": ["signature"],
+      "to": "lapsed",
+      "internal": true
+    },
+    "expire": { "title": "Befristung ist abgelaufen", "by": ["owner"], "from": ["effective"], "to": "expired", "internal": true }
+  }
+}

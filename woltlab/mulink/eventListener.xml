@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/6.0/eventListener.xsd">
+	<import>
+		<eventlistener name="mulinkRoute">
+			<eventclassname>wcf\system\request\RouteHandler</eventclassname>
+			<eventname>didInit</eventname>
+			<listenerclassname>wcf\system\event\listener\MulinkRouteListener</listenerclassname>
+		</eventlistener>
+		<eventlistener name="mulinkUserAction">
+			<eventclassname>wcf\data\user\UserAction</eventclassname>
+			<eventname>finalizeAction</eventname>
+			<listenerclassname>wcf\system\event\listener\MulinkUserActionListener</listenerclassname>
+			<environment>all</environment>
+		</eventlistener>
+		<eventlistener name="mulinkUserExport">
+			<eventclassname>wcf\acp\action\UserExportGdprAction</eventclassname>
+			<eventname>export</eventname>
+			<listenerclassname>wcf\system\event\listener\MulinkUserExportListener</listenerclassname>
+			<environment>admin</environment>
+		</eventlistener>
+		<eventlistener name="mulinkUserMerge">
+			<eventclassname>wcf\acp\form\UserMergeForm</eventclassname>
+			<eventname>save</eventname>
+			<listenerclassname>wcf\system\event\listener\MulinkUserMergeListener</listenerclassname>
+			<environment>admin</environment>
+		</eventlistener>
+	</import>
+</data>

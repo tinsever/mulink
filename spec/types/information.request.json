@@ -1,0 +1,76 @@
+{
+  "$schema": "../schemas/case-type.schema.json",
+  "type": "information.request",
+  "version": 1,
+  "title": "Auskunftsersuchen",
+  "description": "Eine Stelle bittet eine andere um Auskunft, etwa zu einem Nachweis, einer Person oder einem Vorgang.",
+  "category": "administration",
+  "subject": "subject",
+  "roles": {
+    "requester": { "title": "Anfragende Stelle", "kinds": ["person", "institution", "state", "organization", "company"] },
+    "respondent": { "title": "Auskunft gebende Stelle", "kinds": ["institution", "state", "organization"] }
+  },
+  "opener": "requester",
+  "host": "respondent",
+  "states": {
+    "submitted": { "title": "Angefragt", "tone": "info" },
+    "question": { "title": "Rückfrage", "tone": "warning" },
+    "answered": { "title": "Beantwortet", "tone": "success", "final": true },
+    "refused": { "title": "Verweigert", "tone": "danger", "final": true },
+    "withdrawn": { "title": "Zurückgezogen", "final": true }
+  },
+  "actions": {
+    "open": {
+      "title": "Auskunft erbitten",
+      "to": "submitted",
+      "fields": [
+        { "name": "subject", "type": "text", "title": "Betreff", "required": true, "max": 200 },
+        { "name": "question", "type": "longtext", "title": "Frage", "required": true, "max": 20000 },
+        { "name": "purpose", "type": "text", "title": "Zweck", "required": true, "max": 250, "help": "Die Gegenseite entscheidet damit, ob sie antworten darf" },
+        { "name": "person", "type": "entity", "title": "Betroffene Person oder Stelle" },
+        { "name": "reference", "type": "text", "title": "Nummer des Nachweises oder Aktenzeichen", "max": 100 },
+        { "name": "documents", "type": "files", "title": "Unterlagen" }
+      ]
+    },
+    "ask": {
+      "title": "Rückfrage stellen",
+      "by": ["respondent"],
+      "from": ["submitted"],
+      "to": "question",
+      "fields": [{ "name": "query", "type": "longtext", "title": "Rückfrage", "required": true, "max": 5000 }]
+    },
+    "clarify": {
+      "title": "Rückfrage beantworten",
+      "by": ["requester"],
+      "from": ["question"],
+      "to": "submitted",
+      "fields": [
+        { "name": "clarification", "type": "longtext", "title": "Antwort", "required": true, "max": 5000 },
+        { "name": "documents", "type": "files", "title": "Unterlagen" }
+      ]
+    },
+    "answer": {
+      "title": "Auskunft geben",
+      "by": ["respondent"],
+      "from": ["submitted", "question"],
+      "to": "answered",
+      "style": "primary",
+      "fields": [{ "name": "answer", "type": "longtext", "title": "Auskunft", "required": true, "max": 50000 }, { "name": "attachments", "type": "files", "title": "Anlagen" }]
+    },
+    "refuse": {
+      "title": "Auskunft verweigern",
+      "by": ["respondent"],
+      "from": ["submitted", "question"],
+      "to": "refused",
+      "style": "danger",
+      "fields": [{ "name": "reason", "type": "longtext", "title": "Begründung", "required": true, "max": 5000 }]
+    },
+    "withdraw": {
+      "title": "Ersuchen zurückziehen",
+      "by": ["requester"],
+      "from": ["submitted", "question"],
+      "to": "withdrawn",
+      "style": "danger"
+    }
+  }
+}

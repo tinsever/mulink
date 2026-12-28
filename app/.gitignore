@@ -1,0 +1,10 @@
+/vendor/
+/daten/*
+!/daten/.htaccess
+!/daten/index.php
+/datenordner.php
+/rueckweg.php
+/.aktualisierung
+/.well-known/
+/assets/mu.css
+/assets/mu.js

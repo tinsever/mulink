@@ -1,0 +1,121 @@
+{
+    "title": "Clara Degen meldet sich bei einem Dienst in Sorben an",
+    "keys": "schluessel.json",
+    "clientMetadata": {
+        "client_id": "https://sorben.example/mulink/client",
+        "client_name": "Sorben",
+        "client_uri": "https://sorben.example/",
+        "redirect_uris": [
+            "https://sorben.example/gast/zurueck"
+        ],
+        "grant_types": [
+            "authorization_code"
+        ],
+        "response_types": [
+            "code"
+        ],
+        "token_endpoint_auth_method": "none",
+        "token_endpoint_auth_methods_supported": [
+            "none"
+        ]
+    },
+    "issuerMetadata": {
+        "issuer": "https://navaria.example",
+        "authorization_endpoint": "https://navaria.example/mulink/authorize",
+        "token_endpoint": "https://navaria.example/mulink/token",
+        "jwks_uri": "https://navaria.example/mulink/jwks",
+        "response_types_supported": [
+            "code"
+        ],
+        "grant_types_supported": [
+            "authorization_code"
+        ],
+        "subject_types_supported": [
+            "public"
+        ],
+        "id_token_signing_alg_values_supported": [
+            "EdDSA"
+        ],
+        "scopes_supported": [
+            "openid",
+            "profile",
+            "offices",
+            "credentials"
+        ],
+        "code_challenge_methods_supported": [
+            "S256"
+        ],
+        "token_endpoint_auth_methods_supported": [
+            "none"
+        ],
+        "authorization_response_iss_parameter_supported": true,
+        "client_id_metadata_document_supported": true
+    },
+    "codeVerifier": "F-Fgs4RB2bRuAPp6HzyixRlfWbHd2EdUxlNucQvlHJM",
+    "authorizationRequest": "https://navaria.example/mulink/authorize?response_type=code&client_id=https%3A%2F%2Fsorben.example%2Fmulink%2Fclient&redirect_uri=https%3A%2F%2Fsorben.example%2Fgast%2Fzurueck&scope=openid%20profile&state=BU6ZUJyj3ex2b_-qox9lRtdP3BfO4sQZ&nonce=0yGRJTTvP1fBiwwO-5qWLwRH42Oxq3Lz&code_challenge=4r9-GbWdLiXrHu4kiSy51Sra6EgCyFn2zV8PT2JeF7U&code_challenge_method=S256",
+    "authorizationResponse": "https://sorben.example/gast/zurueck?code=FggbFnxKt6JS0YRbVWl4PnwKC3S7Fej2OND-UKLqCS4&state=BU6ZUJyj3ex2b_-qox9lRtdP3BfO4sQZ&iss=https%3A%2F%2Fnavaria.example",
+    "authorizationDenied": "https://sorben.example/gast/zurueck?error=access_denied&state=BU6ZUJyj3ex2b_-qox9lRtdP3BfO4sQZ&iss=https%3A%2F%2Fnavaria.example",
+    "exchanges": [
+        {
+            "note": "Der Dienst (hier Sorben) tauscht den Code gegen den Ausweis.",
+            "time": "2027-01-17T01:32:00Z",
+            "request": {
+                "method": "POST",
+                "url": "https://navaria.example/mulink/token",
+                "headers": {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                "body": "grant_type=authorization_code&code=FggbFnxKt6JS0YRbVWl4PnwKC3S7Fej2OND-UKLqCS4&client_id=https%3A%2F%2Fsorben.example%2Fmulink%2Fclient&redirect_uri=https%3A%2F%2Fsorben.example%2Fgast%2Fzurueck&code_verifier=F-Fgs4RB2bRuAPp6HzyixRlfWbHd2EdUxlNucQvlHJM"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"access_token\":\"zufaelliger-wert-ohne-funktion\",\"token_type\":\"Bearer\",\"expires_in\":300,\"scope\":\"openid profile\",\"id_token\":\"eyJhbGciOiJFZERTQSIsImtpZCI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3I2sxIiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL25hdmFyaWEuZXhhbXBsZSIsInN1YiI6Im1uX2trdmFkZGNtY2t1dGd3NXdjcTZ4NjR2ZDU2M2RsanE3Lnk0bmx6enN1amJpaTVkNHQiLCJhdWQiOiJodHRwczovL3NvcmJlbi5leGFtcGxlL211bGluay9jbGllbnQiLCJpYXQiOjE4MDAxNDk1MjAsImV4cCI6MTgwMDE0OTgyMCwibmFtZSI6IkNsYXJhIERlZ2VuIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiY2xhcmEuZGVnZW5AbmF2YXJpYS5leGFtcGxlIiwibXVsaW5rX3N0YXRlIjoibW5fa2t2YWRkY21ja3V0Z3c1d2NxNng2NHZkNTYzZGxqcTciLCJtdWxpbmtfc3RhdGVfbmFtZSI6Ik5hdmFyaWEiLCJtdWxpbmtfa2luZCI6InBlcnNvbiIsIm5vbmNlIjoiMHlHUkpUVHZQMWZCaXd3Ty01cVdMd1JINDJPeHEzTHoifQ.G7EhJikI6zS6zUp0iegdx6Jqg6RErXQCfaIwKSAJQRmix4kuszIyAF0J_qUbCbLLhAp69JuvtKZ59ohBbQgRAQ\"}"
+            },
+            "decoded": {
+                "response": {
+                    "id_token": {
+                        "header": {
+                            "alg": "EdDSA",
+                            "kid": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1",
+                            "typ": "JWT"
+                        },
+                        "payload": {
+                            "iss": "https://navaria.example",
+                            "sub": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7.y4nlzzsujbii5d4t",
+                            "aud": "https://sorben.example/mulink/client",
+                            "iat": 1800149520,
+                            "exp": 1800149820,
+                            "name": "Clara Degen",
+                            "preferred_username": "clara.degen@navaria.example",
+                            "mulink_state": "mn_kkvaddcmckutgw5wcq6x64vd563dljq7",
+                            "mulink_state_name": "Navaria",
+                            "mulink_kind": "person",
+                            "nonce": "0yGRJTTvP1fBiwwO-5qWLwRH42Oxq3Lz"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "note": "Der Dienst prüft den Ausweis mit den Schlüsseln des Heimatstaats. Dieselben Schlüssel stehen im Staatsprofil.",
+            "time": "2027-01-17T01:32:00Z",
+            "request": {
+                "method": "GET",
+                "url": "https://navaria.example/mulink/jwks"
+            },
+            "response": {
+                "status": 200,
+                "headers": {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store"
+                },
+                "body": "{\"keys\":[{\"kty\":\"OKP\",\"crv\":\"Ed25519\",\"alg\":\"EdDSA\",\"use\":\"sig\",\"kid\":\"mn_kkvaddcmckutgw5wcq6x64vd563dljq7#k1\",\"x\":\"qqVpgo3TVuBQOpTCdmG0UfvxqVuJ9ehEFKULPmAG0fk\"}]}"
+            },
+            "decoded": {}
+        }
+    ]
+}

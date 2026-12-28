@@ -1,0 +1,117 @@
+µLink Standalone
+================
+
+Mit dieser Anwendung verbindet sich dein Staat mit anderen Micronationen:
+Post, Anträge, Verträge, Ausweise, Nachrichten und Handel.
+
+
+Was du brauchst
+---------------
+
+- Webspace mit PHP 8.1.2 oder neuer (64 Bit) und einer eigenen Domain
+- HTTPS, also ein Zertifikat. Die meisten Anbieter schalten es kostenlos ein.
+- Eine Datenbank ist nicht nötig. MySQL ab 5.7.8 oder MariaDB ab 10.3 gehen auch.
+
+
+Einrichten
+----------
+
+1. Entpacke die ZIP-Datei auf deinem Rechner.
+2. Lade den Inhalt des Ordners mulink auf deinen Webspace, auch die Datei
+   .htaccess. Manche FTP-Programme blenden sie aus.
+3. Öffne die Adresse im Browser. Die Seite fragt nach dem
+   Einrichtungscode. Er steht im Namen einer Datei, die jetzt im Ordner daten
+   liegt: einrichtungscode-….txt. Lade die Ordneransicht deines
+   FTP-Programms neu, falls sie noch fehlt.
+4. Folge den Schritten.
+5. Richte den Cronjob ein, den die letzte Seite anzeigt.
+
+Liegt die Anwendung in einem Unterordner, etwa example.org/staat, gehört dieser
+zur Adresse deines Staates. Eine eigene Domain oder Subdomain ist schöner und
+lässt sich später leichter umziehen.
+
+Der Code hält Fremde fern, die deine Adresse vor dir finden. Die Einrichtung
+gehört dem Browser, der sie begonnen hat. In einem anderen beginnst du mit
+demselben Code von vorn.
+
+
+Aktualisieren
+-------------
+
+Über die Oberfläche: Technik, Server, Aktualisierung.
+
+Per FTP: Lade alle neuen Dateien über die vorhandenen und öffne dann
+die Anwendung. Sie sichert die Daten und stellt die Datenbank um. Den Ordner
+daten fasst du dabei nicht an.
+
+
+Sichern
+-------
+
+Die Anwendung legt jeden Tag eine verschlüsselte Sicherung in daten/sicherungen
+ab. Hole regelmäßig eine auf deinen Rechner: Technik, Zustand, Sicherung.
+
+Ist eine Datei zu groß zum Hochladen, lege sie per FTP in den Ordner
+daten/sicherungen. Einspielen kannst du sie dann unter Technik, Server,
+Sicherungsplan. Bricht der Server dabei ab, gib auf der Kommandozeile im
+Ordner der Anwendung ein:
+php bin/console einspielen --datei=/pfad/zur/sicherung.mu --kennwort=...
+
+Bewahre zwei Dinge außerhalb des Servers auf: das Kennwort der Sicherungen
+und die Wiederherstellungsdatei deines Staates.
+
+
+Datenordner verschieben
+-----------------------
+
+Der Ordner daten enthält alles, was dir gehört. Meldet der Selbsttest, dass er
+von außen abrufbar ist, oder möchtest du ihn lieber außerhalb des Webordners
+haben:
+
+1. Verschiebe den ganzen Ordner, zum Beispiel neben den Webordner.
+2. Lege im Ordner der Anwendung eine Datei datenordner.php an:
+
+   <?php return '/pfad/zu/mulink-daten';
+
+
+Kennwort vergessen
+------------------
+
+Ist der E-Mail-Versand eingerichtet, hilft der Verweis auf der Anmeldeseite.
+Mitspielern setzt du unter „Technik, Konten“ ein neues Kennwort.
+
+Kommst du als Betreiber selbst nicht mehr hinein:
+
+1. Lege per FTP eine Datei daten/notzugang.txt an. Hinein schreibst du
+   einen selbst ausgedachten Code mit mindestens 12 Zeichen.
+2. Öffne innerhalb einer Stunde die Seite „notzugang“ deiner Anwendung,
+   zum Beispiel https://staat.example/index.php?r=notzugang
+3. Gib den Code und ein neues Kennwort ein.
+
+Mit Zugang zur Kommandozeile geht es kürzer:
+php bin/console kennwort --name=DeinName
+
+
+Umziehen
+--------
+
+Auf einen anderen Server: Erstelle eine Sicherung, lade die Anwendung
+am neuen Ort hoch und wähle bei der Einrichtung „Eine Sicherung einspielen“.
+Schalte die alte Fassung vorher ab.
+
+Auf eine andere Domain mit denselben Dateien: Rufe die Anwendung unter der
+neuen Adresse auf und bestätige den Wechsel mit deinem Kennwort.
+
+
+Andere Webserver
+----------------
+
+Für nginx liegt nginx-beispiel.conf bei. Auf jedem anderen Server muss der
+Zugriff auf diese Ordner gesperrt sein: daten, lib, src, bin, vendor, module.
+Der Selbsttest unter Technik, Server prüft das.
+
+
+Lizenz
+------
+
+MIT, siehe LICENSE.

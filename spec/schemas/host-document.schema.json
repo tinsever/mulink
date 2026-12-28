@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hostdokument",
+  "description": "Antwort auf /.well-known/mulink.json.",
+  "type": "object",
+  "required": ["mulink", "states"],
+  "properties": {
+    "mulink": { "$ref": "common.schema.json#/$defs/version" },
+    "software": { "type": "object", "properties": { "name": { "type": "string", "maxLength": 100 }, "version": { "type": "string", "maxLength": 50 } } },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "address", "profile"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/stateId" },
+          "address": { "$ref": "common.schema.json#/$defs/stateAddress" },
+          "handle": { "type": "string", "maxLength": 100 },
+          "name": { "type": "string", "maxLength": 120 },
+          "default": { "type": "boolean" },
+          "profile": { "$ref": "common.schema.json#/$defs/jws", "description": "JWS vom Typ mulink-profile+jws" }
+        }
+      }
+    }
+  }
+}
