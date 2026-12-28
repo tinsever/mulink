@@ -23,7 +23,7 @@ jobs:
         php: ['8.1', '8.4']
         teil: [bibliothek, anwendung]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -50,13 +50,27 @@ jobs:
       - run: php scripts/build-examples.php --check
 
   node:
-    name: Spielwelt und Kompatibilitätstest
+    name: Spielwelt und Kompatibilitätstest, ${{ matrix.gruppe }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        gruppe: [zustellung, server, rest]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - run: node --test 'examples/spielwelt-node/tests/*.test.mjs'
-      - run: node --test --test-concurrency=1 'conformance/tests/*.test.mjs'
+      - if: matrix.gruppe == 'rest'
+        run: node --test 'examples/spielwelt-node/tests/*.test.mjs'
+      # Nacheinander, denn einige Prüfungen messen Zeiten und stören sich unter Last.
+      - run: |
+          case "$GRUPPE" in
+            zustellung) files=conformance/tests/gegenproben-zustellung.test.mjs ;;
+            server) files=conformance/tests/server.test.mjs ;;
+            rest) files=$(ls conformance/tests/*.test.mjs | grep -vE '/(gegenproben-zustellung|server)\.test') ;;
+          esac
+          node --test --test-concurrency=1 $files
+        env:
+          GRUPPE: ${{ matrix.gruppe }}
