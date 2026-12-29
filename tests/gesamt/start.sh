@@ -26,6 +26,7 @@ clean
 rm -rf "$out"; mkdir -p "$out"
 
 "$root/scripts/build-app.sh" > "$out/bau.txt"
+package="$(grep -o '/.*mulink-standalone-.*\.zip' "$out/bau.txt" | tail -1)"
 if [ "$reuse" = 0 ]; then
 	"$root/tests/woltlab/down.sh" --name gesamt >/dev/null 2>&1 || true
 	"$root/tests/woltlab/up.sh" --name gesamt --port 8463 > "$out/foren.txt"
@@ -37,7 +38,7 @@ for site in a b; do
 	docker volume create "mulink-gesamt-sta-$site" >/dev/null
 	docker run -d --name "mulink-gesamt-sta-$site" --network "$net" --network-alias "sta-$site.test" -e MULINK_ROOT=/srv/www/mulink \
 		-v "$work/ca:/srv/ca:ro" -v "mulink-gesamt-sta-$site:/srv/www" -p "127.0.0.1:$([ $site = a ] && echo 8465 || echo 8466):443" "$image" >/dev/null
-	docker cp -q "$(ls "$root"/dist/mulink-standalone-*.zip | tail -1)" "mulink-gesamt-sta-$site:/tmp/paket.zip"
+	docker cp -q "$package" "mulink-gesamt-sta-$site:/tmp/paket.zip"
 	docker exec "mulink-gesamt-sta-$site" sh -c 'cp /srv/ca/ca.crt /usr/local/share/ca-certificates/mulink.crt && update-ca-certificates >/dev/null 2>&1
 		php -r "\$z = new ZipArchive(); \$z->open(\"/tmp/paket.zip\"); \$z->extractTo(\"/srv/www\");" && chown -R www-data: /srv/www'
 done
