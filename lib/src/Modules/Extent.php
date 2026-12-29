@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MuLink\Modules;
 
+use MuLink\Cases\CaseFile;
 use MuLink\Federation\State;
 use MuLink\Node;
 use MuLink\Support\UserError;
@@ -39,6 +40,9 @@ final class Extent
 
     /** @var array<string, array{kit: Kit, sort: int}> */
     private array $kits = [];
+
+    /** @var array<string, callable> Vorgangsart → Mitteilungen im kleinen Umfang */
+    private array $tellers = [];
 
     public function __construct(private readonly Node $node)
     {
@@ -178,6 +182,26 @@ final class Extent
     {
         $this->kits[$id] = ['kit' => $kit, 'sort' => $sort];
         \uasort($this->kits, static fn (array $a, array $b): int => $a['sort'] <=> $b['sort']);
+    }
+
+    /**
+     * Mitteilungen zu einer Vorgangsart, solange der Staat keine Verwaltung hat. Ohne sie bekäme die Leitung zu jeder Überweisung Post,
+     * und jede Mitteilung führte in eine Akte.
+     *
+     * @param callable(State, CaseFile, array<string, mixed>): list<array{0: string, 1: string, 2: string, 3: string}> $teller Schritt → Empfänger,
+     *        Titel, Text und Ziel. Nimmt das andere Land den Schritt nicht an, heißt die Aktion `_rejected`.
+     */
+    public function tell(string $type, callable $teller): void
+    {
+        $this->tellers[$type] = $teller;
+    }
+
+    /** @param array<string, mixed> $step @return list<array{0: string, 1: string, 2: string, 3: string}>|null null: Es gelten die üblichen Mitteilungen */
+    public function news(State $state, CaseFile $case, array $step): ?array
+    {
+        $teller = $this->tellers[$case->type()] ?? null;
+
+        return $teller === null || !$this->isPlain($state) ? null : $teller($state, $case, $step);
     }
 
     /** Bausteine für die Auswahl. Die Wirtschaft hat einen eigenen Schritt und steht hier nicht. @return array<string, Kit> */

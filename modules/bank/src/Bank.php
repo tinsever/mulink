@@ -92,7 +92,9 @@ final class Bank extends Module
         $this->node->ui()->present('bank.account', $this->presentAccount(...));
         (new Api($this->node, $this))->register();
         (new FirstSteps($this->node, $this))->register();
-        $this->node->extent()->offer('bank', new BankKit($this->node, $this), 10);
+        $kit = new BankKit($this->node, $this);
+        $this->node->extent()->offer('bank', $kit, 10);
+        $this->node->extent()->tell('payment.transfer', $kit->news(...));
         foreach (Pages\Page::ALL as $class) {
             (new $class($this->node, $this))->register($this->node->ui());
         }

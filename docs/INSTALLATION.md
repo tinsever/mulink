@@ -51,7 +51,7 @@ Soll nicht jedes Mitglied mitspielen, öffne „Benutzer“, „Benutzergruppen�
 | „Gehört zur Spielleitung“ | Personen, die neben den Betreibern alles im Land leiten. Moderatoren bekommen das Recht nicht von selbst. Bis du es einer Gruppe gibst, leiten nur die Betreiber den Staat. |
 | „Kann µLink betreiben“ | Betreiber, die Partner, Module, Schlüssel und Sicherungen verwalten |
 
-**Bank und Wirtschaft aus Version 0.9:** Bis dahin waren sie eigene Pakete. Jetzt steckt alles in einem. Lade vorher eine Sicherung herunter, deinstalliere die alten Pakete, installiere das neue und spiele die Sicherung ein.
+**Von Version 0.9:** Bis dahin waren Bank und Wirtschaft eigene Pakete. Das neue Paket lässt sich deshalb nicht darüber installieren. Lade zuerst eine Sicherung und die Wiederherstellungsdatei herunter. Deinstalliere dann die alten Pakete, installiere das neue und spiele die Sicherung ein.
 
 **Aktualisieren:** Installiere das neue Paket über das alte. Deine Daten bleiben erhalten.
 

@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace MuLink\Flughafen;
 
+use MuLink\Cases\CaseFile;
 use MuLink\Federation\State;
 use MuLink\Federation\States;
 use MuLink\Identity\Actor;
+use MuLink\Identity\Entity;
 use MuLink\Modules\Kit;
 use MuLink\Node;
 use MuLink\Support\UserError;
@@ -112,6 +114,23 @@ final class AirportKit implements Kit
             Field::radio('flughafen_approve', 'Landungen genehmigen', self::APPROVE, (string)$c->old('flughafen_approve', $settings['approve'] === 'all' ? 'all' : 'manual'), ['required' => true]),
             Field::checkbox('flughafen_auto', 'Abflug und Ankunft zur geplanten Zeit von selbst melden', (bool)$c->old('flughafen_auto', (bool)$settings['auto'])),
         ];
+    }
+
+    /** Die Leitung erfährt, wenn ein Flug landen möchte. Wer ihn angemeldet hat, erfährt die Antwort. @param array<string, mixed> $step @return list<array{0: string, 1: string, 2: string, 3: string}> */
+    public function news(State $state, CaseFile $case, array $step): array
+    {
+        [$flight, $origin, $destination] = ["Flug {$case->value('number')}", $case->party('origin')['name'], $case->party('destination')['name']];
+        if ($step['action'] === 'open') {
+            return Entity::stateOf($case->partyId('destination')) !== $state->id || $this->node->modules()->settings($state, 'flughafen')['approve'] !== 'manual' ? []
+                : \array_map(fn (string $id): array => [$id, "{$flight} möchte landen", "Von: {$origin}", $this->route()], $this->node->authority()->holdersOf($case->partyId('destination'), Flughafen::FLIGHT . '.approve'));
+        }
+        $text = ['approve' => 'darf landen', 'refuse' => 'darf nicht landen', 'divert' => 'wurde umgeleitet', '_rejected' => 'wurde nicht angenommen'][$step['action']] ?? null;
+        if ($text === null || Entity::stateOf($case->partyId('origin')) !== $state->id) {
+            return [];
+        }
+        $pilot = $step['action'] === '_rejected' ? $step['actor'] : $this->node->cases()->entries($state, $case->id)[0]['actor'] ?? [];
+
+        return isset($pilot['id']) ? [[(string)$pilot['id'], "{$flight} {$text}", "Ziel: {$destination}", $this->route()]] : [];
     }
 
     public function save(Context $c): void

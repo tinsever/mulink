@@ -19,9 +19,6 @@
 
 	<excludedpackages>
 		<excludedpackage version="6.3.0 Alpha 1">com.woltlab.wcf</excludedpackage>
-		<!-- Bis 0.9 eigene Pakete. Ihre Module stecken jetzt hier, beides zusammen ginge nicht. -->
-		<excludedpackage version="0.0.1">com.tinsever.wcf.mulink.bank</excludedpackage>
-		<excludedpackage version="0.0.1">com.tinsever.wcf.wisim</excludedpackage>
 	</excludedpackages>
 
 	<instructions type="install">
@@ -40,7 +37,8 @@
 		<instruction type="eventListener" />
 	</instructions>
 
-	<instructions type="update" fromversion="0.*">
+	<!-- Bis 0.9 gehörten die Tabellen von Bank und Wirtschaft eigenen Paketen. Von dort führt der Weg über eine Sicherung. -->
+	<instructions type="update" fromversion="0.10.*">
 		<instruction type="file">files.tar</instruction>
 		<instruction type="database">acp/database/install_com.tinsever.wcf.mulink.php</instruction>
 		<instruction type="template">templates.tar</instruction>

@@ -1309,7 +1309,11 @@ final class Cases
         $actorId = $step['actor']['id'] ?? null;
         $who = $step['actor']['name'];
         $told = [];
-        foreach ($case->ownParties() as $party) {
+        $news = $this->node->extent()->news($state, $case, $step);
+        foreach ($news ?? [] as [$entityId, $headline, $text, $route]) {
+            $this->node->notifications()->entity($entityId, 'case', $headline, $text, $route, $actorId);
+        }
+        foreach ($news === null ? $case->ownParties() : [] as $party) {
             $recipients = [$party['id'], ...$this->node->authority()->holdersOf($party['id'], $case->type() . '.' . $step['action'])];
             foreach ($case->actionsFor($party['role'], $party['id']) as $name => $_) {
                 \array_push($recipients, ...$this->node->authority()->holdersOf($party['id'], $case->definition->scope($name)));
@@ -1655,7 +1659,9 @@ final class Cases
             $handler($state, $this->get($state, $case->id), $step, $error);
         }
         $this->node->db->insert('audit', ['state_id' => $state->id, 'account_id' => 'system', 'action' => 'case.rejected', 'detail' => ['case' => $case->id, 'action' => $step['action'], 'error' => $error], 'at' => $this->node->clock->now()]);
-        $this->node->notifications()->entity($step['actor']['id'] ?? $step['party'], 'case', "Nicht angenommen: {$case->title}", $text, 'vorgaenge/' . $case->id);
+        foreach ($this->node->extent()->news($state, $this->get($state, $case->id), ['action' => '_rejected'] + $step) ?? [[$step['actor']['id'] ?? $step['party'], "Nicht angenommen: {$case->title}", $text, 'vorgaenge/' . $case->id]] as [$entityId, $headline, $body, $route]) {
+            $this->node->notifications()->entity($entityId, 'case', $headline, $body, $route);
+        }
         // Hat eine Anwendung für jemanden gehandelt, muss auch sie es erfahren.
         $keeper = $this->entrustedTo($state, $case->definition, $step['action'], self::roleFor($case, $step['action'], $step['party']), $step['party'], $case->parties);
         $this->node->stream()->add($state, 'case.rejected', \array_values(\array_unique(\array_filter([$step['party'], $keeper]))), ['case' => $case->id, 'type' => $case->type(), 'action' => $step['action'], 'error' => $error]);

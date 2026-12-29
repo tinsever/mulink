@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace MuLink\Bank;
 
+use MuLink\Cases\CaseFile;
 use MuLink\Federation\State;
 use MuLink\Federation\States;
 use MuLink\Identity\Actor;
+use MuLink\Identity\Entity;
 use MuLink\Modules\Kit;
 use MuLink\Node;
 use MuLink\Support\UserError;
@@ -91,6 +93,19 @@ final class BankKit implements Kit
         $this->node->members()->lead($state, $central->id);
         // Daran erkennen Partner, an welche Bank sie Geld für Mitglieder dieses Staates schicken.
         $this->node->offers()->save($state, null, $central, 'bank.account', 'Girokonto', 'Ein Konto für Geschäfte in diesem Land.');
+    }
+
+    /** Wer Geld bekommt, erfährt es. Wer welches schickt, nur, wenn es zurückkommt. @param array<string, mixed> $step @return list<array{0: string, 1: string, 2: string, 3: string}> */
+    public function news(State $state, CaseFile $case, array $step): array
+    {
+        $asset = Money::asset($case->value('amount'));
+        $sum = CaseForm::number($case->value('amount')['amount'], $this->bank->currencies()->decimals($state, $asset)) . ' ' . Money::parts($asset)[0];
+        if ($step['action'] === 'credit') {
+            return Entity::stateOf($case->partyId('payee')) !== $state->id ? [] : [[$case->partyId('payee'), "{$sum} von {$case->party('payer')['name']}", (string)$case->value('purpose', ''), $this->route()]];
+        }
+
+        return !\in_array($step['action'], ['reject', 'decline', '_rejected'], true) || Entity::stateOf($case->partyId('payer')) !== $state->id ? []
+            : [[$case->partyId('payer'), "{$sum} an {$case->party('payee')['name']} kamen zurück", 'Das Geld ist wieder auf deinem Konto.', $this->route()]];
     }
 
     private static function amount(string $text): string

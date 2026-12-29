@@ -54,7 +54,9 @@ final class Flughafen extends Module
         $ui->route('flughafen/verwaltung', $this->manage(...), $o);
         $ui->nav('state', 'flughafen', 'Flughafen', 'flughafen', ['module' => $this->id(), 'public' => true, 'icon' => 'plane', 'sort' => 50, 'in' => Extent::EVERY, 'visible' => fn (Context $c): bool => $this->node->extent()->isPlain($c->state) || $this->airports($c->state) !== [] || $this->mayManage($c)]);
         $ui->extend('entity', $this->entity(...));
-        $this->node->extent()->offer('flughafen', new AirportKit($this->node, $this), 20);
+        $kit = new AirportKit($this->node, $this);
+        $this->node->extent()->offer('flughafen', $kit, 20);
+        $this->node->extent()->tell(self::FLIGHT, $kit->news(...));
     }
 
     /** @return array<string, array<string, mixed>> Kennung → Flughafen */

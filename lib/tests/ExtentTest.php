@@ -113,6 +113,13 @@ final class ExtentTest extends TestCase
         $ida->get('bank');
         self::assertStringContainsString('100,00 NAT', $ida->html);
         self::assertStringContainsString('Karten', $ida->html);
+        // Nur wer Geld bekommt, erfährt davon. Die Leitung geht es nichts an.
+        $titles = static fn (array $land, string $account): array => \array_column($land[0]->notifications()->list($account), 'title');
+        self::assertContains('100,00 NAT von konto-max', $titles($b, 'konto-ida'));
+        self::assertSame([], $titles($a, 'konto-max'));
+        foreach ([[$a, 'konto-chefnavaria'], [$b, 'konto-chefbrauland']] as [$land, $account]) {
+            self::assertSame([], \preg_grep('/NAT|Überweis/', $titles($land, $account)));
+        }
 
         // Auch Briefe finden Mitglieder im anderen Land.
         $max->get('post/neu');
@@ -139,6 +146,7 @@ final class ExtentTest extends TestCase
         $max->submit('Überweisen', $order);
         $this->w->run(4, 60);
         self::assertStringContainsString('Die Überweisung an Ida kam zurück', $max->get('bank'));
+        self::assertContains('100,00 NAT an Ida kamen zurück', \array_column($a[0]->notifications()->list('konto-max'), 'title'));
         self::assertStringContainsString('1.000,00 NAT', $max->html);
 
         $bank = $b[0]->modules()->find('bank')->banks();
@@ -180,6 +188,9 @@ final class ExtentTest extends TestCase
         $b[2]->get('flughafen');
         $b[2]->submit('Genehmigen');
         self::assertStringContainsString('Landung genehmigt', $b[2]->html);
+        self::assertContains('Flug NA 101 möchte landen', \array_column($b[0]->notifications()->list('konto-chefbrauland'), 'title'));
+        $this->w->run();
+        self::assertContains('Flug NA 101 darf landen', \array_column($a[0]->notifications()->list('konto-max'), 'title'));
         // Abflug und Ankunft melden sich zur geplanten Zeit von selbst.
         $this->w->run(4, 3600);
         self::assertStringContainsString('In der Luft', $max->get('flughafen'));
