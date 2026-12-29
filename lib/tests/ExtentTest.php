@@ -125,6 +125,48 @@ final class ExtentTest extends TestCase
         self::assertStringContainsString('Das bist du selbst', $max->html);
     }
 
+    public function testMoneyComesBackWhenTheOtherLandNeedsAnAccountNumber(): void
+    {
+        [$a, $b] = $this->neighbours();
+        // Im anderen Land eröffnet jeder sein Konto selbst. So verhält sich auch eine ältere Fassung.
+        $b[0]->extent()->change($b[1], Extent::WHOLE);
+        $b[0]->members()->setAutomatic($b[1], false);
+        $ida = $b[0]->entities()->create($b[1], 'person', 'Ida', null, [], true, 'konto-ida');
+        $this->w->run();
+        $max = new Browser($a[0], $a[1], new TestSession('konto-max'));
+        $order = ['payee' => 'ida@brauland.example', 'amount' => ['amount' => '100', 'unit' => 'NAT@' . $a[1]->id]];
+        $max->get('bank');
+        $max->submit('Überweisen', $order);
+        $this->w->run(4, 60);
+        self::assertStringContainsString('Die Überweisung an Ida kam zurück', $max->get('bank'));
+        self::assertStringContainsString('1.000,00 NAT', $max->html);
+
+        $bank = $b[0]->modules()->find('bank')->banks();
+        $number = $bank->openAccount($b[1], $bank->central($b[1])->id, $ida)->number;
+        $max->submit('Überweisen', $order + ['to' => $number]);
+        $this->w->run(4, 60);
+        self::assertStringContainsString('900,00 NAT', $max->get('bank'));
+        self::assertStringContainsString('100,00 NAT', (new Browser($b[0], $b[1], new TestSession('konto-ida')))->get("bank/konten/{$number}"));
+    }
+
+    public function testOnlySeveralFiguresNeedAChoice(): void
+    {
+        [$node, $state, $chief] = $this->land('Navaria');
+        self::setUpPlain($chief);
+        $max = new Browser($node, $state, new TestSession('konto-max'));
+        $max->get('bank');
+        $figures = static fn (): array => \array_values($node->entities()->controlledBy('konto-max', $state));
+        self::assertFalse($node->members()->showsFigure($state, $figures()));
+        // Eine zweite Figur bekommt kein zweites Startguthaben.
+        $second = $node->entities()->create($state, 'person', 'Zweite', null, [], true, 'konto-max');
+        self::assertTrue($node->members()->showsFigure($state, $figures()));
+        $account = $node->modules()->find('bank')->banks()->welcome($state, $second);
+        self::assertSame([], \array_filter($node->modules()->find('bank')->ledger()->balances($state, $account->number), static fn (array $b): bool => (float)$b['amount'] > 0));
+        // Wer nicht mehr leitet, darf nichts mehr für das Land tun.
+        $former = new Browser($node, $state, new TestSession('konto-chefnavaria'));
+        self::assertStringNotContainsString('Kasse', $former->get('bank'));
+    }
+
     public function testFlightNeedsNoOffice(): void
     {
         [$a, $b] = $this->neighbours();

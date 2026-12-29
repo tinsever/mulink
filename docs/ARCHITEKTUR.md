@@ -10,7 +10,7 @@ Diese Seite erklärt, wie die Teile zusammenhängen und wer was liefert.
 | `lib/` | PHP-Bibliothek `MuLink\` (PHP ab 8.1.2). Protokoll, Fachlogik, Speicher und alle Seiten |
 | `modules/` | Fachmodule: `bank`, `wisim`, `boerse`, `flughafen`, `gesetzblatt`. Sie nutzen nur die Modulschnittstelle |
 | `app/` | Eigenständige PHP-Anwendung (Standalone) |
-| `woltlab/` | Pakete für WoltLab Suite 6.2 |
+| `woltlab/` | Paket für WoltLab Suite 6.2 |
 | `conformance/` | Unabhängiger Kompatibilitätstest in Node ohne Abhängigkeiten |
 | `examples/` | Automatische Brauerei, eigenes Bürgerportal und Bank mit eigenem Kontobuch über die Schnittstelle, eigenes Modul als WoltLab-Paket, zweite Spielwelt in Node |
 | `tests/` | Prüfungen über mehrere echte Server |
@@ -187,7 +187,7 @@ Ein Modul ist ein Ordner mit `module.json`:
 
 ```json
 {
-  "id": "wisim", "title": "Wirtschaft", "version": "0.9.0", "requires": "0.9.0", "description": "…",
+  "id": "wisim", "title": "Wirtschaft", "version": "0.10.0", "requires": "0.10.0", "description": "…",
   "class": "WiSim", "namespace": "MuLink\\WiSim", "source": "src",
   "scopes": { "wisim.produce": "Produktion steuern" }, "topics": { "trade.offer": "Angebote und Preislisten" },
   "capabilities": ["wisim"], "needs": ["bank"], "defaults": { "depth": "manual" }
@@ -197,6 +197,18 @@ Ein Modul ist ein Ordner mit `module.json`:
 Die Klasse erweitert `Modules\Module`: `boot()` meldet Hooks, Routen und Menüpunkte an, `tables()` beschreibt Tabellen, `activate(State)` und `tick(State)` laufen beim Einschalten und im Hintergrund. `types/*.json` lädt der Kern selbst. `offices` in `module.json` oder die Methode `offices()` liefern Vorlagen für Ämter, siehe [ENTWICKLER.md](ENTWICKLER.md). Seiten: `$this->node->ui()->route('wirtschaft/…', $handler, ['module' => $this->id(), 'nav' => '…'])`, Menü mit `nav()` (mit `under` als Unterpunkt), Übersicht mit `dashboard()`, erste Schritte neuer Figuren mit `step()`, Punkte für den Lagebericht mit `$this->node->alerts()->source()`, das neue Amt aus „Verwaltung aufbauen“ mit `$this->node->listen('administration.office', …)`, Anlässe für Landesnachrichten mit `$this->node->bulletin()->occasion()`, API-Pfade mit `$this->node->api()->route()`, jeder mit seiner Beschreibung (`Apps\Route`).
 
 Einstellungen stehen als `settings` in `module.json`, im selben Format wie Felder einer Vorgangsart. Die Verwaltung zeigt daraus ein Formular, `defaults` liefert die Vorgaben. Setzt ein Modul andere voraus (`needs`), schaltet `modules()->enable()` sie mit ein. Braucht ein Modul eine eigene Seite dafür, nennt `settingsRoute` ihren Pfad. Einträge in Registern findet ein Modul über `registers()->bySource($registerId, $quelle)` wieder und kann sie so gefahrlos mehrfach schreiben.
+
+### Umfang und Bausteine
+
+`$node->extent()` kennt den Umfang eines Staates: `einfach`, `wirtschaft` oder `staat`. Staaten ohne Eintrag haben alles.
+
+- `extent` in `module.json` nennt, ab welchem Umfang ein Modul mitspielt. Ohne Angabe gehört es zum ganzen Staat. Ein kleinerer Umfang schaltet das Modul aus und merkt es sich. Der größere schaltet es wieder ein.
+- `nav(…, ['in' => Extent::EVERY])` zeigt einen Menüpunkt auch im kleinen Umfang. Dort hat das Menü keine Gruppen. `small` gibt dem Punkt dort einen anderen Namen, `smallUnder` einen anderen Platz.
+- Ein Baustein (`Modules\Kit`) ist das, was jemand in der Einrichtung ankreuzt. `$node->extent()->offer('bank', new BankKit(…), 10)` meldet ihn an. Er nennt seine Felder mit Vorschlägen und richtet mit `start()` alles ein, ohne dass jemand Behörden oder Ämter sieht.
+- `$node->members()` legt im kleinen Umfang für jedes Mitglied beim ersten Besuch eine Figur an, die wie das Konto heißt. Betreiber dürfen für die Teilnehmer handeln, die ein Baustein mit `lead()` angelegt hat.
+- `Authority::share()` erlaubt allen Figuren einzelne Handlungen für einen Teilnehmer, etwa Flüge beim Flughafen anzumelden.
+
+Technisch ist auch ein kleiner Staat vollständig: Partner merken keinen Unterschied, das Protokoll ist dasselbe.
 
 ### Module, die aufeinander aufbauen
 

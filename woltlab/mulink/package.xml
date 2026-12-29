@@ -20,8 +20,8 @@
 	<excludedpackages>
 		<excludedpackage version="6.3.0 Alpha 1">com.woltlab.wcf</excludedpackage>
 		<!-- Bis 0.9 eigene Pakete. Ihre Module stecken jetzt hier, beides zusammen ginge nicht. -->
-		<excludedpackage>com.tinsever.wcf.mulink.bank</excludedpackage>
-		<excludedpackage>com.tinsever.wcf.wisim</excludedpackage>
+		<excludedpackage version="0.0.1">com.tinsever.wcf.mulink.bank</excludedpackage>
+		<excludedpackage version="0.0.1">com.tinsever.wcf.wisim</excludedpackage>
 	</excludedpackages>
 
 	<instructions type="install">

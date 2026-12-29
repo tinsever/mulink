@@ -1,8 +1,8 @@
 {
   "id": "gesetzblatt",
   "title": "Gesetzblatt",
-  "version": "0.9.0",
-  "requires": "0.9.0",
+  "version": "0.10.0",
+  "requires": "0.10.0",
   "description": "Führt das Gesetzesverzeichnis des Staates. Ratifizierte Verträge und verkündete Gesetze trägt es von selbst ein, gekündigte und aufgehobene kennzeichnet es.",
   "class": "Gesetzblatt",
   "namespace": "MuLink\\Gesetzblatt",

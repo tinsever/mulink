@@ -1,10 +1,8 @@
-# WoltLab-Pakete
+# WoltLab-Paket
 
 | Ordner | Paket | Inhalt |
 | --- | --- | --- |
-| `woltlab/mulink` | `com.tinsever.wcf.mulink` | Bibliothek, Seiten des Kerns, Module Flughafen und Gesetzblatt |
-| `woltlab/bank` | `com.tinsever.wcf.mulink.bank` | Modul Bank: Konten, Währungen, Überweisungen |
-| `woltlab/wisim` | `com.tinsever.wcf.wisim` | Module Wirtschaft (WiSim) und Börse, verlangt das Paket Bank |
+| `woltlab/mulink` | `com.tinsever.wcf.mulink` | Bibliothek, Seiten und alle Module |
 | `examples/woltlab-modul` | `com.example.wcf.staedte` | Beispiel für ein eigenes Modul |
 
 Voraussetzungen: WoltLab Suite Core 6.2 ab 6.2.7, PHP 8.1.2 bis 8.4, MySQL 8 oder MariaDB 10.5, HTTPS auf dem üblichen Port.
@@ -23,12 +21,12 @@ In den Ordnern liegt nur, was zum Forum gehört. Bibliothek, Module, `mu.css` un
 ## Einrichten
 
 1. Paket im ACP installieren.
-2. Unter „Apps“, „µLink“, „Übersicht“ den Staat einrichten. „Nur Bank“ lässt alles außer Konten, Überweisungen und Post weg.
+2. Unter „Apps“, „µLink“, „Übersicht“ dem Staat einen Namen geben. Danach fragt die Einrichtung im Forum nach dem Ziel.
 3. Wiederherstellungsdatei herunterladen und außerhalb des Servers aufbewahren.
 4. Selbsttest ausführen.
-5. In den Benutzergruppen festlegen, wer Figuren anlegt, wer zur Spielleitung gehört und wer Betreiber ist.
+5. Bei Bedarf in den Benutzergruppen festlegen, wer Figuren anlegt, wer zur Spielleitung gehört und wer Betreiber ist.
 
-Schlüssel, Partner, Zustellung, Module, Anwendungen und Sicherung liegen im Forum unter „Staat“, „Technik“. Das ACP verlinkt sie.
+Schlüssel, Partner, Zustellung, Module, Anwendungen und Sicherung liegen im Forum unter „Technik“, im kleinen Umfang unter „Einstellungen“, „Erweitert“. Das ACP verlinkt sie.
 
 ## Wie die Teile zusammenspielen
 

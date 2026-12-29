@@ -75,6 +75,6 @@ final class Staedte extends Module
                 \array_map(static fn (array $r): array => ['own' => $r['own_name'], 'partner' => $r['partner_name'], 'occasion' => $r['occasion'], 'since' => Inline::time((int)$r['since'], true)], $rows),
                 'Noch keine Partnerschaften.'
             ),
-        ], '', $c->figure() === null ? [] : [new Button('Partnerschaft vorschlagen', 'vorgaenge/neu/' . self::TYPE, [], 'handshake', true)]);
+        ], '', $c->principalOptions($this->node->definitions()->find(self::TYPE)?->scope('open'), ['institution']) === [] ? [] : [new Button('Partnerschaft vorschlagen', 'vorgaenge/neu/' . self::TYPE, [], 'handshake', true)]);
     }
 }

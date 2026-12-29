@@ -7,7 +7,7 @@ namespace MuLink;
 final class Version
 {
     /** Version der Software */
-    public const NUMBER = '0.9.0';
+    public const NUMBER = '0.10.0';
 
     /** Version des Protokolls */
     public const PROTOCOL = '1.0';

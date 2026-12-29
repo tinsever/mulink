@@ -380,6 +380,8 @@ Bevor der Staat der Empfängerbank `open` einträgt, prüft er in dieser Reihenf
 | Der Betrag hat nicht mehr Nachkommastellen als die Währung. | `invalid_data` |
 | Das Verrechnungslimit reicht, für die Bank des Zahlers und für ihren ganzen Staat (Abschnitt 6). | `limit_exceeded` |
 
+`payeeAccount` DARF statt einer Kontonummer die Kennung von `payee` enthalten. Der Zahler braucht die Kontonummer dann nicht zu kennen. Die Empfängerbank SOLL in diesem Fall das Girokonto dieses Empfängers bei ihr nehmen. Hat er keines oder kennt sie diese Angabe nicht, lehnt sie mit `unknown_recipient` ab. Der Zahler kann es dann mit der Kontonummer noch einmal versuchen.
+
 Führt die Bank kein Kontobuch, prüft sie nur die ersten beiden Punkte. Danach entscheidet ein Mensch mit `credit` oder `reject`.
 
 Lehnt sie ab, entsteht kein Eintrag. Niemand hat etwas gebucht, und die Vormerkung beim Zahler endet.

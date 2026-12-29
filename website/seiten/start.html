@@ -1,6 +1,6 @@
 <!-- {"titel":"Staat verbinden","text":"So kommt dein Staat ins µLink-Netz: mit WoltLab-Forum, auf normalem Webspace oder mit eigener Software.","bereich":""} -->
 <div class="say"><h1>In drei Etappen zum ersten Partner</h1><div><p>Installieren, Staat einrichten, verbinden. Programmieren musst du dafür nicht. Welche Version du nimmst, hängt nur davon ab, ob du ein WoltLab-Forum hast.</p><div class="go"><a class="btn main" href="#forum">Mit Forum</a><a class="btn" href="#webspace">Ohne Forum</a></div></div></div>
-<ol class="legs"><li><b>Installieren</b>Paket oder ZIP-Datei hochladen</li><li><b>Einrichten</b>Name, Behörden, erste Figur</li><li><b>Verbinden</b>Adresse eines anderen Staates eingeben</li></ol>
+<ol class="legs"><li><b>Installieren</b>Paket oder ZIP-Datei hochladen</li><li><b>Einrichten</b>Name eingeben, Ziel wählen</li><li><b>Verbinden</b>Adresse eines anderen Staates eingeben</li></ol>
 <!-- inhalt -->
 <section class="band sun" id="vorher"><div class="in">
   <h2>Das legst du dir bereit</h2>
@@ -16,17 +16,15 @@
   <p class="lead">Beide Programme können dasselbe und verbinden sich auch untereinander. Du kannst später vom einen zum anderen umziehen.</p>
   <div class="ways framed">
     <div class="way" id="forum"><h3>Mit WoltLab-Forum</h3><p>Deine Mitglieder nutzen ihre vorhandenen Konten.</p>
-      <ol><li>Sichere dein Forum.</li><li>Lade das Paket in der Administration unter „Pakete“ hoch.</li><li>Möchtest du Konten und Überweisungen, installiere auch das Paket Bank. Für Wirtschaft und Börse kommt danach das Paket WiSim dazu.</li><li>Gib deinem Staat einen Namen.</li><li>Lade die Wiederherstellungsdatei herunter.</li><li>Starte den Selbsttest. Er prüft, ob andere Server dein Forum erreichen.</li><li>Gib den Benutzergruppen die passenden Rechte.</li></ol>
+      <ol><li>Sichere dein Forum.</li><li>Lade das Paket in der Administration unter „Pakete“ hoch.</li><li>Gib deinem Staat einen Namen.</li><li>Wähle, was du machen möchtest.</li><li>Lade die Wiederherstellungsdatei herunter.</li><li>Starte den Selbsttest. Er prüft, ob andere Server dein Forum erreichen.</li></ol>
       <p class="need"><strong>Voraussetzung:</strong> WoltLab Suite ab 6.2.7, PHP 8.1.2 bis 8.4, MySQL ab 8.0 oder MariaDB ab 10.5.</p></div>
     <div class="way" id="webspace"><h3>Ohne Forum</h3><p>Die eigenständige Anwendung läuft auf normalem PHP-Webspace.</p>
-      <ol><li>Entpacke die ZIP-Datei auf deinem Rechner.</li><li>Lade den Inhalt auf deinen Webspace, auch die Datei <code>.htaccess</code>.</li><li>Öffne die Adresse im Browser.</li><li>Gib den Einrichtungscode ein. Er steht im Namen einer Datei im Ordner <code>daten</code>.</li><li>Lege dein Konto und deinen Staat an.</li><li>Lade die Wiederherstellungsdatei herunter.</li><li>Trage den angezeigten Cronjob bei deinem Anbieter ein.</li></ol>
+      <ol><li>Entpacke die ZIP-Datei auf deinem Rechner.</li><li>Lade den Inhalt auf deinen Webspace, auch die Datei <code>.htaccess</code>.</li><li>Öffne die Adresse im Browser.</li><li>Gib den Einrichtungscode ein. Er steht im Namen einer Datei im Ordner <code>daten</code>.</li><li>Lege dein Konto und deinen Staat an.</li><li>Lade die Wiederherstellungsdatei herunter.</li><li>Wähle, was du machen möchtest.</li><li>Trage den angezeigten Cronjob bei deinem Anbieter ein.</li></ol>
       <p class="need"><strong>Voraussetzung:</strong> PHP ab 8.1.2 mit 64 Bit. Eine Datenbank ist nicht nötig. MySQL ab 5.7.8 oder MariaDB ab 10.3 gehen auch.</p></div>
   </div>
   <div class="soon" id="downloads"><h3>Downloads, Version {{version}} (Beta)</h3>
     <ul>
-      <li><a href="{{paket}}/com.tinsever.wcf.mulink-{{version}}.tar">Paket fürs Forum</a>, reicht für den Anfang</li>
-      <li><a href="{{paket}}/com.tinsever.wcf.mulink.bank-{{version}}.tar">Paket Bank fürs Forum</a>, mit Konten und Überweisungen</li>
-      <li><a href="{{paket}}/com.tinsever.wcf.wisim-{{version}}.tar">Paket WiSim fürs Forum</a>, mit Wirtschaft und Börse, braucht das Paket Bank</li>
+      <li><a href="{{paket}}/com.tinsever.wcf.mulink-{{version}}.tar">Paket fürs Forum</a>, alles in einem</li>
       <li><a href="{{paket}}/mulink-standalone-{{version}}.zip">Eigenständige Anwendung</a>, alles in einer ZIP-Datei</li>
     </ul>
     <p>Sichere vorher dein Forum oder deinen Webspace. Fehler meldest du auf <a href="{{repo}}/issues">GitHub</a>, dort liegt auch der <a href="{{repo}}">Quelltext</a>.</p></div>
@@ -34,14 +32,19 @@
 </div></section>
 
 <section class="band rose" id="einrichten"><div class="in">
-  <h2>Den Staat einrichten</h2>
-  <ol class="chain"><li><b>Vorstellen</b>Name, Beschreibung und Flagge ausfüllen. Das sehen alle anderen Staaten.</li><li><b>Verwaltung aufbauen</b>Klein, Mittel oder Groß wählen und die Vorschau prüfen.</li><li><b>Ämter besetzen</b>Eine Figur kann vorläufig alle freien Ämter führen.</li><li><b>Mitspieler begrüßen</b>Ein Willkommenstext hilft neuen Figuren beim Einstieg.</li></ol>
+  <h2>Was möchtest du machen?</h2>
+  <p class="lead">Das fragt die Einrichtung. Du kannst klein anfangen und später mehr dazunehmen. Nichts geht dabei verloren.</p>
+  <div class="pick">
+    <div><h3>Einfach verbinden</h3><p>Bank, Flughafen oder Post, nur was du auswählst. Jedes Mitglied hat sofort ein Konto. Anträge und Behörden gibt es nicht.</p></div>
+    <div><h3>Mit Wirtschaft</h3><p>Dazu Firmen, Waren und ein Markt, auf Wunsch auch eine Börse.</p></div>
+    <div><h3>Ganzer Staat</h3><p>Dazu Behörden, Ausweise und Diplomatie. Für alle, die Verwaltung spielen wollen.</p></div>
+  </div>
 </div></section>
 
 <section class="band eco" id="verbinden"><div class="in">
   <h2>Mit dem ersten Staat verbinden</h2>
   <div class="two">
-    <div class="talky"><p>Frage den anderen Betreiber nach der Adresse seines Staates. Gib sie unter „Technik“, „Partner“ ein und prüfe sie genau. Die Anfrage geht sofort ab.</p><p>Sobald er zustimmt, können deine Figuren Post schreiben, Anträge stellen und Verträge verhandeln. Ob dein Staat den anderen auch anerkennt, ist eine eigene Entscheidung im Spiel.</p></div>
+    <div class="talky"><p>Frage den anderen Betreiber nach der Adresse seines Staates. Gib sie im letzten Schritt der Einrichtung ein oder später unter „Einstellungen“. Prüfe sie genau. Die Anfrage geht sofort ab.</p><p>Sobald er zustimmt, gehen Geld und Flüge hin und her. Spielt ihr ganze Staaten, könnt ihr auch Anträge stellen und Verträge verhandeln.</p></div>
     <div class="talky"><h3>Wenn es hakt</h3><p><strong>Andere finden dich nicht:</strong> Starte den Selbsttest. Meist fehlt HTTPS, oder der Server sperrt eine Datei.</p><p><strong>Post bleibt liegen:</strong> Oft läuft der Cronjob nicht, oder der Partner ist gerade nicht erreichbar.</p><p><a href="hilfe/installation.html#wenn-etwas-nicht-geht">Alle Probleme und Lösungen</a></p></div>
   </div>
 </div></section>

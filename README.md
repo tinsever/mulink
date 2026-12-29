@@ -6,9 +6,19 @@
 
 Es gibt keine Zentrale. Zwei Staaten verbinden sich direkt. Alles Wichtige ist unterschrieben und bleibt prüfbar, auch wenn einer der Server oder dieses Projekt verschwindet.
 
-**[Website](https://tinsever.github.io/mulink/)** · **[Herunterladen](https://github.com/tinsever/mulink/releases/latest)** · Version 0.9.0 ist eine Beta.
+**[Website](https://tinsever.github.io/mulink/)** · **[Herunterladen](https://github.com/tinsever/mulink/releases/latest)** · Version 0.10.0 ist eine Beta.
 
-## Was möchtest du tun?
+## Du entscheidest, wie viel es wird
+
+Die Einrichtung fragt nach deinem Ziel:
+
+- **Einfach verbinden:** Geld schicken, Flüge anmelden, Briefe schreiben. Mehr sehen deine Mitglieder nicht.
+- **Mit Wirtschaft:** dazu Firmen, Waren und ein Markt.
+- **Ganzer Staat:** dazu Behörden, Ausweise und Diplomatie.
+
+Du kannst klein anfangen und später mehr dazunehmen.
+
+## Wo geht es weiter?
 
 | Ziel | Einstieg |
 | --- | --- |
@@ -24,7 +34,7 @@ Es gibt keine Zentrale. Zwei Staaten verbinden sich direkt. Alles Wichtige ist u
 
 - **Spezifikation** (`spec/`): offener Standard mit Schemas, Beispielen und allen Vorgangsarten. Gemeinfrei.
 - **Eigenständige Anwendung** (`app/`): läuft auf normalem PHP-Webspace, Einrichtung im Browser.
-- **WoltLab-Pakete** (`woltlab/`): nutzen Konten, Rechte, Benachrichtigungen und Stil des Forums.
+- **WoltLab-Paket** (`woltlab/`): alles in einem, nutzt Konten, Rechte, Benachrichtigungen und Stil des Forums.
 - **Bibliothek** (`lib/`): Protokoll, Vorgänge, Identitäten, Post, Nachweise und Oberfläche in PHP. Beide Anwendungen bauen darauf auf.
 - **Module** (`modules/`): Bank, Wirtschaft (WiSim), Börse, Flughafen, Gesetzblatt. Jedes lässt sich weglassen. Die Wirtschaft braucht die Bank, die Börse braucht die Wirtschaft.
 - **Beispiele** (`examples/`): automatische Brauerei, eigenes Bürgerportal und Bank mit eigenem Kontobuch über die Schnittstelle, eigenes Modul als WoltLab-Paket, eine zweite Spielwelt in Node, die nur nach der Spezifikation entstand.
@@ -34,7 +44,7 @@ Es gibt keine Zentrale. Zwei Staaten verbinden sich direkt. Alles Wichtige ist u
 ```sh
 composer install --working-dir=lib
 scripts/build-app.sh        # eigenständige Anwendung
-scripts/build-woltlab.sh    # Pakete für WoltLab Suite 6.2
+scripts/build-woltlab.sh    # Paket für WoltLab Suite 6.2
 ```
 
 Die fertigen Dateien liegen in `dist/`. Zum Bauen brauchst du PHP ab 8.1.2, Composer und `zip`.

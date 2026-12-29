@@ -26,6 +26,17 @@ Was es schon gibt, bleibt unverändert. Du kannst die Seite deshalb jederzeit wi
 
 Eine einzelne Behörde legst du unter „Behörden und Ämter“ an. Für häufige Ämter gibt es dort Vorlagen.[[services: Unter „Leistungen“ bestimmst du, welche Anträge dein Staat annimmt und welche Behörde zuständig ist.]]
 
+## Mehr oder weniger davon
+<!-- einrichten/ziel | Zum Umfang -->
+
+Du bestimmst, wie viel dein Land können soll.
+
+- **Einfach verbinden:** nur die Bausteine, die du auswählst. Jedes Mitglied spielt eine Figur, die von selbst entsteht.
+[[wisim:- **Mit Wirtschaft:** dazu Firmen, Waren und ein Markt.
+]]- **Ganzer Staat:** dazu die ganze Verwaltung mit Behörden und Ämtern.
+
+Ein größerer Umfang behält alles, was da ist. Ein kleinerer blendet nur aus. Wächst dein Land später wieder, ist alles noch da.
+
 ## Mit anderen Staaten verbinden
 <!-- verwaltung/partner | Zu den Partnern -->
 

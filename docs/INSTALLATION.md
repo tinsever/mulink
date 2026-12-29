@@ -2,7 +2,7 @@
 
 Es gibt zwei Wege. Beide können dasselbe.
 
-- **Du hast ein WoltLab-Forum:** Installiere die Pakete. Deine Mitglieder nutzen ihre vorhandenen Konten.
+- **Du hast ein WoltLab-Forum:** Installiere das Paket. Deine Mitglieder nutzen ihre vorhandenen Konten.
 - **Du hast kein Forum:** Nimm die eigenständige Anwendung. Sie läuft auf normalem PHP-Webspace.
 
 Programmieren musst du in keinem Fall.
@@ -18,29 +18,40 @@ Programmieren musst du in keinem Fall.
 
 Ohne HTTPS können sich andere Staaten nicht mit dir verbinden. Welche Versionen wirklich geprüft sind, steht in [PRUEFEN.md](PRUEFEN.md).
 
+## Was möchtest du machen?
+
+Nach dem Namen fragt die Einrichtung nach deinem Ziel. Du kannst klein anfangen und später mehr dazunehmen.
+
+| Ziel | Das bekommen deine Mitglieder |
+| --- | --- |
+| **Einfach verbinden** | Bank, Flughafen oder Post, nur was du auswählst. Jedes Mitglied hat sofort ein Konto und kann Geld an Mitglieder und in andere Länder schicken. Anträge, Behörden und Ämter gibt es nicht. |
+| **Mit Wirtschaft** | Dazu Firmen, Waren und ein Markt. Du bestimmst, wie viel von selbst läuft. |
+| **Ganzer Staat** | Dazu Behörden, Ausweise, Diplomatie und alles Weitere. Hier beginnt die Arbeit erst, dafür kannst du Verwaltung spielen. |
+
+Alle Felder sind mit Vorschlägen gefüllt. Für den ersten Weg genügt es, dreimal weiterzuklicken und die Adresse deines Partners einzugeben.
+
+**Später ändern:** Öffne „Einstellungen“, „Umfang ändern“, beim ganzen Staat „Technik“, „Module“, „Umfang“. Ein größerer Umfang behält alles, was da ist. Ein kleinerer blendet nur aus und löscht nichts.
+
 ## Weg 1: WoltLab-Forum
 
 1. Sichere dein Forum.
 2. Öffne die Administrationsoberfläche. Wähle „Konfiguration“, „Pakete“, „Paket installieren“, „Paket hochladen“.
 3. Lade `com.tinsever.wcf.mulink-….tar` hoch und bestätige die Installation.
-4. Möchtest du Banken, Konten und Überweisungen, installiere auf demselben Weg `com.tinsever.wcf.mulink.bank-….tar`. Für Wirtschaft und Börse installiere danach zusätzlich `com.tinsever.wcf.wisim-….tar`.
-5. Öffne in der Administrationsoberfläche „Apps“, „µLink“, „Übersicht“. Gib deinem Staat einen Namen. Das Kürzel entsteht daraus. Prüfe es, denn es lässt sich später nicht ändern.
-6. Lade die Wiederherstellungsdatei herunter. Bewahre sie außerhalb des Servers auf.
-7. Starte den Selbsttest. Er prüft, ob andere Server dein Forum erreichen, und erklärt, was zu tun ist.
-8. Richte bei deinem Anbieter einen Cronjob ein, der jede Minute die Adresse aufruft, die der Selbsttest unter „Hintergrundlauf“ nennt. Ohne ihn stellt das Forum Post nur zu, wenn jemand eine Seite besucht. In einem gut besuchten Forum genügt das.
-9. Öffne „Benutzer“, „Benutzergruppen“ und bearbeite die passenden Gruppen. Die Rechte stehen jeweils im Abschnitt „µLink“.
+4. Öffne in der Administrationsoberfläche „Apps“, „µLink“, „Übersicht“. Gib deinem Staat einen Namen. Das Kürzel entsteht daraus. Prüfe es, denn es lässt sich später nicht ändern.
+5. Danach öffnet sich das Forum. Wähle dein Ziel und folge den Schritten.
+6. Lade die Wiederherstellungsdatei herunter. Der Knopf steht unter „Einstellungen“ und in der Administrationsoberfläche. Bewahre sie außerhalb des Servers auf.
+7. Starte in der Administrationsoberfläche den Selbsttest. Er prüft, ob andere Server dein Forum erreichen, und erklärt, was zu tun ist.
+8. Richte bei deinem Anbieter einen Cronjob ein, der jede Minute die Adresse aufruft, die der Selbsttest unter „Hintergrundlauf“ nennt. Ohne ihn stellt das Forum Nachrichten nur zu, wenn jemand eine Seite besucht. In einem gut besuchten Forum genügt das.
+
+Soll nicht jedes Mitglied mitspielen, öffne „Benutzer“, „Benutzergruppen“. Die Rechte stehen jeweils im Abschnitt „µLink“.
 
 | Recht | Wofür |
 | --- | --- |
 | „Kann Figuren anlegen“ | Mitglieder, die mitspielen dürfen |
-| „Gehört zur Spielleitung“ | Personen, die Behörden, Ämter und Leistungen führen. Moderatoren bekommen das Recht nicht von selbst. Bis du es einer Gruppe gibst, leiten nur die Betreiber den Staat. |
+| „Gehört zur Spielleitung“ | Personen, die neben den Betreibern alles im Land leiten. Moderatoren bekommen das Recht nicht von selbst. Bis du es einer Gruppe gibst, leiten nur die Betreiber den Staat. |
 | „Kann µLink betreiben“ | Betreiber, die Partner, Module, Schlüssel und Sicherungen verwalten |
 
-Im Forum gibt es jetzt den Bereich „Staat“. Alles Weitere erklärt dort die Seite „Hilfe“.
-
-**Bank, Wirtschaft und Börse nachträglich:** Installiere die Pakete wie oben, zuerst die Bank. Öffne dann im Bereich „Staat“ die Seite „Technik“, „Module“ und schalte die Module ein. Die Börse braucht die Wirtschaft, und die Wirtschaft braucht die Bank. Was fehlt, wird mit eingeschaltet.
-
-**Nur die Wirtschaft entfernen:** Deinstalliere `com.tinsever.wcf.wisim`. Banken, Konten und Buchungen bleiben.
+**Bank und Wirtschaft aus Version 0.9:** Bis dahin waren sie eigene Pakete. Jetzt steckt alles in einem. Lade vorher eine Sicherung herunter, deinstalliere die alten Pakete, installiere das neue und spiele die Sicherung ein.
 
 **Aktualisieren:** Installiere das neue Paket über das alte. Deine Daten bleiben erhalten.
 
@@ -51,9 +62,9 @@ Im Forum gibt es jetzt den Bereich „Staat“. Alles Weitere erklärt dort die 
 1. Entpacke `mulink-standalone-….zip` auf deinem Rechner.
 2. Lade den Inhalt des Ordners `mulink` auf deinen Webspace, auch die Datei `.htaccess`. Manche FTP-Programme blenden sie aus.
 3. Öffne die Adresse im Browser. Die Seite fragt nach dem Einrichtungscode. Er steht im Namen einer Datei, die jetzt im Ordner `daten` liegt. Heißt sie `einrichtungscode-ab3d-ef5h-jk7m.txt`, ist der Code `ab3d-ef5h-jk7m`. So kann niemand deine Installation übernehmen, der die Adresse vor dir findet.
-4. Folge den Schritten: Datenbank, dein Konto, dein Staat, Schlüssel. Bei der Datenbank kannst du die Vorgabe lassen. Notiere das Kennwort der täglichen Sicherungen. Es gilt für alle Sicherungen, die auf dem Server liegen. Lädst du selbst eine Sicherung herunter, wähle dafür ein eigenes.
+4. Folge den Schritten: Datenbank, dein Konto, dein Land, Schlüssel. Danach wählst du dein Ziel. Bei der Datenbank kannst du die Vorgabe lassen. Notiere das Kennwort der täglichen Sicherungen. Es gilt für alle Sicherungen, die auf dem Server liegen. Lädst du selbst eine Sicherung herunter, wähle dafür ein eigenes.
 5. Lade die Wiederherstellungsdatei herunter. Bewahre sie außerhalb des Servers auf.
-6. Richte bei deinem Anbieter den Cronjob ein, den die letzte Seite anzeigt. Er stellt Post zu und erledigt Fristen. Ohne ihn geschieht das nur, wenn jemand die Seite besucht.
+6. Richte bei deinem Anbieter den Cronjob ein. Unter „Einstellungen“ führt ein Hinweis zur passenden Seite. Er stellt Nachrichten zu und erledigt Fristen. Ohne ihn geschieht das nur, wenn jemand die Seite besucht.
 
 **Aktualisieren:** Unter „Technik“, „Server“ lädst du die neue ZIP-Datei hoch. Die Anwendung sichert vorher deine Daten. Klappt etwas nicht, stellt sie den alten Stand wieder her. Per FTP geht es auch: Überschreibe alle Dateien und lass den Ordner `daten` unberührt.
 
@@ -70,7 +81,7 @@ php bin/console einrichten --adresse=http://127.0.0.1:8000 --staat="Republik Lin
 php bin/console server --port=8000
 ```
 
-1. Der erste Befehl richtet alles ein und nennt das Kennwort des Kontos „Betreiber“ und das der Sicherungen. Notiere beide.
+1. Der erste Befehl richtet einen ganzen Staat ein, mit `--umfang=einfach` nur Bank und Flughafen. Er nennt das Kennwort des Kontos „Betreiber“ und das der Sicherungen. Notiere beide.
 2. Der zweite startet einen Testserver. Öffne `http://127.0.0.1:8000` und melde dich an. Strg+C beendet ihn.
 3. Der Testserver hat keinen Cronjob. Post, Meldungen an Programme und Fristen erledigst du in einem zweiten Fenster mit `php bin/console lauf`.
 
@@ -142,14 +153,14 @@ Auf derselben Seite steht, wie viele Abrufe bei anderen Servern gleichzeitig lau
 ## Der erste Partner
 
 1. Frage den anderen Betreiber nach der Adresse seines Staates.
-2. Öffne „Technik“, „Partner“ und gib die Adresse ein. Prüfe sie genau, die Anfrage geht sofort ab.
+2. Öffne „Einstellungen“, beim ganzen Staat „Technik“, „Partner“, und gib die Adresse ein. Prüfe sie genau, die Anfrage geht sofort ab.
 3. Der andere Betreiber nimmt die Anfrage an.
 
 Beide Seiten dürfen verschiedene Software benutzen. Ein Forum und eine eigenständige Anwendung verbinden sich genauso wie zwei Foren.
 
 ## Was dein Staat schon hat
 
-Du musst nicht alles nutzen. Unter „Technik“, „Module“, „Bereiche“ schaltest du einzelne Teile aus. Hat dein Staat schon ein Bürgerportal, bleibt es führend und lässt sich verbinden: [Ein vorhandenes Portal anschließen](ANSCHLIESSEN.md).
+Du musst nicht alles nutzen. Beim ganzen Staat schaltest du unter „Technik“, „Module“, „Bereiche“ einzelne Teile aus. Hat dein Staat schon ein Bürgerportal, bleibt es führend und lässt sich verbinden: [Ein vorhandenes Portal anschließen](ANSCHLIESSEN.md).
 
 ## Von einem Weg zum anderen wechseln
 

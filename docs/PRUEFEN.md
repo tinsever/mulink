@@ -26,7 +26,7 @@ Diese Prüfungen, außer den letzten beiden, laufen auch bei jedem Vorschlag auf
 
 ```sh
 scripts/test-matrix.sh                                   # alle Datenbanken und PHP-Fassungen
-tests/woltlab/check.sh --all                             # WoltLab-Pakete
+tests/woltlab/check.sh --all                             # WoltLab-Paket
 tests/gesamt/start.sh                                    # Forum, Anwendung und fremde Spielwelt zusammen
 ```
 
