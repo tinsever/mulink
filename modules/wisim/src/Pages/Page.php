@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MuLink\WiSim\Pages;
 
 use MuLink\Bank\Pages\Page as BankPage;
+use MuLink\Modules\Extent;
 use MuLink\Node;
 use MuLink\Ui\Block;
 use MuLink\Ui\Button;
@@ -25,6 +26,8 @@ abstract class Page extends BankPage
     protected const BASE = 'wirtschaft';
 
     protected const MODULE = 'wisim';
+
+    protected const EXTENTS = Extent::EVERY;
 
     public function __construct(Node $node, protected readonly WiSim $wisim)
     {

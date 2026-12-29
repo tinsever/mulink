@@ -166,6 +166,58 @@ final class Banks
         });
     }
 
+    /**
+     * Konto eines Mitglieds, solange Figuren von selbst entstehen: Es öffnet sich beim ersten Gebrauch, mit dem Startguthaben.
+     *
+     * @return Account|null null: Hier eröffnet jeder sein Konto selbst
+     */
+    public function welcome(State $state, Entity $member): ?Account
+    {
+        $central = $this->central($state);
+        if ($central === null || $member->kind !== 'person' || $member->stateId !== $state->id || !$this->bank->keeper()->isBuiltin($state) || !$this->node->members()->isAutomatic($state)) {
+            return null;
+        }
+        // Auch ein geschlossenes Konto zählt: Wer eines hatte, bekommt kein zweites mit neuem Startguthaben.
+        $known = $this->bank->ledger()->accounts($state, ['holders' => [$member->id], 'kinds' => ['current']]);
+        if ($known !== []) {
+            return $this->bank->ledger()->receiving($state, $member->id);
+        }
+
+        return $this->node->db->transaction(function () use ($state, $member, $central): Account {
+            $this->node->db->lock("bank:welcome:{$member->id}");
+            $known = $this->bank->ledger()->receiving($state, $member->id);
+            if ($known !== null) {
+                return $known;
+            }
+            $account = $this->openAccount($state, $central->id, $member);
+            $money = $this->bank->setting($state, 'startMoney');
+            // Das Startguthaben gibt es je Konto im Forum nur einmal, auch wenn jemand mehrere Figuren führt.
+            $owner = $this->node->entities()->accountsOf($member->id)[0] ?? '';
+            $key = 'start:' . \substr(\hash('sha256', "{$state->id}:{$owner}"), 0, 32);
+            if ($owner !== '' && Num::of($money)->isPositive() && $this->bank->ledger()->transaction($state, 'issue:' . $key) === null) {
+                $this->bank->currencies()->issue($state, Actor::system('Bank'), $account->currency, $account->number, $money, 'Startguthaben', $key);
+            }
+
+            return $account;
+        });
+    }
+
+    /** Bank in einem Partnerland, die Geld für diesen Empfänger annimmt. */
+    public function bankOf(State $state, Entity $payee): ?string
+    {
+        try {
+            foreach ($this->node->offers()->remote($payee->stateId) as $offer) {
+                if ($offer['type'] === 'bank.account') {
+                    return $offer['institution']['id'];
+                }
+            }
+        } catch (ProtocolError) {
+            // Gerade nicht erreichbar. Vielleicht ist die Bank schon bekannt.
+        }
+
+        return $this->inState($state, $payee->stateId)['id'] ?? null;
+    }
+
     /** Hat bei dieser Bank jemand ein Amt mit dieser Befugnis? */
     public function isStaffed(State $state, string $bankId, string $scope): bool
     {

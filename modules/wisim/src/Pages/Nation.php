@@ -112,7 +112,7 @@ final class Nation extends Page
     }
 
     /** Liest „80.000.000“ ebenso wie „80 Mio.“. */
-    private static function people(string $text, string $field): int
+    public static function people(string $text, string $field): int
     {
         $factor = 1;
         if (\preg_match('/^(.+?)\s*(tsd|mio|mrd|tausend|millionen|million|milliarden|milliarde)\.?$/iu', \trim($text), $m) === 1) {

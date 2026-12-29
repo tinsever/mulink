@@ -31,7 +31,7 @@ final class AlertScreen extends Screen
     /** Bekommt diese Person überhaupt je einen Punkt? */
     private static function concerns(Context $c): bool
     {
-        return $c->isGameMaster() || \array_filter($c->figures(), static fn (Entity $f): bool => $c->node->authority()->mandates($f->id) !== []) !== [];
+        return $c->isGameMaster() || \array_filter($c->figures(), static fn (Entity $f): bool => $c->node->authority()->officesOf($f->id) !== []) !== [];
     }
 
     /** Punkte für alle Figuren des Kontos: Wer ein Amt mit der zweiten Figur führt, soll es auch dann erfahren. @return list<Alert> */

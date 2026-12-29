@@ -147,12 +147,12 @@ final class AreasTest extends TestCase
         foreach ([false, true] as $installed) {
             $n = (new Neighbours([], $installed))->live();
             // Wer Module mitliefert, nennt sie auf ihrer eigenen Seite.
-            self::assertSame([], $this->words($n, self::MODULE_WORDS, 'Module', $installed ? '#^verwaltung/(module|protokoll)#' : '#^verwaltung/protokoll#'));
+            self::assertSame([], $this->words($n, self::MODULE_WORDS, 'Module', $installed ? '#^(verwaltung/(module|protokoll)|einrichten)#' : '#^verwaltung/protokoll#'));
         }
     }
 
     /** Die Beispiele zur Schnittstelle dürfen jede Vorgangsart nennen. Ihre Pfade prüft ein eigener Test. */
-    private const EXCEPT = '#^(verwaltung/(bereiche|module|protokoll|zustellung)|anwendungen/schnittstelle)#';
+    private const EXCEPT = '#^(verwaltung/(bereiche|module|protokoll|zustellung)|anwendungen/schnittstelle|einrichten)#';
 
     /** Ein ausgeschalteter Bereich ohne alte Daten hinterlässt kein Wort. */
     public function testSwitchedOffAreasLeaveNoWord(): void

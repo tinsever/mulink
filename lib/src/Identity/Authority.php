@@ -190,7 +190,8 @@ final class Authority
         }
         foreach ($mandates as $mandate) {
             if (self::covers($mandate['scopes'], $scope)) {
-                return ['office' => $mandate['title'], 'mandate' => $mandate['id']];
+                // Was alle dürfen, ist kein Amt. Im Protokoll steht dann nur die Figur.
+                return $mandate['id'] === '' ? [] : ['office' => $mandate['title'], 'mandate' => $mandate['id']];
             }
         }
         foreach (self::isState($principalId) ? $this->forState($actor->entity->id, Entity::stateOf($principalId)) : [] as $mandate) {
@@ -321,7 +322,54 @@ final class Authority
             $principalId === null ? [$holderId, $now, $now] : [$holderId, $now, $now, $principalId]
         );
 
-        return \array_map(self::row(...), $rows);
+        return [...\array_map(self::row(...), $rows), ...$this->shared($holderId, $principalId)];
+    }
+
+    // Befugnisse für alle
+
+    /**
+     * Gibt allen Figuren des Staates Befugnisse bei einem Teilnehmer, ohne dass jemand ein Amt braucht. Etwa: Jedes Mitglied darf
+     * am Flughafen Flüge anmelden. Eine leere Liste nimmt sie zurück.
+     *
+     * @param list<string> $scopes
+     */
+    public function share(State $state, string $principalId, array $scopes): void
+    {
+        $shared = (array)$this->node->settings->get($state->id, 'shared_scopes', []);
+        unset($shared[$principalId]);
+        if ($scopes !== []) {
+            $shared[$principalId] = self::cleanScopes($scopes);
+        }
+        $this->node->settings->set($state->id, 'shared_scopes', $shared === [] ? new \stdClass() : $shared);
+    }
+
+    /** @return list<string> Befugnisse, die alle Figuren bei diesem Teilnehmer haben */
+    public function sharedAt(State $state, string $principalId): array
+    {
+        return \array_values((array)(((array)$this->node->settings->get($state->id, 'shared_scopes', []))[$principalId] ?? []));
+    }
+
+    /** Gemeinsame Befugnisse in der Form von Mandaten. Sie stehen in keinem Profil, denn ein Amt sind sie nicht. @return list<array<string, mixed>> */
+    private function shared(string $holderId, ?string $principalId): array
+    {
+        $stateId = Entity::stateOf($holderId);
+        $shared = (array)$this->node->settings->get($stateId, 'shared_scopes', []);
+        $shared = $principalId === null ? $shared : \array_intersect_key($shared, [$principalId => 1]);
+        if ($shared === [] || $this->node->entities()->findLocal($holderId)?->kind !== 'person') {
+            return [];
+        }
+        $rows = [];
+        foreach ($shared as $id => $scopes) {
+            $principal = $this->node->entities()->findLocal((string)$id);
+            if ($principal !== null) {
+                $rows[] = [
+                    'id' => '', 'state_id' => $stateId, 'principal_id' => $principal->id, 'holder_id' => $holderId, 'position_id' => null, 'title' => 'Mitglied', 'scopes' => $scopes,
+                    'since' => 0, 'until' => null, 'ended_at' => null, 'note' => '', 'principal_name' => $principal->name, 'principal_kind' => $principal->kind, 'principal_acts_for_state' => $principal->actsForState,
+                ];
+            }
+        }
+
+        return $rows;
     }
 
     /** @return list<array<string, mixed>> */

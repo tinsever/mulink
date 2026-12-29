@@ -136,6 +136,9 @@ final class FigureScreen extends Screen
         $authority = $this->node->authority();
         $rows = [];
         foreach ($authority->mandates($figure->id) as $m) {
+            if ($m['id'] === '') {
+                continue; // Das dürfen alle. Abgeben lässt es sich nicht.
+            }
             $rows[] = [
                 'title' => $m['title'], 'principal' => self::principal($m), 'kind' => $m['position_id'] !== null ? 'Amt' : 'Vollmacht', 'until' => $m['until'] === null ? 'Unbefristet' : Inline::day((int)$m['until']),
                 'action' => Inline::post($m['position_id'] !== null ? 'Zurücktreten' : 'Niederlegen', $route, ['_form' => 'resign', 'mandate' => $m['id']], '', "„{$m['title']}“ wirklich aufgeben? Die Befugnisse enden sofort."),

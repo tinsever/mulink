@@ -30,7 +30,7 @@ final class Bank extends Module
     public const ACCOUNTS = 'bank.accounts';
 
     /** Einstellungen mit Vorgabe. Wer die Konten führt, steht in `Keeper`. */
-    public const DEFAULTS = ['clearingLimit' => '100000', 'overdraftLimit' => '100000'];
+    public const DEFAULTS = ['clearingLimit' => '100000', 'overdraftLimit' => '100000', 'startMoney' => '0'];
 
     /** @var array<string, object> */
     private array $services = [];
@@ -92,6 +92,7 @@ final class Bank extends Module
         $this->node->ui()->present('bank.account', $this->presentAccount(...));
         (new Api($this->node, $this))->register();
         (new FirstSteps($this->node, $this))->register();
+        $this->node->extent()->offer('bank', new BankKit($this->node, $this), 10);
         foreach (Pages\Page::ALL as $class) {
             (new $class($this->node, $this))->register($this->node->ui());
         }

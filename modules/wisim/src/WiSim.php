@@ -14,6 +14,7 @@ use MuLink\Bank\Payments;
 use MuLink\Bank\Tasks;
 use MuLink\Federation\State;
 use MuLink\Identity\Actor;
+use MuLink\Modules\Extent;
 use MuLink\Modules\Module;
 use MuLink\Node;
 use MuLink\Ui\Button;
@@ -63,6 +64,7 @@ final class WiSim extends Module
         foreach (Pages\Page::ALL as $class) {
             (new $class($this->node, $this))->register($this->node->ui());
         }
+        $this->node->extent()->offer(Extent::ECONOMY, new EconomyKit($this->node, $this), 30);
     }
 
     /** Was die Wirtschaft beim Bankmodul anmeldet. Das Bankmodul selbst kennt sie nicht. */

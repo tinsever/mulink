@@ -360,9 +360,22 @@ final class Payments
         return $account->formatted();
     }
 
-    /** Konto des Empfängers, wenn seine Bank ein Kontobuch führt. */
-    private function payeeAccount(State $state, string $bankId, string $number): ?Account
+    /**
+     * Konto des Empfängers, wenn seine Bank ein Kontobuch führt. Statt der Nummer darf der Auftrag auch den Empfänger selbst nennen.
+     * Dann gilt sein Konto bei dieser Bank.
+     */
+    private function payeeAccount(State $state, string $bankId, string $number, string $payeeId): ?Account
     {
+        if ($number === $payeeId && Entity::stateOf($payeeId) === $state->id) {
+            $payee = $this->node->entities()->findLocal($payeeId);
+            if ($payee !== null && $payee->status === 'active') {
+                $this->bank->banks()->welcome($state, $payee);
+            }
+            $accounts = $this->bank->ledger()->accounts($state, ['holders' => [$payeeId], 'bank' => $bankId, 'kinds' => ['current']]);
+            \usort($accounts, static fn (Account $a, Account $b): int => ($a->status !== 'active') <=> ($b->status !== 'active'));
+
+            return $accounts[0] ?? null;
+        }
         $account = $this->bank->ledger()->find($state, $number);
 
         return $account !== null && $account->bankId === $bankId ? $account : null;
@@ -399,7 +412,7 @@ final class Payments
 
                 return;
             }
-            $target = $this->payeeAccount($state, $p['payeeBank']['id'], (string)$case->value('payeeAccount', ''));
+            $target = $this->payeeAccount($state, $p['payeeBank']['id'], (string)$case->value('payeeAccount', ''), $p['payee']['id']);
             $accounts = \array_filter([$target?->number, ...\array_column($holds, 'account')]);
             $this->bank->ledger()->lock($state, $accounts);
             foreach ($accounts as $number) {
@@ -435,9 +448,10 @@ final class Payments
         if (!$this->bankRuns($state, $p['payeeBank']['id'])) {
             return;
         }
-        $account = $this->payeeAccount($state, $p['payeeBank']['id'], (string)$data['payeeAccount']);
+        $account = $this->payeeAccount($state, $p['payeeBank']['id'], (string)$data['payeeAccount'], $p['payee']['id']);
         if ($account === null || $account->kind !== 'current' || $account->status === 'closed') {
-            throw new ProtocolError('unknown_recipient', "Bei {$p['payeeBank']['name']} gibt es kein Konto {$data['payeeAccount']}.", ['field' => 'payeeAccount']);
+            $missing = $data['payeeAccount'] === $p['payee']['id'] ? "{$p['payee']['name']} hat bei {$p['payeeBank']['name']} noch kein Konto." : "Bei {$p['payeeBank']['name']} gibt es kein Konto {$data['payeeAccount']}.";
+            throw new ProtocolError('unknown_recipient', $missing, ['field' => 'payeeAccount']);
         }
         if ($account->holderId !== $p['payee']['id']) {
             throw new ProtocolError('unknown_recipient', "Das Konto {$account->formatted()} gehört nicht zu {$p['payee']['name']}.", ['field' => 'payee']);
@@ -542,7 +556,7 @@ final class Payments
         $this->bank->currencies()->learn($state, $asset);
         $payerBank = $case->party('payerBank');
         $payeeBank = $case->party('payeeBank');
-        $target = $payeeBank['state'] === $state->id ? $this->payeeAccount($state, $payeeBank['id'], (string)$case->value('payeeAccount', '')) : null;
+        $target = $payeeBank['state'] === $state->id ? $this->payeeAccount($state, $payeeBank['id'], (string)$case->value('payeeAccount', ''), $case->partyId('payee')) : null;
         $source = null;
         $lines = [];
         if ($payerBank['state'] === $state->id) {

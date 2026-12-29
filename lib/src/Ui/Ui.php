@@ -11,6 +11,7 @@ use MuLink\Http\Request;
 use MuLink\Http\Response;
 use MuLink\Identity\Entity;
 use MuLink\Modules\Areas;
+use MuLink\Modules\Extent;
 use MuLink\Node;
 use MuLink\Site\Menu;
 use MuLink\Support\ProtocolError;
@@ -119,7 +120,9 @@ final class Ui
     /**
      * Meldet einen Menüpunkt an.
      *
-     * @param array{icon?: string, sort?: int, visible?: callable, count?: callable, module?: string, area?: string, public?: bool, under?: string} $options
+     * @param array{icon?: string, sort?: int, visible?: callable, count?: callable, module?: string, area?: string, public?: bool, under?: string, in?: list<string>, small?: string} $options
+     *        small: Titel im kleinen Umfang, wo keine Gruppe ihn erklärt,
+     *        in: Umfänge, in denen es den Punkt gibt, siehe `Modules\Extent`. Ohne Angabe nur im ganzen Staat,
      *        under: Schlüssel eines anderen Punkts. Der Unterpunkt steht dann nicht im Menü, sondern als Knopf auf dessen Seite.
      */
     public function nav(string $group, string $key, string $title, string $route, array $options = []): void
@@ -247,10 +250,29 @@ final class Ui
         };
     }
 
+    /** Gehört der Punkt zum Umfang des Staates? @param array<string, mixed> $item */
+    private function fits(State $state, array $item): bool
+    {
+        return \in_array($this->node->extent()->of($state), $item['in'] ?? [Extent::WHOLE], true);
+    }
+
+    /**
+     * Seiten für Betreiber, die im kleinen Umfang nicht im Menü stehen.
+     *
+     * @return list<array{title: string, route: string}>
+     */
+    public function advanced(Context $c): array
+    {
+        $items = \array_filter($this->nav, fn (array $item): bool => $item['group'] === 'admin' && !$this->fits($c->state, $item) && $this->isVisible($c, ['in' => Extent::EVERY] + $item));
+
+        return \array_values(\array_map(static fn (array $item): array => ['title' => $item['title'], 'route' => $item['route']], $items));
+    }
+
     /** Gibt es den Punkt in diesem Staat? Wer ihn sieht, ist damit nicht gesagt. @param array<string, mixed> $item */
     private function exists(Context $c, array $item): bool
     {
-        return (!isset($item['module']) || $this->node->modules()->isActive($c->state, $item['module']))
+        return $this->fits($c->state, $item)
+            && (!isset($item['module']) || $this->node->modules()->isActive($c->state, $item['module']))
             && (!isset($item['area']) || $this->node->areas()->isBuiltin($c->state, $item['area']))
             && $this->reaches($c->state, $item['route']);
     }
@@ -319,6 +341,10 @@ final class Ui
      */
     private function arrange(Context $c, array $visible, bool $all = false): array
     {
+        if ($this->node->extent()->isPlain($c->state)) {
+            // So wenige Punkte brauchen keine Überschriften.
+            $visible = \array_map(static fn (array $item): array => ['group' => 'start', 'title' => $item['small'] ?? $item['title']] + $item, $visible);
+        }
         // Module melden ihre Punkte in der Reihenfolge ihrer Namen an. Es zählt die Reihenfolge, die sie nennen.
         \usort($visible, static fn (array $a, array $b): int => ($a['sort'] ?? 50) <=> ($b['sort'] ?? 50));
         $keys = \array_column($visible, 'key');
@@ -405,6 +431,7 @@ final class Ui
                 if (($o['operator'] ?? false) && !$session->isOperator()) {
                     throw UserError::denied('Die Technik verwalten nur die Betreiber.');
                 }
+                $this->node->members()->welcome($state, $session);
                 if ($o['gameMaster'] ?? false) {
                     $c->requireGameMaster();
                 }
@@ -506,7 +533,11 @@ final class Ui
         $item = $items[$page->nav] ?? null;
         $parent = $items[$item['under'] ?? ''] ?? null;
         $menu = $this->node->site()->menu;
-        if ($parent !== null && $this->isVisible($c, $parent)) {
+        if ($item !== null && $item['group'] === 'admin' && $this->node->extent()->isPlain($c->state) && !$this->fits($c->state, $item)) {
+            // Im kleinen Umfang führt nur diese Seite hierher.
+            $page->breadcrumbs = ['einstellungen' => 'Einstellungen'] + $page->breadcrumbs;
+            $page->nav = 'umfang';
+        } elseif ($parent !== null && $this->isVisible($c, $parent)) {
             $page->breadcrumbs = [$parent['route'] => $menu->title($c->state->id, $parent)] + $page->breadcrumbs;
             $page->nav = $parent['key'];
         } elseif ($item !== null && $item['route'] === $c->route) {

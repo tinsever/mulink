@@ -9,6 +9,7 @@ use MuLink\Boerse\Distributions;
 use MuLink\Boerse\Securities;
 use MuLink\Http\Response;
 use MuLink\Identity\Entity;
+use MuLink\Modules\Extent;
 use MuLink\Support\UserError;
 use MuLink\Ui\Block;
 use MuLink\Ui\Button;
@@ -27,7 +28,7 @@ final class Market extends Page
         $this->route($ui, 'boerse', $this->list(...), ['public' => true]);
         $this->route($ui, 'boerse/wertpapier/{id}', $this->show(...), ['public' => true]);
         $ui->nav('economy', 'boerse', 'Börse', 'boerse', [
-            'module' => 'boerse', 'public' => true, 'icon' => 'arrow-trend-up', 'sort' => 95,
+            'module' => 'boerse', 'public' => true, 'icon' => 'arrow-trend-up', 'sort' => 95, 'in' => Extent::EVERY,
             'visible' => fn (Context $c): bool => $this->boerse->isEnabled($c->state) && ($this->boerse->venue()->find($c->state) !== null || $c->isGameMaster() || $this->boerse->abroad()->markets($c->state) !== []),
         ]);
         $ui->extend('entity', function (Context $c, Entity $entity): array {

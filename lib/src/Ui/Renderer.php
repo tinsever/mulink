@@ -61,7 +61,7 @@ class Renderer
             'table' => $this->table($p['columns'], $p['rows'], $p['empty'], $p['caption']),
             'items' => $this->items($p['items'], $p['empty']),
             'form' => $this->form($p['route'], $p['fields'], $p['submit'], $p['options']),
-            'fieldset' => $this->fieldset($p['title'], $p['fields'], $p['intro'], $p['collapsed']),
+            'fieldset' => $this->fieldset($p['title'], $p['fields'], $p['intro'], $p['collapsed'], $p['optional'] ?? false),
             'facts' => $this->facts($p['facts']),
             'text' => $this->text($p['text'], $p['document']),
             'article' => '<div class="mu-text mu-article">' . Text::html($p['text'], 2) . '</div>',
@@ -660,14 +660,14 @@ class Renderer
     }
 
     /** @param list<Field> $fields */
-    protected function fieldset(string $title, array $fields, string $intro, bool $collapsed): string
+    protected function fieldset(string $title, array $fields, string $intro, bool $collapsed, bool $optional = false): string
     {
         $html = \implode('', \array_map(fn (Field|Block $f): string => $f instanceof Field ? $this->field($f) : $this->block($f), $fields));
         if ($collapsed) {
             return $this->details($title, ($intro === '' ? '' : '<p class="mu-intro">' . self::e($intro) . '</p>') . $html, false);
         }
 
-        return '<fieldset class="mu-fieldset"><legend>' . self::e($title) . '</legend>' . ($intro === '' ? '' : '<p class="mu-intro">' . self::e($intro) . '</p>') . $html . '</fieldset>';
+        return '<fieldset class="mu-fieldset' . ($optional ? ' mu-choice' : '') . '"><legend>' . self::e($title) . '</legend>' . ($intro === '' ? '' : '<p class="mu-intro">' . self::e($intro) . '</p>') . $html . '</fieldset>';
     }
 
     public function field(Field $f, string $form = ''): string

@@ -25,7 +25,7 @@ final class Overview extends Page
     public function register(Ui $ui): void
     {
         $this->route($ui, '', $this->show(...), 'start');
-        $this->nav($ui, 'start', 'Überblick', '', 'chart-line', 10);
+        $this->nav($ui, 'start', 'Überblick', '', 'chart-line', 10, ['small' => 'Wirtschaft']);
         // Die allgemeine Akte verweist auf die Seite, die alles im Zusammenhang zeigt.
         $ui->extend('case:trade.order', fn (Context $c, CaseFile $case): array => $this->wisim->isEnabled($c->state) ? [Block::notice('Mengen, Rechnungen und Zahlungen zu dieser Bestellung stehen auf einer eigenen Seite zusammen.', 'info', new Button('Bestellung öffnen', 'wirtschaft/bestellungen/' . $case->id, [], '', true))] : []);
         $ui->extend('case:trade.invoice', fn (Context $c, CaseFile $case): array => $this->wisim->isEnabled($c->state) ? [Block::notice('Bezahlen und prüfen kannst du auf der Rechnungsseite.', 'info', new Button('Rechnung öffnen', 'wirtschaft/rechnungen/' . $case->id, [], '', true))] : []);

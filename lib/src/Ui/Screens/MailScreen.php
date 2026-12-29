@@ -7,6 +7,7 @@ namespace MuLink\Ui\Screens;
 use MuLink\Http\Response;
 use MuLink\Identity\Entity;
 use MuLink\Mail\Mailbox;
+use MuLink\Modules\Extent;
 use MuLink\Support\Codec;
 use MuLink\Support\UserError;
 use MuLink\Ui\Block;
@@ -31,7 +32,7 @@ final class MailScreen extends Screen
         $ui->route('post/{id}', $this->read(...), $o);
         $ui->route('post/{id}/beleg', $this->evidence(...), $o);
         $ui->route('post/{id}/datei/{digest}', $this->file(...), $o);
-        $ui->nav('personal', 'post', 'Post', 'post', ['icon' => 'envelope', 'sort' => 10, 'area' => 'mail', 'count' => fn (Context $c): int => $this->node->mailbox()->unread(\array_keys(self::boxes($c)))]);
+        $ui->nav('personal', 'post', 'Post', 'post', ['icon' => 'envelope', 'sort' => 10, 'area' => 'mail', 'in' => Extent::EVERY, 'count' => fn (Context $c): int => $this->node->mailbox()->unread(\array_keys(self::boxes($c)))]);
     }
 
     /** Postfächer der aktiven Figur: das eigene und die ihrer Ämter. @return array<string, string> */

@@ -9,6 +9,7 @@ use MuLink\Federation\State;
 use MuLink\Http\Response;
 use MuLink\Identity\Actor;
 use MuLink\Identity\Entity;
+use MuLink\Modules\Extent;
 use MuLink\Modules\Module;
 use MuLink\Support\Clock;
 use MuLink\Support\ProtocolError;
@@ -25,7 +26,7 @@ use MuLink\Ui\Page;
  */
 final class Flughafen extends Module
 {
-    private const FLIGHT = 'mulink.flughafen:flight';
+    public const FLIGHT = 'mulink.flughafen:flight';
 
     private const TOPIC = 'mulink.flughafen:flight.status';
 
@@ -46,15 +47,19 @@ final class Flughafen extends Module
             ? null : 'Einen Flug meldet nur ein Flughafen, an dem er startet oder landet.');
         $ui = $this->node->ui();
         $o = ['module' => $this->id(), 'nav' => 'flughafen'];
-        $ui->route('flughafen', $this->board(...), $o + ['public' => true]);
+        $plain = new Plain($this->node, $this);
+        $ui->route('flughafen', fn (Context $c): Page|Response => $this->node->extent()->isPlain($c->state) ? $plain->board($c) : $this->board($c), $o + ['public' => true]);
+        $ui->route('flughafen/anmelden', $plain->file(...), $o + ['figure' => true]);
         $ui->route('flughafen/ziele', $this->destinations(...), $o);
         $ui->route('flughafen/verwaltung', $this->manage(...), $o);
         $ui->nav('state', 'flughafen', 'Flughafen', 'flughafen', ['module' => $this->id(), 'public' => true, 'icon' => 'plane', 'sort' => 50, 'visible' => fn (Context $c): bool => $this->airports($c->state) !== [] || $this->mayManage($c)]);
+        $ui->nav('state', 'flughafen-einfach', 'Flughafen', 'flughafen', ['module' => $this->id(), 'public' => true, 'icon' => 'plane', 'sort' => 30, 'in' => Extent::SMALL]);
         $ui->extend('entity', $this->entity(...));
+        $this->node->extent()->offer('flughafen', new AirportKit($this->node, $this), 20);
     }
 
     /** @return array<string, array<string, mixed>> Kennung → Flughafen */
-    private function airports(State $state): array
+    public function airports(State $state): array
     {
         return \array_column($this->node->db->all("SELECT a.*, e.name FROM {flughafen_airport} a JOIN {entity} e ON e.id = a.entity_id WHERE a.state_id = ? AND e.status = 'active' ORDER BY a.code", [$state->id]), null, 'entity_id');
     }
@@ -211,6 +216,16 @@ final class Flughafen extends Module
         return new Page('Wohin geht der Flug?', $blocks, '', [], ['flughafen' => 'Flughafen']);
     }
 
+    /** Nimmt einen Flughafen auf die Tafel. Partner finden ihn über seine Leistung. */
+    public function add(State $state, Entity $operator, string $code, string $city): void
+    {
+        $city = \mb_substr($city, 0, 100);
+        $this->node->db->transaction(function () use ($state, $operator, $code, $city): void {
+            $offer = $this->node->offers()->save($state, null, $operator, self::FLIGHT, 'Landung in ' . $city, 'Hier meldest du einen Flug zu diesem Flughafen an.');
+            $this->node->db->insert('flughafen_airport', ['entity_id' => $operator->id, 'state_id' => $state->id, 'code' => $code, 'city' => $city, 'offer_id' => $offer]);
+        });
+    }
+
     private function manage(Context $c): Page|Response
     {
         if (!$this->mayManage($c)) {
@@ -239,10 +254,7 @@ final class Flughafen extends Module
             if (isset($airports[$entity->id]) || \in_array($code, \array_column($airports, 'code'), true)) {
                 throw new UserError('Diesen Flughafen oder dieses Kürzel gibt es schon.', 'code');
             }
-            $this->node->db->transaction(function () use ($c, $entity, $code): void {
-                $offer = $this->node->offers()->save($c->state, null, $entity, self::FLIGHT, 'Landung in ' . \mb_substr($c->post('city'), 0, 100), 'Hier meldest du einen Flug zu diesem Flughafen an.');
-                $this->node->db->insert('flughafen_airport', ['entity_id' => $entity->id, 'state_id' => $c->state->id, 'code' => $code, 'city' => \mb_substr($c->post('city'), 0, 100), 'offer_id' => $offer]);
-            });
+            $this->add($c->state, $entity, $code, $c->post('city'));
 
             return $c->redirect('flughafen/verwaltung', 'Der Flughafen ist eröffnet.');
         }

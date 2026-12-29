@@ -12,6 +12,7 @@ use MuLink\Cases\CaseFile;
 use MuLink\Http\Response;
 use MuLink\Identity\Actor;
 use MuLink\Identity\Entity;
+use MuLink\Modules\Extent;
 use MuLink\Node;
 use MuLink\Support\UserError;
 use MuLink\Ui\Block;
@@ -28,13 +29,16 @@ use MuLink\Ui\Ui;
  */
 abstract class Page
 {
-    public const ALL = [Accounts::class, Banks::class, Settings::class];
+    public const ALL = [Own::class, Accounts::class, Banks::class, Settings::class];
 
     /** Erster Teil der Adressen */
     protected const BASE = 'bank';
 
     /** Kennung des Moduls. Mit ihr beginnen auch die Schlüssel der Menüpunkte. */
     protected const MODULE = 'bank';
+
+    /** Umfänge, in denen die Seiten im Menü stehen, siehe `Extent`. Im kleinen ersetzt „Dein Konto“ die Bankseiten. */
+    protected const EXTENTS = [Extent::WHOLE];
 
     protected const PER_PAGE = 30;
 
@@ -53,7 +57,7 @@ abstract class Page
     /** Menüpunkt. Mit `under` steht er als Knopf auf der Seite eines anderen Punkts. @param array<string, mixed> $options */
     protected function nav(Ui $ui, string $key, string $title, string $pattern, string $icon, int $sort, array $options = []): void
     {
-        $ui->nav('economy', static::MODULE . '-' . $key, $title, static::BASE . ($pattern === '' ? '' : '/' . $pattern), ['icon' => $icon, 'sort' => $sort, 'module' => static::MODULE] + $options);
+        $ui->nav('economy', static::MODULE . '-' . $key, $title, static::BASE . ($pattern === '' ? '' : '/' . $pattern), $options + ['icon' => $icon, 'sort' => $sort, 'module' => static::MODULE, 'in' => static::EXTENTS]);
     }
 
     // Rechte

@@ -6,6 +6,7 @@ namespace MuLink\Ui\Screens;
 
 use MuLink\Http\Response;
 use MuLink\Http\Url;
+use MuLink\Modules\Extent;
 use MuLink\Site\Home;
 use MuLink\Ui\Block;
 use MuLink\Ui\Button;
@@ -25,7 +26,10 @@ final class Start extends Screen
         $this->sections($this->node->site()->home);
         $ui->nav('start', 'start', 'Übersicht', '', ['icon' => 'house', 'sort' => 0, 'public' => true]);
         $ui->nav('start', 'mitteilungen', 'Mitteilungen', 'mitteilungen', [
-            'icon' => 'bell', 'sort' => 10, 'count' => fn (Context $c): int => $this->node->notifications()->unread($c->accountId()),
+            'icon' => 'bell', 'sort' => 10, 'in' => Extent::EVERY,
+            // Im kleinen Umfang steht der Punkt nur da, wenn es etwas zu lesen gibt.
+            'visible' => fn (Context $c): bool => !$this->node->extent()->isPlain($c->state) || $this->node->notifications()->unread($c->accountId()) > 0,
+            'count' => fn (Context $c): int => $this->node->notifications()->unread($c->accountId()),
         ]);
     }
 
@@ -43,8 +47,18 @@ final class Start extends Screen
         $home->section('partner', 'Verbundene Staaten', $this->partners(...), ['sort' => 80, 'on' => false, 'hint' => 'Mit Wappen oder Flagge']);
     }
 
-    private function overview(Context $c): Page
+    private function overview(Context $c): Page|Response
     {
+        $extent = $this->node->extent();
+        if ($c->session->accountId() !== null) {
+            if ($c->isGameMaster() && $extent->isBeginning($c->state)) {
+                return $c->redirect(ExtentScreen::SETUP);
+            }
+            $home = $extent->isPlain($c->state) ? $extent->home($c->state) ?? ($c->isGameMaster() ? ExtentScreen::SETTINGS : null) : null;
+            if ($home !== null) {
+                return Response::redirect($c->url($home), 303);
+            }
+        }
         $blocks = [];
         if ($c->session->accountId() !== null && $c->figure() === null && $c->session->mayCreateFigures()) {
             $blocks[] = Block::notice('Du hast noch keine Figur. ' . $this->purpose($c), 'info', new Button('Figur anlegen', 'figuren/neu', [], 'plus', true));

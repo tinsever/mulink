@@ -201,6 +201,8 @@ a.mu-tile:hover { outline: 1px solid var(--mu-accent); }
 .mu-field > label:not(.mu-check), .mu-field-group > legend { display: block; font-weight: 600; margin-bottom: .3rem; padding: 0; }
 .mu-field-group, .mu-fieldset { border: 0; padding: 0; margin: 0 0 1.125rem; min-width: 0; }
 .mu-fieldset { margin: 1.5rem 0; }
+/* Baustein der Einrichtung: Ohne das Kästchen am Anfang bleiben seine Felder verborgen. */
+.mu-choice:has(.mu-check input:not(:checked)) > .mu-field ~ .mu-field { display: none; }
 .mu-fieldset > legend { font-family: var(--mu-font-heading, inherit); font-size: 1.125rem; font-weight: 700; padding: 0; margin-bottom: .5rem; }
 .mu-optional { font-weight: 400; font-size: .8125rem; }
 .mu-help, .mu-error { display: block; font-size: .8125rem; margin-top: .3rem; }

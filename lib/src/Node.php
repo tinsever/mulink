@@ -76,6 +76,7 @@ final class Node
             $this->diplomacy();
             $this->portals();
             $this->incomingFeeds();
+            $this->extent()->offer('post', new Mail\MailKit($this), 90);
             $this->jobs()->on('subscribe-defaults', function ($state, array $p): void {
                 foreach ($this->peers()->offers($p['peer'], 'events') ? Events\Events::DEFAULT_SUBSCRIPTIONS : [] as $topic) {
                     if ($this->areas()->hasTopic($state, $topic)) {
@@ -226,6 +227,16 @@ final class Node
     public function areas(): Modules\Areas
     {
         return $this->service(Modules\Areas::class);
+    }
+
+    public function extent(): Modules\Extent
+    {
+        return $this->service(Modules\Extent::class);
+    }
+
+    public function members(): Identity\Members
+    {
+        return $this->service(Identity\Members::class);
     }
 
     public function apps(): Apps\Apps

@@ -12,7 +12,7 @@ final class Registry
     private const SCREENS = [
         Start::class, AlertScreen::class, BulkScreen::class, CaseScreen::class, MailScreen::class, BulletinScreen::class, FeedScreen::class, NewsScreen::class, WorldScreen::class, AdministrationScreen::class,
         StateScreen::class, FirstStepsScreen::class, FigureScreen::class, CredentialScreen::class, LoginScreen::class,
-        SystemScreen::class, SiteScreen::class, LimitScreen::class, NetworkScreen::class, ApiScreen::class, AiScreen::class, ToolScreen::class, AreaScreen::class, PortalScreen::class, HelpScreen::class,
+        SystemScreen::class, SiteScreen::class, LimitScreen::class, NetworkScreen::class, ApiScreen::class, AiScreen::class, ToolScreen::class, AreaScreen::class, ExtentScreen::class, PortalScreen::class, HelpScreen::class,
     ];
 
     public static function register(Ui $ui): void
