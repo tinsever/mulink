@@ -198,6 +198,7 @@ final class MulinkPage extends AbstractPage
             }
         }
 
+        $figure = $node->members()->showsFigure($this->state, $context->figures()) ? $context->figure() : null;
         WCF::getTPL()->assign([
             'mulinkPage' => $this->page,
             'mulinkContent' => $content,
@@ -210,9 +211,9 @@ final class MulinkPage extends AbstractPage
             'mulinkFooter' => \array_map(static fn (array $link): array => $link + ['link' => $context->url($link['route'])], $node->site()->pages->footer($this->state->id, $context->session->accountId() !== null)),
             'mulinkState' => $this->state,
             'mulinkStates' => $states,
-            'mulinkFigure' => $context->figure(),
-            'mulinkFigureAvatar' => $context->figure() === null ? '' : $renderer->avatar($context->figure()),
-            'mulinkFigureLink' => $context->figure() === null ? '' : $context->url('figuren/' . $context->figure()->id),
+            'mulinkFigure' => $figure,
+            'mulinkFigureAvatar' => $figure === null ? '' : $renderer->avatar($figure),
+            'mulinkFigureLink' => $figure === null ? '' : $context->url('figuren/' . $figure->id),
             'mulinkFigures' => $figures,
             'mulinkFiguresLink' => $context->url('figuren'),
             'mulinkSwitchLink' => $context->url('figur-wechseln'),

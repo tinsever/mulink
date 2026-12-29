@@ -29,10 +29,9 @@
 			<item name="wcf.acp.mulink.cli.sure"><![CDATA[All current µLink data will be replaced. Type “yes” to continue]]></item>
 			<item name="wcf.acp.mulink.cli.usage"><![CDATA[Usage: mulink sichern FILE to create a backup or mulink einspielen FILE to restore one]]></item>
 			<item name="wcf.acp.mulink.done.moved"><![CDATA[The move is confirmed. Your partners will receive the new address.]]></item>
-			<item name="wcf.acp.mulink.done.new"><![CDATA[Your state has been created. Download the recovery file now.]]></item>
 			<item name="wcf.acp.mulink.done.restored"><![CDATA[Your state is back. Open cases are now being synchronized with your partners.]]></item>
 			<item name="wcf.acp.mulink.empty"><![CDATA[No state has been set up yet]]></item>
-			<item name="wcf.acp.mulink.empty.text"><![CDATA[<p>The setup takes about five minutes:</p><ol><li>You name your state and choose modules.</li><li>You download the recovery file and store it safely.</li><li>The self-test checks whether other states can reach you.</li></ol><p>Your state will then be available at the address <kbd>{$newAddress}</kbd>.</p><p>Have you used µLink somewhere else before? Then restore your backup.</p>]]></item>
+			<item name="wcf.acp.mulink.empty.text"><![CDATA[<p>The setup takes about five minutes:</p><ol><li>You name your state.</li><li>The setup asks what you want to do: just connect, add an economy, or run a whole state.</li><li>You download the recovery file and store it safely.</li><li>The self-test checks whether other states can reach you.</li></ol><p>Your state will then be available at the address <kbd>{$newAddress}</kbd>.</p><p>Have you used µLink somewhere else before? Then restore your backup.</p>]]></item>
 			<item name="wcf.acp.mulink.error"><![CDATA[{$message}]]></item>
 			<item name="wcf.acp.mulink.file"><![CDATA[File .well-known/mulink.json]]></item>
 			<item name="wcf.acp.mulink.file.apache"><![CDATA[Rule for Apache]]></item>
@@ -48,7 +47,7 @@
 			<item name="wcf.acp.mulink.moved.text"><![CDATA[<p>Before: <kbd>{$oldAddress}</kbd><br>Now: <kbd>{$newAddress}</kbd></p><ul><li><strong>The forum has moved.</strong> Confirm the move. All partners receive the new address, cases and records remain valid.</li><li><strong>This is a test copy.</strong> Do nothing. That way the copy does not send messages on behalf of the real state.</li></ul>]]></item>
 			<item name="wcf.acp.mulink.moved.title"><![CDATA[Move or copy?]]></item>
 			<item name="wcf.acp.mulink.next"><![CDATA[Next Steps]]></item>
-			<item name="wcf.acp.mulink.next.text"><![CDATA[<ol><li>Run the <a href="{link controller='MulinkSelfTest'}{/link}">self-test</a>.</li><li>Review the <a href="{link controller='UserGroupList'}{/link}">user groups</a>: who is a game master, and who may create characters?</li><li><a href="{$administrationUrl}">Set up the administration.</a> This creates agencies, offices, and services in one step.</li><li><a href="{$peersUrl}">Connect to another state.</a> All you need is its address.</li></ol>]]></item>
+			<item name="wcf.acp.mulink.next.text"><![CDATA[<ol>{if $beginning}<li><a href="{$setupUrl}">Finish the setup.</a> It asks what you need.</li>{/if}<li>Run the <a href="{link controller='MulinkSelfTest'}{/link}">self-test</a>.</li>{if !$plain}<li>Review the <a href="{link controller='UserGroupList'}{/link}">user groups</a>: who is a game master, and who may create characters?</li><li><a href="{$administrationUrl}">Set up the administration.</a> This creates agencies, offices, and services in one step.</li>{/if}<li><a href="{$peersUrl}">Connect to another state.</a> All you need is its address.</li></ol>]]></item>
 			<item name="wcf.acp.mulink.overview"><![CDATA[µLink]]></item>
 			<item name="wcf.acp.mulink.overview.description"><![CDATA[Connects your state with other micronations.]]></item>
 			<item name="wcf.acp.mulink.overview.open"><![CDATA[Open in Forum]]></item>
@@ -112,20 +111,9 @@
 			<item name="wcf.acp.mulink.selfTest.wellKnown.missing"><![CDATA[µLink is not allowed to create the file. Below you find the finished content and a rule that works without a file.]]></item>
 			<item name="wcf.acp.mulink.selfTest.wellKnown.ok"><![CDATA[Other states find your profile at <kbd>{$url}</kbd>.]]></item>
 			<item name="wcf.acp.mulink.setup"><![CDATA[Set Up State]]></item>
-			<item name="wcf.acp.mulink.setup.description"><![CDATA[Description]]></item>
-			<item name="wcf.acp.mulink.setup.description.description"><![CDATA[Other states see this text in your profile.]]></item>
-			<item name="wcf.acp.mulink.setup.extent"><![CDATA[Scope]]></item>
-			<item name="wcf.acp.mulink.setup.extent.bank"><![CDATA[Bank only: accounts, currency, transfers and mail]]></item>
-			<item name="wcf.acp.mulink.setup.extent.choice"><![CDATA[What do you need?]]></item>
-			<item name="wcf.acp.mulink.setup.extent.description"><![CDATA[With “Bank only”, all other areas are disabled, such as visas, diplomacy and news. You can enable them at any time in the administration of the state.]]></item>
-			<item name="wcf.acp.mulink.setup.extent.whole"><![CDATA[Whole state: all areas]]></item>
 			<item name="wcf.acp.mulink.setup.handle"><![CDATA[Short Name]]></item>
 			<item name="wcf.acp.mulink.setup.handle.description"><![CDATA[Lowercase letters, digits and hyphens. It is part of technical addresses and cannot be changed later. If left empty, it is derived from the name.]]></item>
-			<item name="wcf.acp.mulink.setup.intro"><![CDATA[Everything except the short name can be changed later.]]></item>
-			<item name="wcf.acp.mulink.setup.module"><![CDATA[{$title}]]></item>
-			<item name="wcf.acp.mulink.setup.module.description"><![CDATA[{$description}{if $needs} Also enables {$needs}.{/if}]]></item>
-			<item name="wcf.acp.mulink.setup.modules"><![CDATA[Modules]]></item>
-			<item name="wcf.acp.mulink.setup.modules.description"><![CDATA[Modules add cases for specific fields. You can enable and disable them at any time.]]></item>
+			<item name="wcf.acp.mulink.setup.intro"><![CDATA[Next, you choose what you want to do. Everything except the short name can be changed later.]]></item>
 			<item name="wcf.acp.mulink.setup.name"><![CDATA[Name of the State]]></item>
 			<item name="wcf.acp.mulink.setup.name.description"><![CDATA[The suggestion is taken from the title of your forum.]]></item>
 			<item name="wcf.acp.mulink.setup.state"><![CDATA[Your State]]></item>

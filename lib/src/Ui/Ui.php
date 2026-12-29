@@ -120,8 +120,8 @@ final class Ui
     /**
      * Meldet einen Menüpunkt an.
      *
-     * @param array{icon?: string, sort?: int, visible?: callable, count?: callable, module?: string, area?: string, public?: bool, under?: string, in?: list<string>, small?: string} $options
-     *        small: Titel im kleinen Umfang, wo keine Gruppe ihn erklärt,
+     * @param array{icon?: string, sort?: int, visible?: callable, count?: callable, module?: string, area?: string, public?: bool, under?: string, in?: list<string>, small?: string, smallUnder?: string} $options
+     *        small: Titel im kleinen Umfang, wo keine Gruppe ihn erklärt, smallUnder: sein Platz dort,
      *        in: Umfänge, in denen es den Punkt gibt, siehe `Modules\Extent`. Ohne Angabe nur im ganzen Staat,
      *        under: Schlüssel eines anderen Punkts. Der Unterpunkt steht dann nicht im Menü, sondern als Knopf auf dessen Seite.
      */
@@ -343,7 +343,7 @@ final class Ui
     {
         if ($this->node->extent()->isPlain($c->state)) {
             // So wenige Punkte brauchen keine Überschriften.
-            $visible = \array_map(static fn (array $item): array => ['group' => 'start', 'title' => $item['small'] ?? $item['title']] + $item, $visible);
+            $visible = \array_map(static fn (array $item): array => ['group' => 'start', 'title' => $item['small'] ?? $item['title'], 'under' => $item['smallUnder'] ?? $item['under'] ?? null] + $item, $visible);
         }
         // Module melden ihre Punkte in der Reihenfolge ihrer Namen an. Es zählt die Reihenfolge, die sie nennen.
         \usort($visible, static fn (array $a, array $b): int => ($a['sort'] ?? 50) <=> ($b['sort'] ?? 50));

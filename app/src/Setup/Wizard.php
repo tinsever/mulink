@@ -6,9 +6,9 @@ namespace MuLink\Standalone\Setup;
 
 use MuLink\Config;
 use MuLink\Federation\State;
+use MuLink\Federation\States;
 use MuLink\Http\Request;
 use MuLink\Http\Response;
-use MuLink\Modules\Areas;
 use MuLink\Node;
 use MuLink\Standalone\Accounts\WebSession;
 use MuLink\Standalone\App;
@@ -40,7 +40,7 @@ use MuLink\Ui\Page;
  */
 final class Wizard
 {
-    private const TITLES = ['datenbank' => 'Datenbank', 'konto' => 'Dein Konto', 'staat' => 'Dein Staat', 'sicherung' => 'Sicherung', 'schluessel' => 'Schlüssel'];
+    private const TITLES = ['datenbank' => 'Datenbank', 'konto' => 'Dein Konto', 'staat' => 'Dein Land', 'sicherung' => 'Sicherung', 'schluessel' => 'Schlüssel'];
     private const WAYS = ['neu' => ['datenbank', 'konto', 'staat', 'schluessel'], 'sicherung' => ['datenbank', 'sicherung', 'schluessel']];
 
     private readonly SetupSession $session;
@@ -237,26 +237,17 @@ final class Wizard
 
     private function state(Context $c): Page|Response
     {
-        $modules = [];
-        foreach ($this->app->node()->modules()->all() as $id => $module) {
-            $needs = $this->app->node()->modules()->needs($id);
-            $modules[$id] = [(string)$module->manifest['title'], (string)($module->manifest['description'] ?? '') . ($needs === [] ? '' : ' Schaltet auch ein: ' . \implode(', ', $needs) . '.')];
-        }
         if ($c->isPost()) {
-            $state = $this->installer->createState($this->app, $c->post('name'), $c->post('handle'), $c->post('description'), $c->post('color'), $c->postList('modules'), $c->post('extent') ?: Areas::WHOLE);
+            $state = $this->installer->createState($this->app, $c->post('name'), $c->post('handle') ?: States::suggestHandle($c->post('name')), '', Color::FALLBACK, [], '');
             $this->session->set('name', $state->name);
 
             return $this->advance('schluessel');
         }
 
-        return new Page('Dein Staat', [Block::form('staat', [
+        return new Page('Dein Land', [Block::form('staat', [
             Field::text('name', 'Name', $c->old('name'), ['required' => true, 'max' => 120, 'placeholder' => 'Republik Navaria']),
-            Field::text('handle', 'Kürzel', $c->old('handle'), ['required' => true, 'max' => 40, 'placeholder' => 'navaria', 'pattern' => '[a-z0-9]([a-z0-9\\-]*[a-z0-9])?', 'help' => 'Kleinbuchstaben, Ziffern und Bindestriche. Es lässt sich später nicht ändern.']),
-            Field::textarea('description', 'Beschreibung', $c->old('description'), ['max' => 3000, 'rows' => 4, 'help' => 'Ein paar Sätze für Besucher und andere Staaten.']),
-            Field::make('color', 'color', 'Farbe', $c->old('color', Color::FALLBACK), ['required' => true, 'help' => 'Sie prägt das Aussehen deiner Seiten.']),
-            ...(isset($modules['bank']) ? [Field::radio('extent', 'Umfang', Areas::EXTENTS, $c->old('extent', Areas::WHOLE), ['required' => true, 'help' => 'Unter „Verwaltung“, „Bereiche“ änderst du das jederzeit.'])] : []),
-            ...($modules === [] ? [] : [Field::checks('modules', 'Module', $modules, $c->old('modules', []), ['help' => 'Module schaltest du jederzeit ein und aus.'])]),
-        ], 'Staat gründen')], 'Name, Beschreibung und Farbe kannst du später jederzeit ändern.');
+            Field::text('handle', 'Kürzel', $c->old('handle'), ['max' => 40, 'placeholder' => 'navaria', 'pattern' => '[a-z0-9]([a-z0-9\\-]*[a-z0-9])?', 'help' => 'Kleinbuchstaben, Ziffern und Bindestriche. Ohne Angabe entsteht es aus dem Namen. Es lässt sich später nicht ändern.']),
+        ], 'Weiter')], 'Was du damit machen möchtest, wählst du gleich im Anschluss.');
     }
 
     private function restore(Context $c): Page|Response
@@ -347,7 +338,7 @@ final class Wizard
         $web->sendCookie();
         $app->node()->audit()->add('', $account->id, 'Anwendung eingerichtet');
 
-        return Response::redirect($app->addresses()->page('verwaltung/server/start', $state), 303);
+        return Response::redirect($app->addresses()->page($app->node()->extent()->isBeginning($state) ? 'einrichten/ziel' : 'verwaltung/server/start', $state), 303);
     }
 
     private function finish(Page|Response $result): void

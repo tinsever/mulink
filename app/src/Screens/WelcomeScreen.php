@@ -36,7 +36,7 @@ final class WelcomeScreen extends Screen
         Frame::$probes = $test->probes();
         $missing = $wellKnown->needsFile() && \array_filter($findings, static fn (array $f): bool => \str_starts_with($f['title'], 'Andere Staaten')) !== [];
 
-        return new Page('Dein Staat ist eingerichtet', [
+        return new Page('Dein Server', [
             Block::facts(['Adresse' => Inline::code($c->state->address)]),
             Block::section('Selbsttest', [
                 $findings === [] ? Block::notice($test->probes() === [] ? 'Dein Staat ist von außen erreichbar, und die Daten sind geschützt.' : 'Auf dem Server ist alles in Ordnung.', 'success') : SelfTestScreen::findings($findings),
@@ -44,7 +44,11 @@ final class WelcomeScreen extends Screen
                 Block::buttons([new Button('Noch einmal prüfen', self::ROUTE, [], 'rotate')]),
             ]),
             Block::section('Cronjob einrichten', SettingsScreen::cronHelp($this->app), 'Er stellt Nachrichten zu, prüft Fristen und legt Sicherungen an. Ohne ihn geschieht das nur, wenn jemand Seiten aufruft.'),
-            Block::section('Wie es weitergeht', [Block::items([
+            Block::section('Wie es weitergeht', [Block::items($this->app->node()->extent()->isPlain($c->state) ? [
+                ['title' => 'Mitglieder einladen', 'text' => 'Mit einem Link zum Registrieren.', 'route' => 'verwaltung/konten/einladungen'],
+                ['title' => 'Partnerländer und Bausteine', 'text' => 'Verbinden, einschalten, ausschalten.', 'route' => 'einstellungen'],
+                ['title' => 'Profil ergänzen', 'text' => 'Flagge, Farbe und eine Beschreibung.', 'route' => 'verwaltung/staat'],
+            ] : [
                 ['title' => 'Eine Figur anlegen', 'text' => 'Mit ihr handelst du im Spiel.', 'route' => 'figuren/neu'],
                 ['title' => 'Verwaltung aufbauen', 'text' => 'Behörden, Ämter und Leistungen in einem Schritt.', 'route' => 'behoerden/aufbauen'],
                 ['title' => 'Personen einladen', 'text' => 'Mitspieler bekommen einen Link zum Registrieren.', 'route' => 'verwaltung/konten/einladungen'],

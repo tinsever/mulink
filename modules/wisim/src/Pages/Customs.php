@@ -24,7 +24,7 @@ final class Customs extends Page
         $this->route($ui, 'zoll', $this->levies(...), 'customs');
         $this->route($ui, 'zoll/saetze', $this->rates(...), 'customs');
         $this->route($ui, 'zoll/sanktionen', $this->sanctions(...), 'customs');
-        $this->nav($ui, 'customs', 'Steuern und Zoll', 'zoll', 'stamp', 90, ['visible' => $this->whenUsed(['taxes'], fn (Context $c): bool => $this->canState($c, 'wisim.customs'))]);
+        $this->nav($ui, 'customs', 'Steuern und Zoll', 'zoll', 'stamp', 90, ['smallUnder' => 'wisim-start', 'visible' => $this->whenUsed(['taxes'], fn (Context $c): bool => $this->canState($c, 'wisim.customs'))]);
     }
 
     private function tabs(string $active): Block

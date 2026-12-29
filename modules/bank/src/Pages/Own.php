@@ -101,9 +101,11 @@ final class Own extends Page
         $page = self::pageNumber($c);
         $rows = $ledger->statement($c->state, $account->number, [], self::PER_PAGE + 1, ($page - 1) * self::PER_PAGE);
         $shown = \array_slice($rows, 0, self::PER_PAGE);
+        // Woher neues Geld kommt, ist hier nicht wichtig. Der Grund genügt.
+        $issue = $this->bank->kinds()->get('issue')->title;
         $blocks[] = Block::section('Umsätze', [
             Block::table(['at' => 'Wann', 'who:clear' => 'Mit wem', 'amount:num' => 'Betrag'], \array_map(fn (array $r, string $other): array => [
-                'at' => Inline::time((int)$r['at']), 'who' => Inline::stack($other === '' ? (string)$r['text'] : $other, $other === '' ? '' : (string)$r['text']), 'amount' => $this->money($c, $r['asset'], $r['amount']),
+                'at' => Inline::time((int)$r['at']), 'who' => $other === '' || $other === $issue ? (string)$r['text'] : Inline::stack($other, (string)$r['text']), 'amount' => $this->money($c, $r['asset'], $r['amount']),
             ], $shown, $this->bank->payments()->counterparties($c->state, $shown)), 'Noch keine Umsätze.'),
             ...self::pages($page, ($page - 1) * self::PER_PAGE + \count($rows), self::ROUTE, ['konto' => $account->number]),
         ]);
@@ -127,7 +129,7 @@ final class Own extends Page
     }
 
     /** @param array<string, Account> $accounts */
-    private function pay(Context $c, array $accounts): View|Response
+    private function pay(Context $c, array $accounts): Response
     {
         $account = $accounts[$c->post('from')] ?? throw new UserError('Von diesem Konto darfst du nichts überweisen.', 'from');
         [$amount, $asset] = self::moneyInput($c, 'amount', 'Betrag') ?? ['', ''];

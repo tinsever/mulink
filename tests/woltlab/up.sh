@@ -1,18 +1,16 @@
 #!/usr/bin/env bash
 # Startet zwei Foren mit WoltLab Suite 6.2 und µLink in Docker. Alle Daten sind erfunden.
 #
-# Aufruf: tests/woltlab/up.sh [--name demo] [--php 8.4] [--db mysql:8.4|mariadb:11.4] [--port 8443] [--packages ORDNER] [--bare] [--no-state] [--no-wisim] [--bank]
+# Aufruf: tests/woltlab/up.sh [--name demo] [--php 8.4] [--db mysql:8.4|mariadb:11.4] [--port 8443] [--packages ORDNER] [--bare] [--no-state]
 #   --bare      nur das Forum, ohne Pakete
 #   --no-state  Pakete installieren, aber keinen Staat einrichten
-#   --no-wisim  ohne die Pakete Bank und WiSim mit Wirtschaft und Börse
-#   --bank      das Paket Bank, aber nicht WiSim
 #
 # Adressen im Dockernetz: https://wsc-a.test/ und https://wsc-b.test/forum/, Betreiber: admin / admin-Test-2026
 set -euo pipefail
 # shellcheck source=lib.sh
 . "$(dirname "$0")/lib.sh"
 
-name='demo' php='8.4' db='mysql:8.4' port=8443 packages='' bare=0 state=1 wisim=1 bank=1
+name='demo' php='8.4' db='mysql:8.4' port=8443 packages='' bare=0 state=1
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--name) name="$2"; shift 2 ;;
@@ -22,8 +20,6 @@ while [ $# -gt 0 ]; do
 		--packages) packages="$2"; shift 2 ;;
 		--bare) bare=1; state=0; shift ;;
 		--no-state) state=0; shift ;;
-		--no-wisim) wisim=0 bank=0; shift ;;
-		--bank) wisim=0 bank=1; shift ;;
 		*) echo "Unbekannte Angabe: $1" >&2; exit 2 ;;
 	esac
 done
@@ -110,11 +106,8 @@ docker exec "$p-a" sh -c "sed -i 's#\${MULINK_ROOT}#$root_a#' /etc/apache2/sites
 # Unter Last gilt der neue Pfad erst nach einem Augenblick.
 wait_for 'Forum A' docker exec "$p-a" curl -fsS -o /dev/null "https://$domain_a$path_a"
 
-modules=(flughafen gesetzblatt staedte)
-list='/srv/packages/com.tinsever.wcf.mulink-*.tar'
-if [ "$bank" = 1 ]; then list="$list /srv/packages/com.tinsever.wcf.mulink.bank-*.tar"; modules+=(bank); fi
-if [ "$wisim" = 1 ]; then list="$list /srv/packages/com.tinsever.wcf.wisim-*.tar"; modules+=(wisim boerse); fi
-list="$list /srv/packages/com.example.*.tar"
+modules=(flughafen gesetzblatt staedte bank wisim boerse)
+list='/srv/packages/com.tinsever.wcf.mulink-*.tar /srv/packages/com.example.*.tar'
 
 if [ "$bare" = 0 ]; then
 	docker cp -q "$packages" "$p-a:/srv/packages"

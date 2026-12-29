@@ -712,8 +712,8 @@ class Renderer
             return $this->fieldRow('', '<label class="mu-check"><input type="checkbox" value="1"' . $common . ($value ? ' checked' : '') . '> <span>' . self::e($f->label) . '</span></label>' . $help, $error !== null, null, false);
         }
 
-        // Eine Auswahl, die immer einen Wert hat, kann niemand leer lassen. `settled`: Auch der leere Wert ist eine Wahl.
-        $settled = $f->type === 'static' || \in_array($f->type, ['select', 'radio'], true) && (($p['settled'] ?? false) || $text !== '' && !\array_key_exists('', $p['options']));
+        // Eine Auswahl, die immer einen Wert hat, kann niemand leer lassen. `settled`: Auch der leere Wert ist eine Wahl, ein leeres Textfeld bekommt den Vorschlag.
+        $settled = $f->type === 'static' || ($p['settled'] ?? false) || \in_array($f->type, ['select', 'radio'], true) && ($text !== '' && !\array_key_exists('', $p['options']));
 
         return $this->fieldRow($f->label, $control . $help, $error !== null, $group === null && $f->type !== 'rows' ? ($f->type === 'money' ? $id . '-betrag' : $id) : null, $required || $settled);
     }

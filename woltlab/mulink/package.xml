@@ -3,10 +3,10 @@
 	<packageinformation>
 		<packagename>µLink</packagename>
 		<packagename language="de">µLink</packagename>
-		<packagedescription>Connects the micronation in this forum with other micronations: mail, cases, offices, registers, credentials and diplomacy.</packagedescription>
-		<packagedescription language="de">Verbindet die Micronation in diesem Forum mit anderen Micronationen: Post, Vorgänge, Ämter, Register, Nachweise und Diplomatie.</packagedescription>
-		<version>0.9.0</version>
-		<date>2026-12-28</date>
+		<packagedescription>Connects the micronation in this forum with other micronations: money, flights, an economy or a whole state with offices and credentials. The setup asks what you need.</packagedescription>
+		<packagedescription language="de">Verbindet die Micronation in diesem Forum mit anderen Micronationen: Geld, Flüge, Wirtschaft oder ein ganzer Staat mit Ämtern und Ausweisen. Die Einrichtung fragt, was gebraucht wird.</packagedescription>
+		<version>0.10.0</version>
+		<date>2026-12-29</date>
 	</packageinformation>
 
 	<authorinformation>
@@ -19,6 +19,9 @@
 
 	<excludedpackages>
 		<excludedpackage version="6.3.0 Alpha 1">com.woltlab.wcf</excludedpackage>
+		<!-- Bis 0.9 eigene Pakete. Ihre Module stecken jetzt hier, beides zusammen ginge nicht. -->
+		<excludedpackage>com.tinsever.wcf.mulink.bank</excludedpackage>
+		<excludedpackage>com.tinsever.wcf.wisim</excludedpackage>
 	</excludedpackages>
 
 	<instructions type="install">
@@ -37,7 +40,7 @@
 		<instruction type="eventListener" />
 	</instructions>
 
-	<instructions type="update" fromversion="0.9.*">
+	<instructions type="update" fromversion="0.*">
 		<instruction type="file">files.tar</instruction>
 		<instruction type="database">acp/database/install_com.tinsever.wcf.mulink.php</instruction>
 		<instruction type="template">templates.tar</instruction>

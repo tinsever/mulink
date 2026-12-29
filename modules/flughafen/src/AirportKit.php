@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MuLink\Flughafen;
 
 use MuLink\Federation\State;
+use MuLink\Federation\States;
 use MuLink\Identity\Actor;
 use MuLink\Modules\Kit;
 use MuLink\Node;
@@ -52,7 +53,7 @@ final class AirportKit implements Kit
     {
         $letters = \strtoupper((string)\preg_replace('/[^a-z]/', '', $state->handle));
 
-        return ['flughafen_city' => \mb_substr($state->name, 0, 100), 'flughafen_code' => \str_pad(\substr($letters, 0, 3), 3, 'X')];
+        return ['flughafen_city' => \mb_substr(States::shortName($state->name), 0, 100), 'flughafen_code' => \str_pad(\substr($letters, 0, 3), 3, 'X')];
     }
 
     public function fields(Context $c): array

@@ -64,7 +64,7 @@ final class EconomyKit implements Kit
         $values = $this->defaults($c->state);
 
         return [
-            Field::radio('wirtschaft_depth', 'Wie viel läuft von selbst?', \array_map(static fn (string $key): array => [Depth::PRESETS[$key][0], Depth::PRESETS[$key][1]], \array_combine(self::DEPTHS, self::DEPTHS)), (string)$c->old('wirtschaft_depth', $values['wirtschaft_depth']), ['required' => true]),
+            Field::radio('wirtschaft_depth', 'Wie viel läuft von selbst?', [self::DEPTHS[0] => ['Nur Konten', 'Firmen bieten Waren an und schreiben Rechnungen, bezahlt wird vom Konto. Bestände zählt niemand.']] + \array_map(static fn (string $key): array => [Depth::PRESETS[$key][0], Depth::PRESETS[$key][1]], \array_combine(self::DEPTHS, self::DEPTHS)), (string)$c->old('wirtschaft_depth', $values['wirtschaft_depth']), ['required' => true]),
             Field::text('wirtschaft_population', 'Einwohner', $c->old('wirtschaft_population', $values['wirtschaft_population']), ['max' => 30, 'settled' => true, 'help' => 'Auch „80 Mio.“ geht.']),
             Field::select('wirtschaft_profile', 'Art des Landes', \array_map(static fn (array $p): string => "{$p[0]}: {$p[1]}", Sectors::PROFILES), (string)$c->old('wirtschaft_profile', $values['wirtschaft_profile']), ['help' => 'Zählt nur beim automatischen Kreislauf.']),
             ...($this->node->modules()->find(self::EXCHANGE) === null ? [] : [Field::checkbox('wirtschaft_exchange', 'Dazu eine Börse', (bool)$c->old('wirtschaft_exchange', $this->node->modules()->isActive($c->state, self::EXCHANGE)), ['help' => 'Firmen geben Aktien und Anleihen aus.'])]),

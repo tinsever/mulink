@@ -34,12 +34,13 @@ def einrichten(site, name, handle, driver, modules):
         fields |= {"host": "sta-db", "dbname": "staat", "user": "root", "dbpassword": "fixture"}
     page = v.sende(page, "Prüfen und weiter", fields)
     page = v.sende(page, "Weiter", {"name": "Leitung", "email": "leitung@example.org", "password": KENNWORT, "repeat": KENNWORT})
-    page = v.sende(page, "Staat gründen", {"name": name, "handle": handle, "description": f"{name} ist erfunden.", "modules[]": modules})
+    page = v.sende(page, "Weiter", {"name": name, "handle": handle})
     ok(f"{name}: Schlüssel und Kennwort zum Aufbewahren", zeigt(page, "Zwei Dinge für "), fehler(page))
     recovery = v.get(verweis_mit_text(page, "Datei herunterladen"))
     ok(f"{name}: Wiederherstellungsdatei", recovery.json().get("kind") == "recovery", recovery.text[:200])
     page = v.sende(page, "Einrichtung abschließen", {"sure": "1"})
-    ok(f"{name} ist eingerichtet", zeigt(page, "Staat ist eingerichtet"), fehler(page))
+    ok(f"{name}: die Einrichtung fragt nach dem Ziel", zeigt(page, "Was möchtest du machen?"), fehler(page))
+    whole_state(v, site.route, modules)
     return v
 
 

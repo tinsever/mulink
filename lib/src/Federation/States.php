@@ -80,6 +80,26 @@ final class States
         return \array_values($this->all())[0] ?? null;
     }
 
+    /** Wörter, die im Kürzel nichts beitragen */
+    private const COMMON = '/^(das|der|die|freie[rs]?|gro(ss|ß)?herzogtum|herzogtum|f(ue|ü)rstentum|k(oe|ö)nigreich|kaiserreich|republik|bundesrepublik|staat|stadtstaat|union|von|und)$/iu';
+
+    /** Name ohne Staatsform: „Freie Republik Navaria“ wird zu „Navaria“. */
+    public static function shortName(string $name): string
+    {
+        $words = \preg_split('/\s+/u', \trim($name)) ?: [];
+
+        return \implode(' ', \array_filter($words, static fn (string $word): bool => \preg_match(self::COMMON, $word) !== 1) ?: $words);
+    }
+
+    /** Kürzel aus dem Namen des Staates: „Republik Navaria“ wird zu „navaria“. */
+    public static function suggestHandle(string $name): string
+    {
+        $handle = \strtr(\mb_strtolower(self::shortName($name)), ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss', 'é' => 'e', 'è' => 'e', 'á' => 'a', 'à' => 'a', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ç' => 'c', 'ñ' => 'n']);
+        $handle = \trim(\substr(\trim((string)\preg_replace('/[^a-z0-9]+/', '-', $handle), '-'), 0, 40), '-');
+
+        return $handle === '' ? 'staat' : $handle;
+    }
+
     /** @param array<string, mixed> $profile description, flag, website, contact, language, color */
     public function create(string $name, string $handle, array $profile = []): State
     {

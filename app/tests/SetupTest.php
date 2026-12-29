@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace MuLink\Standalone\Tests;
 
-use MuLink\Modules\Areas;
+use MuLink\Federation\State;
+use MuLink\Modules\Extent;
 use MuLink\Standalone\App;
 use MuLink\Standalone\Configuration;
 use MuLink\Standalone\Maintenance\Requirements;
@@ -42,20 +43,32 @@ final class SetupTest extends TestCase
         self::assertTrue($app->node()->modules()->isActive($state, 'wisim'));
     }
 
-    public function testOnlyBankLeavesOutTheRest(): void
+    public function testSmallExtentsFromTheCommandLine(): void
     {
         $installer = new Installer(Instance::paths());
         $app = $installer->prepare('https://navaria.example/', Instance::database());
-        $state = $installer->createState($app, 'Republik Navaria', 'navaria', '', '#1D5C63', [], Areas::BANK);
-        $areas = $app->node()->areas();
-        self::assertSame(['bank'], \array_keys($app->node()->modules()->active($state)));
-        self::assertSame(['mail'], \array_values(\array_filter(\array_keys($areas->all()), static fn (string $key): bool => !$areas->isOff($state, $key))));
-        // Was ein weiteres Modul nutzt, bleibt an.
-        $second = $installer->createState($app, 'Südmark', 'suedmark', '', '#1D5C63', ['gesetzblatt'], Areas::BANK);
-        self::assertFalse($areas->isOff($second, 'registers'));
-        self::assertTrue($areas->isOff($second, 'visa'));
+        $modules = static fn (State $state): array => \array_keys($app->node()->modules()->active($state));
+        $plain = $installer->createState($app, 'Republik Navaria', 'navaria', '', '#1D5C63', [], Extent::PLAIN);
+        self::assertEqualsCanonicalizing(['bank', 'flughafen'], $modules($plain));
+        self::assertTrue($app->node()->extent()->kits()['bank']->isReady($plain));
+        self::assertFalse($app->node()->extent()->isBeginning($plain));
+        self::assertTrue($app->node()->areas()->isOff($plain, 'mail'));
+        $flights = $installer->createState($app, 'Südmark', 'suedmark', '', '#1D5C63', ['flughafen'], Extent::PLAIN);
+        self::assertSame(['flughafen'], $modules($flights));
+        // Ohne Wirtschaft keine Börse, ohne Bank keine Wirtschaft.
+        $economy = $installer->createState($app, 'Ostmark', 'ostmark', '', '#1D5C63', ['boerse'], Extent::ECONOMY);
+        self::assertEqualsCanonicalizing(['bank', 'wisim', 'boerse'], $modules($economy));
         $this->expectException(UserError::class);
         $installer->createState($app, 'Nordmark', 'nordmark', '', '#1D5C63', [], 'halb');
+    }
+
+    public function testBrowserSetupLeavesTheChoiceOpen(): void
+    {
+        $installer = new Installer(Instance::paths());
+        $app = $installer->prepare('https://navaria.example/', Instance::database());
+        $state = $installer->createState($app, 'Republik Navaria', 'navaria', '', '#1D5C63', [], '');
+        self::assertTrue($app->node()->extent()->isBeginning($state));
+        self::assertSame([], $app->node()->modules()->active($state));
     }
 
     public function testDataFolderIsProtected(): void

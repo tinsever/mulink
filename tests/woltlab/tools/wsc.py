@@ -296,3 +296,17 @@ def choice(response, needle, field, label):
                     return value
                 offered.append(text.strip())
     raise SystemExit(f"Keine Auswahl „{label}“ im Feld „{field}“ auf {response.url}, nur {offered}")
+
+
+def whole_state(visitor, address, modules=()):
+    """Wählt in der Einrichtung den ganzen Staat ohne Verwaltung, wie ihn die Prüfungen erwarten. `address` macht aus einer Route eine Adresse."""
+    page = submit(visitor, visitor.get(address("einrichten/ziel")), "einrichten/ziel", {"goal": "staat"})
+    page = submit(visitor, page, "einrichten/bausteine", {"kit_bank": None, "kit_flughafen": None})
+    page = submit(visitor, page, "einrichten/verwaltung", {"size": "", "figures": "mehr"})
+    page = submit(visitor, page, "Überspringen")
+    for module in modules:
+        # Was ein anderes Modul braucht, ist schon an.
+        target = visitor.get(address(f"verwaltung/module/{module}"))
+        if any("Einschalten" in form["text"] for form in forms(target)):
+            page = submit(visitor, target, "Einschalten")
+    return page

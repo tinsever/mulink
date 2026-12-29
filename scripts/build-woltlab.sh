@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baut die WoltLab-Pakete nach dist/. Gleiche Quellen ergeben immer dieselben Dateien.
+# Baut das WoltLab-Paket nach dist/. Gleiche Quellen ergeben immer dieselben Dateien.
 #
 # Aufruf: scripts/build-woltlab.sh [--version X.Y.Z] [--out ORDNER] [--example]
 #   --version  überschreibt die Version aus package.xml, etwa für Prüfungen der Aktualisierung
@@ -40,29 +40,12 @@ copy lib/src "$core/files/lib/mulink/src"
 for folder in types help administration; do copy "lib/resources/$folder" "$core/files/lib/mulink/resources/$folder"; done
 copy "$math/src" "$core/files/lib/mulink/vendor/brick/math"
 cp "$math/LICENSE" "$core/files/lib/mulink/vendor/brick/math/LICENSE"
-for module in flughafen gesetzblatt; do
-	if [ -f "modules/$module/module.json" ]; then copy "modules/$module" "$core/files/lib/mulink/modules/$module"; fi
-done
+for module in modules/*/; do copy "$module" "$core/files/lib/mulink/$module"; done
 mkdir -p "$core/files/style/mulink"
 cp lib/resources/ui/mu.css "$core/files/style/mulink/mu.css"
 cp lib/resources/ui/mu.js "$core/files/js/mulink/mu.js"
 packages=("$core")
 
-if [ -f modules/bank/module.json ]; then
-	bank="$stage/com.tinsever.wcf.mulink.bank"
-	copy woltlab/bank "$bank"
-	copy modules/bank "$bank/files/lib/mulink-modules/com.tinsever.wcf.mulink.bank/bank"
-	packages+=("$bank")
-fi
-if [ -f modules/wisim/module.json ]; then
-	wisim="$stage/com.tinsever.wcf.wisim"
-	copy woltlab/wisim "$wisim"
-	# Die Börse baut auf WiSim auf und gehört deshalb in dasselbe Paket.
-	for module in wisim boerse; do
-		if [ -f "modules/$module/module.json" ]; then copy "modules/$module" "$wisim/files/lib/mulink-modules/com.tinsever.wcf.wisim/$module"; fi
-	done
-	packages+=("$wisim")
-fi
 if [ "$example" = 1 ]; then
 	copy examples/woltlab-modul "$stage/com.example.wcf.staedte"
 	packages+=("$stage/com.example.wcf.staedte")

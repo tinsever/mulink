@@ -108,14 +108,6 @@ final class AreasTest extends TestCase
         }
     }
 
-    public function testOnlyBankStillWorksEverywhere(): void
-    {
-        $n = (new Neighbours(['bank']))->live();
-        $n->a->areas()->onlyBank($n->na);
-        $this->crawl($n, 'nur Bank');
-        self::assertStringContainsString('Konto eröffnen', $n->people()['Clara']->get('bank/konten'));
-    }
-
     private static function full(): Neighbours
     {
         return (new Neighbours(['boerse', 'flughafen', 'gesetzblatt']))->live();

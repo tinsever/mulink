@@ -69,6 +69,9 @@ final class Visitor
                 throw new \RuntimeException("Kein Feld „{$name}“ im Formular „{$button}“ auf {$this->url}. Vorhanden: " . \implode(', ', \array_keys($names)));
             }
         }
+        if ($node->getAttribute('name') !== '') {
+            $pairs[] = \rawurlencode($node->getAttribute('name')) . '=' . \rawurlencode($node->getAttribute('value'));
+        }
         \parse_str(\implode('&', $pairs), $data);
         $data = $values + $data;
         $action = $form->getAttribute('action');

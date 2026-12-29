@@ -325,21 +325,18 @@ ok("eigener Verweis und eigener Name im Menü", shows(page, "Lexikon", "Gesetze 
 
 # ---------------------------------------------------------------------------------------------------------------------
 title("Wirtschaft und Börse")
-if "com.tinsever.wcf.wisim" in {r["package"] for r in sql("SELECT package FROM wcf1_package")}:
-    settings = P + "wirtschaft/einstellungen/"
-    for label, master, money, code in (("im ersten Forum", lead, "Valdorischer Taler", "VAL"), ("im zweiten Forum", council, "Esterliner Krone", "EST")):
-        page = submit(master, master.get(settings), "Tiefe übernehmen", {"preset": "stock"})
-        page = submit(master, page, "Alles anlegen", {"name": money, "code": code})
-        ok(f"Währung, Zentralbank und Konten {label}", shows(page, "Währung, Zentralbank und Konten sind angelegt"), page.errors() or page.plain()[-900:])
-    page = submit(lead, lead.get(P + "boerse/verwaltung/"), "Börse eröffnen")
-    ok("Börse eröffnen", shows(page, "Die Börse ist eröffnet", "Alles stimmt überein"), page.errors() or page.plain()[-900:])
-    ok("Seite der Börse", shows(guest.get(P + "boerse/"), "Noch wird nichts gehandelt"), guest.get(P + "boerse/").plain()[-600:])
-    ok("Verwaltung der Börse", shows(lead.get(P + "boerse/verwaltung/"), "Prüfung der Bestände"))
-    ok("Mitglieder verwalten die Börse nicht", mia.get(P + "boerse/verwaltung/").status == 403)
-    ok("Depot", mia.get(P + "boerse/depot/").status == 200, mia.get(P + "boerse/depot/").status)
-    ok("Auftrag mit Vorgabe aus der Adresse", 'value="BRAU"' in mia.get(P + "vorgaenge/neu/securities.order/&symbol=BRAU").text)
-else:
-    print("  ohne das Paket WiSim nicht geprüft")
+settings = P + "wirtschaft/einstellungen/"
+for label, master, money, code in (("im ersten Forum", lead, "Valdorischer Taler", "VAL"), ("im zweiten Forum", council, "Esterliner Krone", "EST")):
+    page = submit(master, master.get(settings), "Tiefe übernehmen", {"preset": "stock"})
+    page = submit(master, page, "Alles anlegen", {"name": money, "code": code})
+    ok(f"Währung, Zentralbank und Konten {label}", shows(page, "Währung, Zentralbank und Konten sind angelegt"), page.errors() or page.plain()[-900:])
+page = submit(lead, lead.get(P + "boerse/verwaltung/"), "Börse eröffnen")
+ok("Börse eröffnen", shows(page, "Die Börse ist eröffnet", "Alles stimmt überein"), page.errors() or page.plain()[-900:])
+ok("Seite der Börse", shows(guest.get(P + "boerse/"), "Noch wird nichts gehandelt"), guest.get(P + "boerse/").plain()[-600:])
+ok("Verwaltung der Börse", shows(lead.get(P + "boerse/verwaltung/"), "Prüfung der Bestände"))
+ok("Mitglieder verwalten die Börse nicht", mia.get(P + "boerse/verwaltung/").status == 403)
+ok("Depot", mia.get(P + "boerse/depot/").status == 200, mia.get(P + "boerse/depot/").status)
+ok("Auftrag mit Vorgabe aus der Adresse", 'value="BRAU"' in mia.get(P + "vorgaenge/neu/securities.order/&symbol=BRAU").text)
 
 # ---------------------------------------------------------------------------------------------------------------------
 title("Konten")

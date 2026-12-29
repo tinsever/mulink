@@ -45,7 +45,7 @@ final class Loans extends Page
         $this->route($ui, 'kredite', $this->list(...), 'loans');
         $this->route($ui, 'kredite/neu', $this->create(...), 'loans', ['figure' => true]);
         $this->route($ui, 'kredite/{id}', $this->show(...), 'loans');
-        $this->nav($ui, 'loans', 'Kredite', 'kredite', 'hand-holding-dollar', 75, ['under' => 'bank-accounts']);
+        $this->nav($ui, 'loans', 'Kredite', 'kredite', 'hand-holding-dollar', 75, ['under' => 'bank-accounts', 'smallUnder' => 'wisim-start']);
         $ui->extend('case:bank.loan', fn (Context $c, CaseFile $case): array => $this->wisim->isEnabled($c->state) ? [Block::notice('Tilgungsplan und Zahlungen stehen auf der Kreditseite.', 'info', new Button('Kredit öffnen', 'wirtschaft/kredite/' . $case->id, [], '', true))] : []);
     }
     /** Anträge und Kreditgeschäft auf der Seite einer Bank. @param array<string, mixed> $bank @return list<Block> */

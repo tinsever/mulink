@@ -29,10 +29,9 @@
 			<item name="wcf.acp.mulink.cli.sure"><![CDATA[Alle heutigen Daten von µLink werden ersetzt. Weiter mit „ja“]]></item>
 			<item name="wcf.acp.mulink.cli.usage"><![CDATA[Verwendung: mulink sichern DATEI oder mulink einspielen DATEI]]></item>
 			<item name="wcf.acp.mulink.done.moved"><![CDATA[Der Umzug ist bestätigt. Alle Partner bekommen die neue Adresse.]]></item>
-			<item name="wcf.acp.mulink.done.new"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Staat ist angelegt. {if LANGUAGE_USE_INFORMAL_VARIANT}Lade{else}Laden Sie{/if} jetzt die Wiederherstellungsdatei herunter.]]></item>
 			<item name="wcf.acp.mulink.done.restored"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Staat ist zurück. Offene Vorgänge werden jetzt mit den Partnern abgeglichen.]]></item>
 			<item name="wcf.acp.mulink.empty"><![CDATA[Noch kein Staat eingerichtet]]></item>
-			<item name="wcf.acp.mulink.empty.text"><![CDATA[<p>Die Einrichtung dauert etwa fünf Minuten:</p><ol><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Du gibst deinem{else}Sie geben Ihrem{/if} Staat einen Namen und {if LANGUAGE_USE_INFORMAL_VARIANT}wählst{else}wählen{/if} Module.</li><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Du lädst{else}Sie laden{/if} die Wiederherstellungsdatei herunter und {if LANGUAGE_USE_INFORMAL_VARIANT}bewahrst{else}bewahren{/if} sie auf.</li><li>Der Selbsttest prüft, ob andere Staaten {if LANGUAGE_USE_INFORMAL_VARIANT}dich{else}Sie{/if} erreichen.</li></ol><p>{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Staat ist danach unter der Adresse <kbd>{$newAddress}</kbd> zu finden.</p><p>{if LANGUAGE_USE_INFORMAL_VARIANT}Hattest du{else}Hatten Sie{/if} µLink schon an einem anderen Ort? Dann {if LANGUAGE_USE_INFORMAL_VARIANT}spiel{else}spielen Sie{/if} die Sicherung ein.</p>]]></item>
+			<item name="wcf.acp.mulink.empty.text"><![CDATA[<p>Die Einrichtung dauert etwa fünf Minuten:</p><ol><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Du gibst deinem{else}Sie geben Ihrem{/if} Staat einen Namen.</li><li>Die Einrichtung fragt, was {if LANGUAGE_USE_INFORMAL_VARIANT}du{else}Sie{/if} machen {if LANGUAGE_USE_INFORMAL_VARIANT}möchtest{else}möchten{/if}: nur verbinden, mit Wirtschaft oder ein ganzer Staat.</li><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Du lädst{else}Sie laden{/if} die Wiederherstellungsdatei herunter und {if LANGUAGE_USE_INFORMAL_VARIANT}bewahrst{else}bewahren{/if} sie auf.</li><li>Der Selbsttest prüft, ob andere Staaten {if LANGUAGE_USE_INFORMAL_VARIANT}dich{else}Sie{/if} erreichen.</li></ol><p>{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Staat ist danach unter der Adresse <kbd>{$newAddress}</kbd> zu finden.</p><p>{if LANGUAGE_USE_INFORMAL_VARIANT}Hattest du{else}Hatten Sie{/if} µLink schon an einem anderen Ort? Dann {if LANGUAGE_USE_INFORMAL_VARIANT}spiel{else}spielen Sie{/if} die Sicherung ein.</p>]]></item>
 			<item name="wcf.acp.mulink.error"><![CDATA[{$message}]]></item>
 			<item name="wcf.acp.mulink.file"><![CDATA[Datei .well-known/mulink.json]]></item>
 			<item name="wcf.acp.mulink.file.apache"><![CDATA[Regel für Apache]]></item>
@@ -48,7 +47,7 @@
 			<item name="wcf.acp.mulink.moved.text"><![CDATA[<p>Bisher: <kbd>{$oldAddress}</kbd><br>Jetzt: <kbd>{$newAddress}</kbd></p><ul><li><strong>Das Forum ist umgezogen.</strong> {if LANGUAGE_USE_INFORMAL_VARIANT}Bestätige{else}Bestätigen Sie{/if} den Umzug. Alle Partner bekommen die neue Adresse, Vorgänge und Belege bleiben gültig.</li><li><strong>Das ist eine Testkopie.</strong> {if LANGUAGE_USE_INFORMAL_VARIANT}Tu{else}Tun Sie{/if} nichts. So verschickt die Kopie keine Nachrichten im Namen des echten Staates.</li></ul>]]></item>
 			<item name="wcf.acp.mulink.moved.title"><![CDATA[Umzug oder Kopie?]]></item>
 			<item name="wcf.acp.mulink.next"><![CDATA[Nächste Schritte]]></item>
-			<item name="wcf.acp.mulink.next.text"><![CDATA[<ol><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Starte{else}Starten Sie{/if} den <a href="{link controller='MulinkSelfTest'}{/link}">Selbsttest</a>.</li><li>{if LANGUAGE_USE_INFORMAL_VARIANT}Prüfe{else}Prüfen Sie{/if} die <a href="{link controller='UserGroupList'}{/link}">Benutzergruppen</a>: Wer gehört zur Spielleitung, und wer darf Figuren anlegen?</li><li><a href="{$administrationUrl}">{if LANGUAGE_USE_INFORMAL_VARIANT}Baue{else}Bauen Sie{/if} die Verwaltung auf.</a> Das legt Behörden, Ämter und Leistungen in einem Schritt an.</li><li><a href="{$peersUrl}">{if LANGUAGE_USE_INFORMAL_VARIANT}Verbinde dich{else}Verbinden Sie sich{/if} mit einem anderen Staat.</a> Dafür genügt dessen Adresse.</li></ol>]]></item>
+			<item name="wcf.acp.mulink.next.text"><![CDATA[<ol>{if $beginning}<li><a href="{$setupUrl}">{if LANGUAGE_USE_INFORMAL_VARIANT}Schließe{else}Schließen Sie{/if} die Einrichtung ab.</a> Sie fragt, was gebraucht wird.</li>{/if}<li>{if LANGUAGE_USE_INFORMAL_VARIANT}Starte{else}Starten Sie{/if} den <a href="{link controller='MulinkSelfTest'}{/link}">Selbsttest</a>.</li>{if !$plain}<li>{if LANGUAGE_USE_INFORMAL_VARIANT}Prüfe{else}Prüfen Sie{/if} die <a href="{link controller='UserGroupList'}{/link}">Benutzergruppen</a>: Wer gehört zur Spielleitung, und wer darf Figuren anlegen?</li><li><a href="{$administrationUrl}">{if LANGUAGE_USE_INFORMAL_VARIANT}Baue{else}Bauen Sie{/if} die Verwaltung auf.</a> Das legt Behörden, Ämter und Leistungen in einem Schritt an.</li>{/if}<li><a href="{$peersUrl}">{if LANGUAGE_USE_INFORMAL_VARIANT}Verbinde dich{else}Verbinden Sie sich{/if} mit einem anderen Staat.</a> Dafür genügt dessen Adresse.</li></ol>]]></item>
 			<item name="wcf.acp.mulink.overview"><![CDATA[µLink]]></item>
 			<item name="wcf.acp.mulink.overview.description"><![CDATA[Verbindet {if LANGUAGE_USE_INFORMAL_VARIANT}deinen{else}Ihren{/if} Staat mit anderen Micronationen.]]></item>
 			<item name="wcf.acp.mulink.overview.open"><![CDATA[Seiten im Forum]]></item>
@@ -112,23 +111,12 @@
 			<item name="wcf.acp.mulink.selfTest.wellKnown.missing"><![CDATA[µLink darf die Datei nicht selbst anlegen. Unten stehen der fertige Inhalt und eine Regel, die ganz ohne Datei auskommt.]]></item>
 			<item name="wcf.acp.mulink.selfTest.wellKnown.ok"><![CDATA[Andere Staaten finden das Profil unter <kbd>{$url}</kbd>.]]></item>
 			<item name="wcf.acp.mulink.setup"><![CDATA[Staat einrichten]]></item>
-			<item name="wcf.acp.mulink.setup.description"><![CDATA[Beschreibung]]></item>
-			<item name="wcf.acp.mulink.setup.description.description"><![CDATA[Andere Staaten sehen diesen Text im Profil.]]></item>
-			<item name="wcf.acp.mulink.setup.extent"><![CDATA[Umfang]]></item>
-			<item name="wcf.acp.mulink.setup.extent.bank"><![CDATA[Nur Bank: Konten, Währung, Überweisungen und Post]]></item>
-			<item name="wcf.acp.mulink.setup.extent.choice"><![CDATA[Was brauchst du?]]></item>
-			<item name="wcf.acp.mulink.setup.extent.description"><![CDATA[Bei „Nur Bank“ sind die übrigen Bereiche aus, etwa Visa, Diplomatie und Nachrichten. In der Verwaltung des Staates schaltest du sie jederzeit unter „Bereiche“ ein.]]></item>
-			<item name="wcf.acp.mulink.setup.extent.whole"><![CDATA[Ganzer Staat: alle Bereiche]]></item>
 			<item name="wcf.acp.mulink.setup.handle"><![CDATA[Kürzel]]></item>
 			<item name="wcf.acp.mulink.setup.handle.description"><![CDATA[Kleinbuchstaben, Ziffern und Bindestriche. Es steht in technischen Adressen und lässt sich später nicht ändern. Bleibt das Feld leer, entsteht das Kürzel aus dem Namen.]]></item>
-			<item name="wcf.acp.mulink.setup.intro"><![CDATA[Alle Angaben außer dem Kürzel lassen sich später ändern.]]></item>
-			<item name="wcf.acp.mulink.setup.module"><![CDATA[{$title}]]></item>
-			<item name="wcf.acp.mulink.setup.module.description"><![CDATA[{$description}{if $needs} Schaltet auch {$needs} ein.{/if}]]></item>
-			<item name="wcf.acp.mulink.setup.modules"><![CDATA[Module]]></item>
-			<item name="wcf.acp.mulink.setup.modules.description"><![CDATA[Module ergänzen Vorgänge für einzelne Fachgebiete. Sie lassen sich jederzeit ein- und ausschalten.]]></item>
+			<item name="wcf.acp.mulink.setup.intro"><![CDATA[Danach {if LANGUAGE_USE_INFORMAL_VARIANT}wählst du{else}wählen Sie{/if}, was {if LANGUAGE_USE_INFORMAL_VARIANT}du{else}Sie{/if} machen {if LANGUAGE_USE_INFORMAL_VARIANT}möchtest{else}möchten{/if}. Alles außer dem Kürzel lässt sich später ändern.]]></item>
 			<item name="wcf.acp.mulink.setup.name"><![CDATA[Name des Staates]]></item>
 			<item name="wcf.acp.mulink.setup.name.description"><![CDATA[Der Vorschlag stammt aus dem Titel des Forums.]]></item>
-			<item name="wcf.acp.mulink.setup.state"><![CDATA[Angaben zum Staat]]></item>
+			<item name="wcf.acp.mulink.setup.state"><![CDATA[{if LANGUAGE_USE_INFORMAL_VARIANT}Dein{else}Ihr{/if} Land]]></item>
 			<item name="wcf.acp.mulink.states"><![CDATA[Staaten]]></item>
 			<item name="wcf.acp.mulink.states.address"><![CDATA[Adresse]]></item>
 			<item name="wcf.acp.mulink.states.modules"><![CDATA[Module]]></item>

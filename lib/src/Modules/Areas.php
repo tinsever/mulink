@@ -72,16 +72,6 @@ final class Areas
         'Nachweise' => 'Andere Staaten prüfen deine Nachweise jederzeit hier. Ein eigenes Portal trägt seine Ausweise darüber ein.',
     ];
 
-    /** Umfang bei der Einrichtung: alles eingebaut, oder nur Banken und Zahlungen. */
-    public const WHOLE = 'staat';
-
-    public const BANK = 'bank';
-
-    public const EXTENTS = [
-        self::WHOLE => ['Ganzer Staat', 'Alles ist da: Anträge, Ausweise, Diplomatie, Nachrichten, Register und mehr.'],
-        self::BANK => ['Nur Bank', 'Konten, Währung und Überweisungen, dazu Post. Die übrigen Bereiche sind aus.'],
-    ];
-
     /** Was im Kern leidet, wenn ein Bereich aus ist. @var array<string, list<string>> */
     private const EFFECTS = [
         'services' => ['Die Auswahl neuer Vorgänge und die ersten Schritte nennen keine zuständige Behörde mehr. Wer einen Antrag stellt, muss ihre Adresse kennen.'],
@@ -420,17 +410,6 @@ final class Areas
         }
 
         return $missing;
-    }
-
-    /** Lässt nur die Bank übrig: Post bleibt, dazu Bereiche, die ein eingeschaltetes Modul nennt. Alles andere geht aus. */
-    public function onlyBank(State $state): void
-    {
-        $this->node->modules()->enable($state, 'bank');
-        $keep = ['mail' => true];
-        foreach ($this->node->modules()->active($state) as $module) {
-            $keep += (array)($module->manifest['areas'] ?? []);
-        }
-        $this->save($state, \array_fill_keys(\array_keys(\array_diff_key(self::AREAS, $keep)), ['mode' => self::OFF]));
     }
 
     /**

@@ -4,7 +4,7 @@
 Bei leerem Kürzel bildet es der Server aus dem Namen."""
 import sys
 
-from wsc import Browser, install_package, setup, submit
+from wsc import Browser, install_package, setup, submit, whole_state
 
 command, base, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
 if command == "setup":
@@ -16,10 +16,11 @@ elif command == "package":
         install_package(admin, archive, False)
 elif command == "state":
     admin = Browser(base).login("admin", "admin-Test-2026", acp=True)
-    fields = [("name", rest[0]), ("handle", rest[1]), ("description", "Ein erfundener Staat zum Prüfen."), ("extent", "staat")] + [(f"module_{m}", "1") for m in rest[2:]]
+    fields = [("name", rest[0]), ("handle", rest[1])]
     response = admin.post("acp/index.php?mulink-setup/", fields)
-    if "new=1" not in response.url:
+    if "einrichten/ziel" not in response.url:
         raise SystemExit(f"Der Staat wurde nicht angelegt: {response.errors() or response.plain()[:3000]}")
+    whole_state(admin, lambda route: f"index.php?mulink/{route}/", rest[2:])
     # Moderatoren leiten den Staat nicht von selbst. Der Betreiber gibt ihrer Gruppe das Recht dazu.
     lead = Browser(base).login("Leitung", "leitung-Test-2026")
     before = lead.get("index.php?mulink/behoerden/neu/").status

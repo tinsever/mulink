@@ -100,7 +100,9 @@ final class ExtentScreen extends Screen
         $extent = $this->node->extent();
         $extent->finish($c->state);
         $this->log($c, 'extent.ready', ['extent' => $extent->of($c->state)]);
-        $home = $extent->isPlain($c->state) ? $extent->home($c->state) ?? self::SETTINGS : '';
+        $home = match ($extent->of($c->state)) {
+            Extent::WHOLE => '', Extent::ECONOMY => $extent->economy()?->route(), default => $extent->home($c->state),
+        } ?? self::SETTINGS;
 
         return $c->redirect($home, "{$c->state->name} ist eingerichtet.");
     }
@@ -152,7 +154,7 @@ final class ExtentScreen extends Screen
     private function choice(Context $c, string $id, Kit $kit, bool $on): Block
     {
         return Block::fieldset($kit->title(), [
-            Field::checkbox('kit_' . $id, $kit->title() . ' einrichten', (bool)$c->old('kit_' . $id, $on || $kit->isOn($c->state))), ...($kit->isReady($c->state) ? [] : $kit->fields($c)),
+            Field::checkbox('kit_' . $id, $kit->title() . ' nutzen', (bool)$c->old('kit_' . $id, $on || $kit->isOn($c->state))), ...($kit->isReady($c->state) ? [] : $kit->fields($c)),
         ], $kit->text())->with(['optional' => true]);
     }
 
@@ -190,18 +192,25 @@ final class ExtentScreen extends Screen
             return null;
         }
         $beginning = $extent->isBeginning($c->state);
-        $fields = [];
+        $fields = $there = [];
         foreach ($kits as $id => $kit) {
+            // Ein größerer Umfang nimmt nichts weg. Was schon läuft, steht deshalb nicht zur Wahl.
+            if (!$extent->isPlain($c->state) && $kit->isOn($c->state) && $kit->isReady($c->state)) {
+                $there[] = $kit->title();
+                continue;
+            }
             $fields[] = $id === 'bank' && $needsBank
                 ? Block::fieldset($kit->title(), $kit->isReady($c->state) ? [] : $kit->fields($c), $kit->text() . ' Gehört hier dazu.')
                 : $this->choice($c, $id, $kit, $beginning && $id !== 'post');
         }
         $economy = $extent->economy();
-        if (!$extent->isPlain($c->state) && $economy !== null) {
-            $fields[] = Block::fieldset($economy->title(), [Field::checkbox('kit_wirtschaft', $economy->title() . ' einrichten', (bool)$c->old('kit_wirtschaft', $economy->isOn($c->state)))], $economy->text());
+        if (!$extent->isPlain($c->state) && $economy !== null && $economy->isOn($c->state)) {
+            $there[] = $economy->title();
+        } elseif (!$extent->isPlain($c->state) && $economy !== null) {
+            $fields[] = Block::fieldset($economy->title(), [Field::checkbox('kit_wirtschaft', $economy->title() . ' nutzen', (bool)$c->old('kit_wirtschaft', $economy->isOn($c->state)))], $economy->text());
         }
 
-        return new Page($extent->isPlain($c->state) ? 'Was möchtest du verbinden?' : 'Was gehört dazu?', [Block::form(self::SETUP . '/bausteine', $fields, 'Weiter')], 'Alles andere bleibt unsichtbar. Die Felder sind mit Vorschlägen gefüllt.');
+        return new Page($extent->isPlain($c->state) ? 'Was möchtest du verbinden?' : 'Was gehört dazu?', [...($there === [] ? [] : [Block::notice('Schon dabei: ' . \implode(', ', $there) . '.', 'success')]), Block::form(self::SETUP . '/bausteine', $fields, 'Weiter')], ($extent->isPlain($c->state) ? 'Alles andere bleibt unsichtbar.' : 'Behörden und Ausweise kommen im nächsten Schritt.') . ($fields === [] ? '' : ' Die Felder sind mit Vorschlägen gefüllt.'));
     }
 
     private function economy(Context $c): ?Page
@@ -250,7 +259,7 @@ final class ExtentScreen extends Screen
         ], 'Weiter')], 'Alle Ämter übernimmst zuerst du. Später gibst du sie weiter.');
     }
 
-    private function partner(Context $c): Page|Response|null
+    private function partner(Context $c): ?Page
     {
         if ($c->isPost()) {
             if ($c->post('skip') === '1') {
@@ -299,8 +308,11 @@ final class ExtentScreen extends Screen
         if ($extent->isBeginning($c->state)) {
             $blocks[] = Block::notice('Die Einrichtung ist noch nicht fertig.', 'info', new Button('Weiter einrichten', self::SETUP, [], 'arrow-right', true));
         }
-        if ($background['tone'] === 'danger' && $c->isOperator()) {
-            $blocks[] = Block::notice("**{$background['title']}** {$background['text']}", 'danger', isset($background['route']) ? new Button('Ansehen', $background['route']) : null);
+        if ($background['tone'] !== 'success' && $c->isOperator()) {
+            $blocks[] = Block::notice("**{$background['title']}** {$background['text']}", $background['tone'], isset($background['route']) ? new Button('Ansehen', $background['route']) : null);
+        }
+        if ($c->isOperator() && !$extent->isBeginning($c->state) && $this->node->settings->get($c->state->id, 'recovery_saved') === null) {
+            $blocks[] = Block::notice('Lade einmal die Wiederherstellungsdatei herunter. Damit rettest du dein Land, falls der Server ausfällt.', 'warning', new Button('Herunterladen', 'verwaltung/schluessel', [], 'key'));
         }
         $blocks[] = $this->peers($c);
         $blocks[] = Block::section('Bausteine', \array_map(fn (string $id, Kit $kit): Block => $this->kit($c, $id, $kit), \array_keys($extent->kits()), $extent->kits()));

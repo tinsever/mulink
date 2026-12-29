@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aktualisierung, Deinstallation und Bank ohne WiSim in Forum A, nach check.py und mit dessen Daten.
+"""Aktualisierung, Deinstallation und die drei Umfänge in Forum A, nach check.py und mit dessen Daten.
 
 Aufruf im Container: lifecycle.py ORDNER_MIT_NEUEN_PAKETEN VERSION
 """
@@ -8,8 +8,8 @@ import glob
 from steps import *
 
 new, version = sys.argv[1], sys.argv[2]
-CORE, BANK, WISIM = "com.tinsever.wcf.mulink", "com.tinsever.wcf.mulink.bank", "com.tinsever.wcf.wisim"
-OURS = [CORE, BANK, WISIM, "com.example.wcf.staedte"]
+CORE = "com.tinsever.wcf.mulink"
+OURS = [CORE, "com.example.wcf.staedte"]
 
 
 def column(statement, *values):
@@ -51,26 +51,22 @@ installed = [p for p in OURS if p in packages()]
 title("Aktualisierung mit älterem Aufbau und vorhandenen Daten")
 expected = shape()
 # So sähe eine Datenbank aus, die eine frühere Version angelegt hat: ohne eine Tabelle, zwei Spalten und einen Index.
-wisim = [
+old = [
     ("wcf1_mulink_boerse_payout", "", "", "DROP TABLE wcf1_mulink_boerse_payout"),
     ("wcf1_mulink_bank_account", "credit_limit", "", "ALTER TABLE wcf1_mulink_bank_account DROP COLUMN credit_limit"),
-]
-old = [
     ("wcf1_mulink_withdrawn_step", "", "", "DROP TABLE wcf1_mulink_withdrawn_step"),
     ("wcf1_mulink_mandate", "note", "", "ALTER TABLE wcf1_mulink_mandate DROP COLUMN note"),
     ("wcf1_mulink_service", "sort", "", "ALTER TABLE wcf1_mulink_service DROP COLUMN sort"),
     ("wcf1_mulink_mail", "", "i_state_id_mail_id", "ALTER TABLE wcf1_mulink_mail DROP INDEX i_state_id_mail_id"),
 ]
-for table, field, index, statement in old + (wisim if WISIM in installed else []):
+for table, field, index, statement in old:
     sql(statement)
     if field == "" and index == "":
         sql("DELETE FROM wcf1_package_installation_sql_log WHERE sqlTable = ?", table)
     else:
         sql("DELETE FROM wcf1_package_installation_sql_log WHERE sqlTable = ? AND sqlColumn = ? AND sqlIndex = ?", table, field, index)
 ok("der ältere Aufbau fehlt wirklich", len(expected - shape()) >= 5)
-counted = ["entity", "controller", "case", "case_entry", "mail", "mandate", "credential", "service", "peer", "state_key"]
-if WISIM in installed:
-    counted += ["bank_account", "bank_currency", "bank_entry", "boerse_venue"]
+counted = ["entity", "controller", "case", "case_entry", "mail", "mandate", "credential", "service", "peer", "state_key", "bank_account", "bank_currency", "bank_entry", "boerse_venue"]
 before = {t: int(sql(f"SELECT COUNT(*) AS n FROM wcf1_mulink_{t}")[0]["n"]) for t in counted}
 ok("es gibt Daten", all(before.values()), before)
 secret = open(FOLDER + "/mulink.inc.php").read()
@@ -94,17 +90,14 @@ page = submit(mia, mia.get(P + "post/neu/"), "Absenden", {"to": f"ben.winter@{HO
 ok("Post an einen Partner mit älterer Version", shows(ben.get(P + "post/"), "Nach der Aktualisierung"), page.errors() or page.plain()[-600:])
 profile = Browser(B).raw("GET", "index.php?mulink-api/esterlin/entities")
 ok("der Partner antwortet", profile.status == 200, profile.status)
-if WISIM in installed:
-    lead = user(A, "Leitung")
-    ok("Börse und Depot", shows(lead.get(P + "boerse/verwaltung/"), "Alles stimmt überein") and mia.get(P + "boerse/").status == 200 and mia.get(P + "boerse/depot/").status == 200)
+lead = user(A, "Leitung")
+ok("Börse und Depot", shows(lead.get(P + "boerse/verwaltung/"), "Alles stimmt überein") and mia.get(P + "boerse/").status == 200 and mia.get(P + "boerse/depot/").status == 200)
 crawl_all({"Betreiber": user(A, "admin"), "Mitglied": mia})
 
 # ---------------------------------------------------------------------------------------------------------------------
 title("Deinstallation")
 ids = {p: int(now[p]["packageID"]) for p in installed}
 ok("der Kern lässt sich nicht vor seinen Erweiterungen entfernen", not remove(admin, ids[CORE]) and CORE in packages()) if len(installed) > 1 else None
-if WISIM in installed:
-    ok("die Bank lässt sich nicht vor WiSim entfernen", not remove(admin, ids[BANK]) and BANK in packages())
 for package in reversed(installed):
     uninstall_package(admin, ids[package], False)
 ok("die Pakete sind weg", not any(p in packages() for p in OURS))
@@ -137,51 +130,43 @@ install(CORE)
 page = admin.get("acp/index.php?mulink-overview/")
 ok("das ACP bietet die Einrichtung wieder an", shows(page, "Staat einrichten"), page.plain()[-700:])
 
-if BANK in installed:
-    title("Bank allein, dann WiSim dazu und wieder weg")
-    if WISIM in installed:
-        try:
-            install(WISIM)
-            refused = False
-        except SystemExit:
-            refused = True
-        ok("WiSim verlangt das Paket Bank", refused and WISIM not in packages())
-    install(BANK)
-    page = admin.post("acp/index.php?mulink-setup/", [("name", "Republik Valdoria"), ("handle", "valdoria"), ("description", ""), ("extent", "bank")])
-    ok("Staat nur mit Bank", "new=1" in page.url, page.errors() or page.plain()[-700:])
-    page = submit(admin, admin.get("acp/index.php?user-group-edit/5/"), "user-group-edit", {"values[mod.mulink.canManageState]": "1"})
-    lead, mia = user(A, "Leitung"), user(A, "Mia")
-    page = submit(lead, lead.get(P + "bank/einstellungen/"), "Alles anlegen", {"name": "Valdorischer Taler", "code": "VAL", "treasury": "500"})
-    ok("Währung, Zentralbank und Staatskasse", shows(page, "Währung, Zentralbank und Staatskasse sind angelegt"), page.errors() or page.plain()[-900:])
-    submit(mia, mia.get(P + "figuren/neu/"), "Anlegen", {"name": "Mia Sommer"})
-    page = submit(mia, mia.get(P + "bank/konten/neu/"), "Konto eröffnen")
-    ok("Mia eröffnet ein Konto", int(sql("SELECT COUNT(*) AS n FROM wcf1_mulink_bank_account WHERE kind = ?", "current")[0]["n"]) >= 2, page.errors() or page.plain()[-700:])
-    account = sql("SELECT number FROM wcf1_mulink_bank_account a WHERE kind = ? AND EXISTS (SELECT 1 FROM wcf1_mulink_entity e WHERE e.id = a.holder_id AND e.name = ?)", "current", "Mia Sommer")[0]["number"]
-    page = submit(lead, lead.get(P + "bank/waehrung/"), "Buchen", {"direction": "in", "amount[amount]": "80", "account": account, "reason": "Startgeld"})
-    ok("die Zentralbank zahlt Startgeld", shows(page, "Die Geldmenge ist geändert"), page.errors() or page.plain()[-700:])
-    ok("Mia sieht ihr Geld", shows(mia.get(P + "bank/konten/"), "80,00 VAL"), mia.get(P + "bank/konten/").plain()[-700:])
-    words = r"\bWaren?\b|\bRechnung|\bKredit|\bSteuer|\bProduktion|\bDepot|Börse|\bLager\b"
-    for label, page in (("Menü und Übersicht", lead.get(P)), ("Konten", mia.get(P + "bank/konten/")), ("Hilfe", mia.get(P + "hilfe/")), ("Neuer Vorgang", mia.get(P + "vorgaenge/neu/"))):
-        ok(f"{label}: nichts von Handel und Industrie", page.status == 200 and not re.search(words, page.plain()), re.findall(r".{0,60}(?:" + words + r").{0,60}", page.plain())[:3])
+page = admin.post("acp/index.php?mulink-setup/", [("name", "Republik Valdoria"), ("handle", "valdoria")])
+ok("Nach dem Namen fragt die Einrichtung nach dem Ziel", shows(page, "Was möchtest du machen?", "Einfach verbinden", "Mit Wirtschaft", "Ganzer Staat"), page.errors() or page.plain()[-700:])
+submit(admin, admin.get("acp/index.php?user-group-edit/5/"), "user-group-edit", {"values[mod.mulink.canManageState]": "1"})
 
-    def books():
-        """Konten und Buchungen der Bank. Konten, die WiSim eröffnet hat, zählen nicht mit."""
-        return sql("SELECT number, status FROM wcf1_mulink_bank_account WHERE kind <> ? ORDER BY number", "household"), sql("SELECT account, asset, amount FROM wcf1_mulink_bank_entry ORDER BY id")
+title("Einfach verbinden")
+page = submit(admin, page, "einrichten/ziel", {"goal": "einfach"})
+page = submit(admin, page, "einrichten/bausteine", {"bank_name": "Bank von Valdoria", "bank_currency": "Valdorischer Taler", "bank_code": "VAL", "bank_start": "80"})
+page = submit(admin, page, "Überspringen")
+ok("fertig eingerichtet", shows(page, "Republik Valdoria ist eingerichtet"), page.errors() or page.plain()[-700:])
+mia, lead = user(A, "Mia"), user(A, "Leitung")
+page = mia.get(P + "bank/")
+ok("Mia hat ohne Antrag ein Konto mit Startgeld", shows(page, "80,00"), page.plain()[-700:])
+lead.get(P + "bank/")
+page = submit(mia, page, "Überweisen", {"payee": "Leitung", "amount[amount]": "5"})
+ok("Mia überweist nach Name", shows(page, "75,00"), page.errors() or page.plain()[-900:])
+words = r"\bWaren?\b|\bRechnung|\bKredit|\bSteuer|\bProduktion|\bDepot|Börse|\bLager\b|\bBehörde|\bÄmter|\bAmt\b|\bVorg[aä]ng|\bNachweis|\bFigur"
+for label, page in (("Übersicht", mia.get(P)), ("Bank", mia.get(P + "bank/")), ("Flughafen", mia.get(P + "flughafen/"))):
+    ok(f"{label}: nichts von Verwaltung und Handel", page.status == 200 and not re.search(words, page.plain()), re.findall(r".{0,60}(?:" + words + r").{0,60}", page.plain())[:3])
+crawl_all({"Betreiber": user(A, "admin"), "Mitglied": mia})
 
-    before = books()
-    if WISIM in installed:
-        install(WISIM)
-        operator = user(A, "admin")
-        submit(operator, operator.get(P + "verwaltung/module/wisim/"), "Einschalten")
-        page = lead.get(P + "wirtschaft/einstellungen/")
-        ok("WiSim übernimmt die vorhandenen Konten", shows(page, "Mit Konten") and books() == before, page.plain()[-700:])
-        ok("Mia sieht dasselbe Geld", shows(mia.get(P + "bank/konten/"), "80,00 VAL") and mia.get(P + "wirtschaft/rechnungen/").status == 200)
-        uninstall_package(admin, int(packages()[WISIM]["packageID"]), False)
-        ok("WiSim ist weg, die Bank bleibt", WISIM not in packages() and BANK in packages() and not column("SHOW TABLES LIKE 'wcf1_mulink_wisim%'") and column("SHOW TABLES LIKE 'wcf1_mulink_bank_account'") != [], tables())
-        ok("alle Konten und Buchungen sind noch da", books() == before, (before, books()))
-        ok("Mia sieht ihr Geld weiter", shows(mia.get(P + "bank/konten/"), "80,00 VAL"), mia.get(P + "bank/konten/").plain()[-700:])
-        ok("Seiten von WiSim gibt es nicht mehr", mia.get(P + "wirtschaft/rechnungen/").status == 404)
-        crawl_all({"Betreiber": user(A, "admin"), "Mitglied": mia})
+title("Erst mit Wirtschaft, dann als ganzer Staat")
+operator = user(A, "admin")
+page = submit(operator, operator.get(P + "einrichten/ziel/"), "einrichten/ziel", {"goal": "wirtschaft"})
+page = submit(operator, page, "einrichten/bausteine")
+page = submit(operator, page, "einrichten/wirtschaft")
+page = submit(operator, page, "Überspringen")
+ok("die Wirtschaft läuft", page.status == 200 and sql("SELECT COUNT(*) AS n FROM wcf1_mulink_wisim_good")[0]["n"] is not None, page.errors() or page.plain()[-700:])
+ok("Mia sieht dasselbe Geld", shows(mia.get(P + "bank/"), "75,00"), mia.get(P + "bank/").plain()[-700:])
+page = submit(operator, operator.get(P + "einrichten/ziel/"), "einrichten/ziel", {"goal": "staat"})
+page = submit(operator, page, "einrichten/bausteine")
+while "einrichten/verwaltung" not in page.url and "einrichten/wirtschaft" in page.url:
+    page = submit(operator, page, "einrichten/wirtschaft")
+page = submit(operator, page, "einrichten/verwaltung")
+page = submit(operator, page, "Überspringen")
+ok("der ganze Staat steht", page.status == 200 and operator.get(P + "behoerden/").status == 200, page.errors() or page.plain()[-700:])
+ok("Mia sieht immer noch dasselbe Geld", shows(mia.get(P + "bank/konten/"), "75,00"), mia.get(P + "bank/konten/").plain()[-700:])
+crawl_all({"Betreiber": user(A, "admin"), "Mitglied": mia})
 for package in installed:
     if package not in packages():
         install(package)

@@ -27,7 +27,7 @@ final class MulinkOverviewPage extends AbstractPage
     /** So lange darf der Hintergrundlauf ausbleiben, bevor ein Hinweis erscheint. */
     private const QUIET = 1800;
 
-    /** Was gerade gelungen ist: `new`, `restored` oder `moved`. */
+    /** Was gerade gelungen ist: `restored` oder `moved`. */
     private string $done = '';
 
     #[\Override]
@@ -35,7 +35,7 @@ final class MulinkOverviewPage extends AbstractPage
     {
         parent::readParameters();
 
-        foreach (['new', 'restored', 'moved'] as $name) {
+        foreach (['restored', 'moved'] as $name) {
             if (isset($_GET[$name])) {
                 $this->done = $name;
             }
@@ -78,6 +78,7 @@ final class MulinkOverviewPage extends AbstractPage
             'modules' => \implode(', ', \array_map(static fn ($m): string => $m->manifest['title'], $node->modules()->active($state))),
         ], \array_values($node->states()->all()));
         $default = $node->states()->default();
+        $plain = $default !== null && $node->extent()->isPlain($default);
 
         return [
             'done' => $this->done,
@@ -88,7 +89,10 @@ final class MulinkOverviewPage extends AbstractPage
             'moduleErrors' => $node->modules()->errors,
             'pages' => $default === null ? [] : $this->adminPages($node, $default),
             'administrationUrl' => $default === null ? '' : $node->config->urls->page('behoerden/aufbauen', $default),
-            'peersUrl' => $default === null ? '' : $node->config->urls->page('verwaltung/partner', $default),
+            'peersUrl' => $default === null ? '' : $node->config->urls->page($plain ? 'einstellungen' : 'verwaltung/partner', $default),
+            'setupUrl' => $default === null ? '' : $node->config->urls->page('einrichten/ziel', $default),
+            'beginning' => $default !== null && $node->extent()->isBeginning($default),
+            'plain' => $plain,
         ];
     }
 

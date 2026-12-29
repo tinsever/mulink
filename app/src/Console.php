@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MuLink\Standalone;
 
 use MuLink\Federation\State;
-use MuLink\Modules\Areas;
+use MuLink\Modules\Extent;
 use MuLink\Standalone\Accounts\Account;
 use MuLink\Standalone\Http\Input;
 use MuLink\Standalone\Http\Moved;
@@ -31,12 +31,13 @@ final class Console
         einrichten       Neuen Server einrichten
                          --adresse=https://staat.example --staat="Republik Navaria" --kuerzel=navaria
                          [--beschreibung=… --farbe=#1d5c63 --module=wisim,flughafen]
-                         [--umfang=bank]   Nur Konten, Überweisungen und Post. Sonst ist alles an.
+                         [--umfang=einfach]   Nur Bank und Flughafen, oder was --module nennt: bank, flughafen, post.
+                                          Mit wirtschaft kommen Firmen und Markt dazu. Sonst ist es ein ganzer Staat.
                          [--name=Betreiber --email=… --kennwort=…]   Ohne Kennwort wird eines erzeugt.
                          [--mysql=server:3306/datenbank --benutzer=… --dbkennwort=… --vorsatz=mulink_]   Sonst SQLite.
                          [--kurz]       Der Server schreibt Adressen um.
                          [--unsicher]   HTTP und interne Adressen erlauben. Nur für Tests auf dem eigenen Rechner.
-        staat            Weiteren Staat anlegen: --staat=… --kuerzel=… [--beschreibung=… --farbe=… --module=… --umfang=bank]
+        staat            Weiteren Staat anlegen: --staat=… --kuerzel=… [--beschreibung=… --farbe=… --module=… --umfang=…]
         konto            Konto anlegen: --name=… [--email=… --kennwort=… --betreiber --spielleitung=kuerzel]
         kennwort         Neues Kennwort setzen und den zweiten Faktor entfernen: --name=… [--kennwort=…]
         lauf             Hintergrundlauf ausführen: [--sekunden=50]
@@ -266,12 +267,12 @@ final class Console
     private function createState(App $app): State
     {
         $modules = \array_values(\array_filter(\array_map(\trim(...), \explode(',', $this->option('module', '')))));
-        $unknown = \array_diff($modules, \array_keys($app->node()->modules()->all()));
+        $unknown = \array_diff($modules, \array_keys($app->node()->modules()->all()), \array_keys($app->node()->extent()->kits()));
         if ($unknown !== []) {
             throw new UserError('Dieses Modul gibt es nicht: ' . \implode(', ', $unknown) . '. Vorhanden sind: ' . \implode(', ', \array_keys($app->node()->modules()->all())));
         }
 
-        return (new Installer($app->paths))->createState($app, $this->option('staat'), $this->option('kuerzel'), $this->option('beschreibung', ''), $this->option('farbe', Color::FALLBACK), $modules, $this->option('umfang', Areas::WHOLE));
+        return (new Installer($app->paths))->createState($app, $this->option('staat'), $this->option('kuerzel'), $this->option('beschreibung', ''), $this->option('farbe', Color::FALLBACK), $modules, $this->option('umfang', Extent::WHOLE));
     }
 
     /** @return array{Account, ?string} Konto und das erzeugte Kennwort */

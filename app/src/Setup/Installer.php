@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace MuLink\Standalone\Setup;
 
 use MuLink\Federation\State;
-use MuLink\Modules\Areas;
+use MuLink\Identity\Actor;
+use MuLink\Modules\Extent;
+use MuLink\Node;
 use MuLink\Standalone\Accounts\Tables;
 use MuLink\Standalone\App;
 use MuLink\Standalone\Configuration;
@@ -155,28 +157,51 @@ final class Installer
         }
     }
 
-    /** @param list<string> $modules */
-    public function createState(App $app, string $name, string $handle, string $description, string $color, array $modules, string $extent = Areas::WHOLE): State
+    /**
+     * @param list<string> $modules im kleinen Umfang die Bausteine: bank, flughafen, post, dazu boerse
+     * @param string $extent siehe `Extent`. Leer: Der Betreiber wählt danach im Browser.
+     */
+    public function createState(App $app, string $name, string $handle, string $description, string $color, array $modules, string $extent = Extent::WHOLE): State
     {
         if (\mb_strlen($description) > 3000) {
             throw new UserError('Die Beschreibung darf höchstens 3000 Zeichen lang sein.', 'description');
         }
-        if (!isset(Areas::EXTENTS[$extent])) {
-            throw new UserError('Bitte wähle, was du einrichten möchtest: ' . \implode(' oder ', \array_keys(Areas::EXTENTS)) . '.', 'extent');
+        if ($extent !== '' && !isset(Extent::ALL[$extent])) {
+            throw new UserError('Bitte wähle, was du einrichten möchtest: ' . \implode(', ', \array_keys(Extent::ALL)) . '.', 'extent');
         }
         $node = $app->node();
 
         return $node->db->transaction(function () use ($node, $name, $handle, $description, $color, $modules, $extent): State {
             $state = $node->states()->create($name, $handle, ['description' => $description, 'color' => Color::clean($color)]);
-            foreach (\array_intersect(\array_keys($node->modules()->all()), $modules) as $id) {
-                $node->modules()->enable($state, $id);
+            if ($extent !== Extent::WHOLE) {
+                $node->extent()->begin($state);
             }
-            if ($extent === Areas::BANK) {
-                $node->areas()->onlyBank($state);
-            }
+            match ($extent) {
+                '' => null,
+                Extent::WHOLE => \array_map(static fn (string $id): array => $node->modules()->enable($state, $id), \array_intersect(\array_keys($node->modules()->all()), $modules)),
+                default => $this->startKits($node, $state, $extent, $modules),
+            };
 
             return $node->states()->get($state->id);
         });
+    }
+
+    /** Richtet die Bausteine mit ihren Vorschlägen ein, wie es im Browser mit „Weiter“ geschieht. @param list<string> $chosen */
+    private function startKits(Node $node, State $state, string $extent, array $chosen): void
+    {
+        $node->extent()->change($state, $extent);
+        $chosen = $chosen === [] ? ['bank', 'flughafen'] : $chosen;
+        $actor = Actor::system('Einrichtung');
+        foreach ($node->extent()->kits() as $id => $kit) {
+            if (\in_array($id, $chosen, true) || ($id === 'bank' && $extent === Extent::ECONOMY)) {
+                $kit->start($state, $actor, $kit->defaults($state));
+            }
+        }
+        if ($extent === Extent::ECONOMY) {
+            $economy = $node->extent()->economy() ?? throw new UserError('Dafür fehlt das Modul Wirtschaft.', 'extent');
+            $economy->start($state, $actor, ['wirtschaft_exchange' => \in_array('boerse', $chosen, true) ? '1' : ''] + $economy->defaults($state));
+        }
+        $node->extent()->finish($state);
     }
 
     /** Schließt die Einrichtung ab. Ab jetzt ist die Instanz erreichbar. */

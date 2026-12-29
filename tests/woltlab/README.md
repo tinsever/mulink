@@ -55,4 +55,4 @@ Formulare schickt es ab wie das Forum: Dessen Skript stellt jedes Formular mit `
 
 `tools/browser.mjs` prüft, was ohne echten Browser niemand sieht: Filter mit und ohne JavaScript, die handelnde Figur am Telefon und den Kontrast aller Texte in heller und dunkler Ansicht. Auf einem Prüfstand mit `--no-state` prüft es den Vorschlag für das Kürzel.
 
-`tools/lifecycle.py` entfernt Tabellen, Spalten und einen Index, wie es eine ältere Version hinterlassen hätte. Dann aktualisiert es über die Paketverwaltung und vergleicht Aufbau und Daten. Zum Schluss deinstalliert es alles, sucht nach Resten und installiert neu: zuerst das Paket Bank allein, dann WiSim dazu und wieder weg. Die Konten müssen dabei bleiben.
+`tools/lifecycle.py` entfernt Tabellen, Spalten und einen Index, wie es eine ältere Version hinterlassen hätte. Dann aktualisiert es über die Paketverwaltung und vergleicht Aufbau und Daten. Zum Schluss deinstalliert es alles, sucht nach Resten und installiert neu: zuerst einfach verbunden, dann mit Wirtschaft und als ganzer Staat. Die Konten müssen dabei bleiben.

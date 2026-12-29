@@ -66,12 +66,11 @@ await shot('einrichtung-3-konto');
 await page.fill('input[name=password]', 'Leuchtturm-Hafen-7');
 await page.fill('input[name=repeat]', 'Leuchtturm-Hafen-7');
 await next('Weiter');
-expect(await h1() === 'Dein Staat', 'Schritt Staat');
+expect(await h1() === 'Dein Land', 'Schritt Land');
 await page.locator('input[name=name]').pressSequentially('Freie Republik Süd-Navaria');
 expect(await page.inputValue('input[name=handle]') === 'sued-navaria', 'Das Kürzel wird vorgeschlagen');
-await page.fill('textarea[name=description]', 'Ein kleiner Staat an der Küste.');
-await shot('einrichtung-4-staat');
-await next('Staat gründen');
+await shot('einrichtung-4-land');
+await next('Weiter');
 expect(await h1() === 'Zwei Dinge für deinen Tresor', 'Schritt Schlüssel');
 await page.check('input[name=sure]');
 await next('Einrichtung abschließen');
@@ -83,9 +82,51 @@ expect((await page.locator('.mu-copy textarea').inputValue()).length === 24, 'Da
 await shot('einrichtung-5-schluessel');
 await page.check('input[name=sure]');
 await next('Einrichtung abschließen');
-expect(await h1() === 'Dein Staat ist eingerichtet', 'Die Einrichtung ist fertig');
 expect(await page.locator('.app-tool-name').first().innerText() === 'Leitung', 'Das neue Konto ist angemeldet');
-await shot('einrichtung-6-fertig');
+
+// Einfach verbinden
+expect(await h1() === 'Was möchtest du machen?', 'Danach kommt die Frage nach dem Ziel');
+await shot('einrichtung-6-ziel');
+await next('Weiter');
+expect(await h1() === 'Was möchtest du verbinden?', 'Bausteine');
+expect(!await page.locator('.mu-choice', { hasText: 'Post' }).locator('input[type=text]').first().isVisible().catch(() => false), 'Felder eines ausgeschalteten Bausteins sind versteckt');
+await shot('einrichtung-7-bausteine');
+await next('Weiter');
+expect(await h1() === 'Mit welchem Land möchtest du dich verbinden?', 'Partnerland');
+await shot('einrichtung-8-partner');
+await next('Überspringen');
+expect((await page.locator('main').innerText()).includes('ist eingerichtet'), 'Die Einrichtung ist fertig');
+await shot('einrichtung-9-fertig');
+const menu = (await page.locator('nav a').allInnerTexts()).map((t) => t.trim()).filter((t) => t !== '');
+console.log(`Menü: ${menu.join(', ')}`);
+expect(!menu.some((t) => /Behörden|Ämter|Vorgänge|Figuren|Nachweise|Verwaltung/.test(t)), 'Das Menü zeigt nur die Bausteine');
+for (const route of ['flughafen', 'einstellungen', 'verwaltung/server/start']) {
+  await page.goto(`${base}/index.php?r=${route}`);
+  await shot(`einfach-${route.replaceAll('/', '-')}`);
+}
+
+// Größer werden, erst mit Wirtschaft, dann als ganzer Staat. Die Prüfungen danach brauchen ihn.
+const goal = async (text) => { await page.goto(`${base}/index.php?r=einrichten/ziel`); await page.getByLabel(text).check(); await next('Übernehmen'); };
+await goal('Mit Wirtschaft');
+await shot('wirtschaft-1-bausteine');
+await next('Weiter');
+expect(await h1() === 'Wie soll die Wirtschaft laufen?', 'Schritt Wirtschaft');
+await shot('wirtschaft-2-tiefe');
+await next('Weiter');
+await next('Überspringen');
+await shot('wirtschaft-3-fertig');
+await goal('Ganzer Staat');
+await shot('staat-1-bausteine');
+await next('Weiter');
+if (await h1() === 'Wie soll die Wirtschaft laufen?') await next('Weiter');
+expect(await h1() === 'Wie groß soll die Verwaltung sein?', 'Schritt Verwaltung');
+await shot('staat-2-verwaltung');
+await next('Weiter');
+await next('Überspringen');
+await shot('staat-3-fertig');
+await page.goto(`${base}/index.php?r=verwaltung/server/start`);
+expect(await h1() === 'Dein Server', 'Selbsttest und Cronjob stehen auf einer Seite');
+await shot('staat-4-server');
 const again = await page.goto(`${base}/index.php?r=datenbank`);
 expect(again.status() === 404, 'Die Einrichtung ist gesperrt');
 await browser.close();

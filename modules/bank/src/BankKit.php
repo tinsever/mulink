@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MuLink\Bank;
 
 use MuLink\Federation\State;
+use MuLink\Federation\States;
 use MuLink\Identity\Actor;
 use MuLink\Modules\Kit;
 use MuLink\Node;
@@ -48,8 +49,9 @@ final class BankKit implements Kit
     public function defaults(State $state): array
     {
         $letters = \strtoupper((string)\preg_replace('/[^a-z]/', '', $state->handle));
+        $name = States::shortName($state->name);
 
-        return ['bank_name' => 'Bank von ' . \mb_substr($state->name, 0, 100), 'bank_currency' => \mb_substr($state->name, 0, 40) . '-Taler', 'bank_code' => \str_pad(\substr($letters, 0, 2), 2, 'X') . 'T', 'bank_start' => '1.000'];
+        return ['bank_name' => 'Bank von ' . \mb_substr($name, 0, 100), 'bank_currency' => \mb_substr($name, 0, 40) . '-Taler', 'bank_code' => \str_pad(\substr($letters, 0, 2), 2, 'X') . 'T', 'bank_start' => '1.000'];
     }
 
     public function fields(Context $c): array

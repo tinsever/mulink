@@ -258,6 +258,9 @@ final class Frame
         if ($c->session->accountId() === null) {
             return '';
         }
+        if (!$this->app->node()->members()->showsFigure($c->state, $c->figures())) {
+            return '';
+        }
         $figure = $c->figure();
         if ($figure === null) {
             return $c->session->mayCreateFigures() ? '<a class="app-figure app-figure-empty" href="' . $this->url($page, 'figuren/neu') . '">' . $this->icon('user-plus') . '<span>Figur anlegen</span></a>' : '';

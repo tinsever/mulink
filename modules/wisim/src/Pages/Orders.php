@@ -29,7 +29,7 @@ final class Orders extends Page
         $this->route($ui, 'bestellungen', $this->list(...), 'orders');
         $this->route($ui, 'bestellungen/neu', $this->create(...), 'orders', ['figure' => true]);
         $this->route($ui, 'bestellungen/{id}', $this->show(...), 'orders');
-        $this->nav($ui, 'orders', 'Bestellungen und Rechnungen', 'bestellungen', 'cart-shopping', 30);
+        $this->nav($ui, 'orders', 'Bestellungen und Rechnungen', 'bestellungen', 'cart-shopping', 30, ['small' => 'Bestellungen']);
     }
 
     public static function tabs(string $active): Block

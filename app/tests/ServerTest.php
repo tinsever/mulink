@@ -65,8 +65,7 @@ final class ServerTest extends TestCase
         self::assertStringContainsString('Die beiden Kennwörter sind verschieden.', $owner->text());
         self::assertStringNotContainsString(Instance::PASSWORD, $owner->html);
         $owner->submit('Weiter', ['name' => 'Leitung', 'password' => Instance::PASSWORD, 'repeat' => Instance::PASSWORD]);
-        self::assertStringContainsString('Schaltet auch ein:', $owner->text(), 'Bei der Börse steht, was sie mitbringt.');
-        $owner->submit('Staat gründen', ['name' => 'Republik Navaria', 'handle' => 'navaria', 'description' => 'Ein Inselstaat.', 'color' => '#1d5c63', 'modules' => ['flughafen']]);
+        $owner->submit('Weiter', ['name' => 'Republik Navaria']);
         self::assertStringContainsString('Zwei Dinge für deinen Tresor', $owner->text());
         $owner->submit('Einrichtung abschließen', ['sure' => '1']);
         self::assertStringContainsString('lade zuerst die Wiederherstellungsdatei herunter', $owner->text());
@@ -76,8 +75,12 @@ final class ServerTest extends TestCase
         self::assertStringContainsString('attachment', $owner->headers['content-disposition']);
         $owner->html = $before;
         $owner->submit('Einrichtung abschließen', ['sure' => '1']);
-        self::assertStringEndsWith('verwaltung/server/start', $owner->url);
-        self::assertStringContainsString('Verwaltung aufbauen', $owner->text(), 'Der neue Staat hat noch keine Behörden.');
+        self::assertStringEndsWith('einrichten/ziel', $owner->url);
+        self::assertStringContainsString('Was möchtest du machen?', $owner->text());
+        $owner->submit('Weiter', ['goal' => 'einfach']);
+        $owner->submit('Weiter', ['kit_flughafen' => '1']);
+        $owner->submit('Überspringen');
+        self::assertStringContainsString('Republik Navaria ist eingerichtet.', $owner->text());
         self::assertSame(200, $owner->status);
         self::assertStringContainsString('Republik Navaria', $owner->text());
 

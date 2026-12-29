@@ -156,14 +156,14 @@ final class MulinkRenderer extends Renderer
     }
 
     #[\Override]
-    protected function fieldset(string $title, array $fields, string $intro, bool $collapsed): string
+    protected function fieldset(string $title, array $fields, string $intro, bool $collapsed, bool $optional = false): string
     {
         if ($collapsed) {
             return parent::fieldset($title, $fields, $intro, true);
         }
         $html = \implode('', \array_map(fn ($f): string => $f instanceof \MuLink\Ui\Field ? $this->field($f) : $this->block($f), $fields));
 
-        return '<section class="section mu-fieldset"><header class="sectionHeader"><h2 class="sectionTitle">' . self::e($title) . '</h2>' . ($intro === '' ? '' : '<p class="sectionDescription">' . self::e($intro) . '</p>') . '</header>' . $html . '</section>';
+        return '<section class="section mu-fieldset' . ($optional ? ' mu-choice' : '') . '"><header class="sectionHeader"><h2 class="sectionTitle">' . self::e($title) . '</h2>' . ($intro === '' ? '' : '<p class="sectionDescription">' . self::e($intro) . '</p>') . '</header>' . $html . '</section>';
     }
 
     #[\Override]

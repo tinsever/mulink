@@ -16,7 +16,7 @@ use MuLink\Ui\Session;
 final class Members
 {
     /** Amt, das Betreiber von selbst haben, solange es keine Verwaltung gibt. */
-    private const OFFICE = 'Leitung';
+    private const OFFICE = 'Landesleitung';
 
     public function __construct(private readonly Node $node)
     {
@@ -26,6 +26,12 @@ final class Members
     public function isAutomatic(State $state): bool
     {
         return $this->node->extent()->isPlain($state) || $this->node->settings->get($state->id, 'auto_figure') === true;
+    }
+
+    /** Zeigt die Seite, mit welcher Figur jemand handelt? Ohne Verwaltung erst, wenn es etwas zu wählen gibt. @param list<Entity> $figures */
+    public function showsFigure(State $state, array $figures): bool
+    {
+        return \count($figures) > 1 || !$this->node->extent()->isPlain($state);
     }
 
     public function setAutomatic(State $state, bool $automatic): void

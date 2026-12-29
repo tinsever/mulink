@@ -17,7 +17,7 @@ final class Addresses implements Urls
     /** Erste Wegstücke eigener Seiten. Heißt ein weiterer Staat ebenso, steht vor seinem Kürzel eine Tilde. */
     public const RESERVED = [
         'abmelden', 'abstimmungen', 'adressbuch', 'aemter', 'anmelden', 'anmeldung', 'anwendungen', 'api', 'assets', 'auftraege', 'ausweise', 'automatik', 'automatisierung', 'bank', 'banken', 'behoerden', 'belege', 'bestaetigen', 'bestellungen', 'bin', 'boerse',
-        'cron.php', 'darstellung', 'daten', 'datei', 'dateien', 'datenschutz', 'depot', 'dienste', 'diplomatie', 'dokumente', 'einladung', 'einrichtung', 'einstellungen', 'entwicklung', 'ereignisse', 'figur-wechseln', 'figuren', 'firmen', 'flughafen', 'fluege', 'gast', 'geld', 'gesetze',
+        'cron.php', 'darstellung', 'daten', 'datei', 'dateien', 'datenschutz', 'depot', 'dienste', 'diplomatie', 'dokumente', 'einladung', 'einrichten', 'einrichtung', 'einstellungen', 'entwicklung', 'ereignisse', 'figur-wechseln', 'figuren', 'firmen', 'flughafen', 'fluege', 'gast', 'geld', 'gesetze',
         'gesetzblatt', 'handel', 'hilfe', 'impressum', 'index.php', 'institutionen', 'kennwort', 'konten', 'konto', 'laender', 'lager', 'lagebericht', 'leistungen', 'lib', 'markt', 'meldungen', 'mitteilungen', 'module', 'module-daten', 'nachrichten', 'nachweise', 'neu', 'notzugang', 'partner',
         'post', 'profil', 'pruefen', 'rechnungen', 'register', 'registrieren', 'seiten', 'sicherung', 'sicherungen', 'src', 'staat', 'staaten', 'staatenwahl', 'statistik', 'suche', 'technik', 'unternehmen', 'vendor', 'verbindungen', 'vertraege', 'verwaltung', 'verzeichnis', 'visa', 'vollmachten', 'vorgaenge', 'waren', 'wartung', 'wirtschaft', 'wisim', 'zoll',
     ];
