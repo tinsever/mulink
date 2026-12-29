@@ -191,7 +191,7 @@ final class UpdateTest extends TestCase
         $app = $instance->app;
         self::assertFalse($app->migration()->isNeeded());
         $app->connection()->run('ALTER TABLE {user} DROP COLUMN notified_at');
-        $app->options()->set('version', '0.9.0');
+        $app->options()->set('version', '0.8.0');
         $app->options()->set('schema', 'alt');
 
         $app = $instance->reopen();

@@ -107,7 +107,7 @@ tauschring/
   "id": "tauschring",
   "title": "Tauschring",
   "version": "1.0.0",
-  "requires": "1.0.0",
+  "requires": "0.9.0",
   "description": "Figuren tauschen Gegenstände."
 }
 ```

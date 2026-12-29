@@ -5,7 +5,7 @@
 		<packagename language="de">µLink: Bank</packagename>
 		<packagedescription>Accounts, banks, currencies and payments between states for µLink, with its own ledger or your own banking app.</packagedescription>
 		<packagedescription language="de">Konten, Banken, Währungen und Überweisungen zwischen Staaten für µLink. Die Konten führt µLink oder eine eigene Bank-App.</packagedescription>
-		<version>1.0.0</version>
+		<version>0.9.0</version>
 		<date>2026-12-28</date>
 	</packageinformation>
 
@@ -15,7 +15,7 @@
 
 	<requiredpackages>
 		<requiredpackage minversion="6.2.7">com.woltlab.wcf</requiredpackage>
-		<requiredpackage minversion="1.0.0">com.tinsever.wcf.mulink</requiredpackage>
+		<requiredpackage minversion="0.9.0">com.tinsever.wcf.mulink</requiredpackage>
 	</requiredpackages>
 
 	<excludedpackages>
@@ -27,7 +27,7 @@
 		<instruction type="database">acp/database/install_com.tinsever.wcf.mulink.bank.php</instruction>
 	</instructions>
 
-	<instructions type="update" fromversion="1.0.*">
+	<instructions type="update" fromversion="0.9.*">
 		<instruction type="file">files.tar</instruction>
 		<instruction type="database">acp/database/install_com.tinsever.wcf.mulink.bank.php</instruction>
 	</instructions>

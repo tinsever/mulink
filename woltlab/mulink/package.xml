@@ -5,7 +5,7 @@
 		<packagename language="de">µLink</packagename>
 		<packagedescription>Connects the micronation in this forum with other micronations: mail, cases, offices, registers, credentials and diplomacy.</packagedescription>
 		<packagedescription language="de">Verbindet die Micronation in diesem Forum mit anderen Micronationen: Post, Vorgänge, Ämter, Register, Nachweise und Diplomatie.</packagedescription>
-		<version>1.0.0</version>
+		<version>0.9.0</version>
 		<date>2026-12-28</date>
 	</packageinformation>
 
@@ -37,7 +37,7 @@
 		<instruction type="eventListener" />
 	</instructions>
 
-	<instructions type="update" fromversion="1.0.*">
+	<instructions type="update" fromversion="0.9.*">
 		<instruction type="file">files.tar</instruction>
 		<instruction type="database">acp/database/install_com.tinsever.wcf.mulink.php</instruction>
 		<instruction type="template">templates.tar</instruction>

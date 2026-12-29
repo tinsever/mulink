@@ -5,7 +5,7 @@
 		<packagename language="de">µLink: Wirtschaft (WiSim)</packagename>
 		<packagedescription>Economic simulation for µLink: trade, loans, stock, production, taxes, customs and a stock exchange.</packagedescription>
 		<packagedescription language="de">Wirtschaftssimulation für µLink: Handel, Kredite, Lager, Produktion, Steuern, Zoll und Börse.</packagedescription>
-		<version>1.0.0</version>
+		<version>0.9.0</version>
 		<date>2026-12-28</date>
 	</packageinformation>
 
@@ -15,8 +15,8 @@
 
 	<requiredpackages>
 		<requiredpackage minversion="6.2.7">com.woltlab.wcf</requiredpackage>
-		<requiredpackage minversion="1.0.0">com.tinsever.wcf.mulink</requiredpackage>
-		<requiredpackage minversion="1.0.0">com.tinsever.wcf.mulink.bank</requiredpackage>
+		<requiredpackage minversion="0.9.0">com.tinsever.wcf.mulink</requiredpackage>
+		<requiredpackage minversion="0.9.0">com.tinsever.wcf.mulink.bank</requiredpackage>
 	</requiredpackages>
 
 	<excludedpackages>
@@ -28,7 +28,7 @@
 		<instruction type="database">acp/database/install_com.tinsever.wcf.wisim.php</instruction>
 	</instructions>
 
-	<instructions type="update" fromversion="1.0.*">
+	<instructions type="update" fromversion="0.9.*">
 		<instruction type="file">files.tar</instruction>
 		<instruction type="database">acp/database/install_com.tinsever.wcf.wisim.php</instruction>
 	</instructions>

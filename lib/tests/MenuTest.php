@@ -98,7 +98,7 @@ final class MenuTest extends TestCase
         \mkdir($dir);
         foreach (['bahn' => [], 'fahrplan' => ['bahn'], 'anzeige' => ['fahrplan']] as $id => $needs) {
             \mkdir("{$dir}/{$id}");
-            \file_put_contents("{$dir}/{$id}/module.json", \json_encode(['id' => $id, 'title' => \ucfirst($id), 'version' => '1.0.0', 'requires' => '1.0.0', 'needs' => $needs]));
+            \file_put_contents("{$dir}/{$id}/module.json", \json_encode(['id' => $id, 'title' => \ucfirst($id), 'version' => '1.0.0', 'requires' => '0.9.0', 'needs' => $needs]));
         }
         try {
             $w = new World([$dir]);

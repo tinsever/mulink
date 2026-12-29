@@ -138,7 +138,7 @@ Alles läuft in Abschnitten: Zeilen aus der Datenbank, Packen, Verschlüsseln, S
 - **Datei:** `MuLink-Sicherung 2`, Zeilenumbruch, 16 Byte Salz, dann `SealedStream`: Kopf mit 24 Byte und Abschnitte zu 64 KiB, verschlüsselt mit `secretstream` aus libsodium. Der Schlüssel kommt aus dem Kennwort (PBKDF2). Fehlende, vertauschte, doppelte und abgeschnittene Abschnitte fallen auf.
 - **Inhalt:** mit gzip gepackte Zeilen in JSON. Zuerst der Kopf mit Version, Zeit und geheimen Schlüsseln, dann je Zeile `[Tabelle, Spalten]`, zuletzt die Anzahl.
 - **Einspielen:** `BackupFile` prüft die ganze Datei, bevor jemand Daten ersetzen kann. `Backup::restore()` liest und prüft sie ein zweites Mal und schreibt alles in einer Transaktion.
-- **Früheres Format:** `MuLink-Sicherung 1` ist am Stück verschlüsselt und bleibt lesbar. `lib/tests/Support/sicherung-1.mu` ist eine echte Datei davon.
+- **Früheres Format:** `MuLink-Sicherung 1` ist am Stück verschlüsselt und bleibt lesbar. `lib/tests/Support/sicherung-1.mu` ist eine echte Datei davon, nur die Versionsangabe im Kopf ist angepasst.
 
 ### Schnittstelle für Anwendungen
 
@@ -187,7 +187,7 @@ Ein Modul ist ein Ordner mit `module.json`:
 
 ```json
 {
-  "id": "wisim", "title": "Wirtschaft", "version": "1.0.0", "requires": "1.0.0", "description": "…",
+  "id": "wisim", "title": "Wirtschaft", "version": "0.9.0", "requires": "0.9.0", "description": "…",
   "class": "WiSim", "namespace": "MuLink\\WiSim", "source": "src",
   "scopes": { "wisim.produce": "Produktion steuern" }, "topics": { "trade.offer": "Angebote und Preislisten" },
   "capabilities": ["wisim"], "needs": ["bank"], "defaults": { "depth": "manual" }

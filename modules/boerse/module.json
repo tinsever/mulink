@@ -1,8 +1,8 @@
 {
   "id": "boerse",
   "title": "Börse",
-  "version": "1.0.0",
-  "requires": "1.0.0",
+  "version": "0.9.0",
+  "requires": "0.9.0",
   "description": "Wertpapierbörse auf dem Kontobuch der Bank: Zulassung, Emission, Orderbuch, Ausführung und Abrechnung, Depots, Kursverlauf, Dividenden, Anleihen. Aufträge kommen auch aus Partnerstaaten.",
   "class": "Boerse",
   "namespace": "MuLink\\Boerse",

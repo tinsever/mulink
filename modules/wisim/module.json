@@ -1,8 +1,8 @@
 {
   "id": "wisim",
   "title": "Wirtschaft",
-  "version": "1.0.0",
-  "requires": "1.0.0",
+  "version": "0.9.0",
+  "requires": "0.9.0",
   "description": "Wirtschaftssimulation: Handel, Rechnungen, Kredite, Lager, Produktion, Steuern, Zoll und Statistik. Sie baut auf den Konten des Moduls Bank auf. Jeder Staat wählt, wie viel davon von Hand läuft.",
   "class": "WiSim",
   "namespace": "MuLink\\WiSim",

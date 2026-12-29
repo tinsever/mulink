@@ -1,0 +1,59 @@
+<!-- {"titel":"Wirtschaft mit µLink","text":"Wirtschaftssimulation für Micronationen: vom handgeschriebenen Auftrag bis zum automatischen Kreislauf mit Banken, Zoll und Börse.","bereich":"wirtschaft"} -->
+{{bilder}}
+<div class="say"><h1>Eine Wirtschaft, die auch ohne dich weiterläuft</h1><div><p>Betriebe zahlen Löhne, Haushalte kaufen ein, der Staat nimmt Steuern ein. Oder du schreibst jede Rechnung selbst. Das Modul Wirtschaft kann beides, und alle Werte sind Spielgeld.</p></div></div>
+<svg class="map wide" viewBox="0 0 1180 482" role="img" aria-label="Kreislauf: Betriebe zahlen Löhne an Haushalte, Haushalte kaufen bei Betrieben ein, beide zahlen Steuern an den Staat, und ein Schiff bringt Waren ins Ausland.">
+  <ellipse cx="480" cy="344" rx="490" ry="130" style="fill:var(--foam)"/><path d="M20 322v22c10 66 220 108 460 108s450-42 460-108v-22z" fill="#d79f35"/><ellipse cx="480" cy="322" rx="460" ry="108" fill="#ffd98a"/><ellipse cx="480" cy="316" rx="430" ry="92" fill="#43b562"/>
+  <use href="#fabrik" x="60" y="86" width="290" height="256"/><use href="#haeuser" x="336" y="116" width="270" height="238"/><use href="#rathaus" x="600" y="86" width="290" height="256"/><use href="#ship" x="1000" y="318" width="156" height="110"/>
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 13" stroke-linecap="round"><path d="M350 112C372 66 420 66 446 126"/><path d="M524 126C560 62 640 48 694 112"/><path d="M890 250C960 210 1040 230 1078 296"/></g>
+  <g class="s" text-anchor="middle" font-size="20"><text class="s" x="398" y="54">Löhne und Einkäufe</text><text class="s" x="608" y="50">Steuern</text><text class="s" x="1040" y="216">Ausfuhr</text></g>
+  <g text-anchor="middle" font-size="22"><text class="t" x="206" y="366">Betriebe</text><text class="t" x="474" y="374">Haushalte</text><text class="t" x="744" y="366">Staat</text></g>
+</svg>
+<svg class="map small" viewBox="0 0 380 330" role="img" aria-label="Kreislauf aus Betrieben, Haushalten und Ausfuhr">
+  <ellipse cx="190" cy="196" rx="206" ry="64" style="fill:var(--foam)"/><path d="M4 184v14c6 30 90 50 186 50s180-20 186-50v-14z" fill="#d79f35"/><ellipse cx="190" cy="184" rx="186" ry="50" fill="#ffd98a"/><ellipse cx="190" cy="180" rx="172" ry="42" fill="#43b562"/>
+  <use href="#fabrik" x="6" y="46" width="180" height="159"/><use href="#haeuser" x="188" y="58" width="172" height="152"/><use href="#ship" x="236" y="252" width="92" height="65"/>
+  <path d="M176 60C194 28 236 34 254 84" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+  <g text-anchor="middle" font-size="16"><text class="s" x="214" y="22">Löhne und Einkäufe</text><text class="s" x="190" y="296">Ausfuhr</text></g></svg>
+<!-- inhalt -->
+<section class="band sun" id="stufen"><div class="in">
+  <h2>Du wählst, wie viel gerechnet wird</h2>
+  <p class="lead">Es gibt vier Stufen. Du kannst jederzeit wechseln, auch zurück. Deine Daten bleiben dabei nutzbar.</p>
+  <ol class="stairs"><li><b>Von Hand</b>Bestellungen, Rechnungen und Zahlungen laufen als Vorgänge. Niemand rechnet nach.</li><li><b>Mit Konten</b>Dazu kommen Banken, eine Währung und Überweisungen.</li><li><b>Mit Lager</b>Dazu kommen Bestände, Steuern und Zoll.</li><li><b>Automatischer Kreislauf</b>Betriebe produzieren, Haushalte kaufen ein, Aufträge laufen von selbst.</li></ol>
+  <p style="margin-top:28px">Dein Handelspartner kann eine andere Stufe nutzen. Ein Forum, in dem alles von Hand geschieht, bestellt problemlos bei einer automatischen Brauerei.</p>
+</div></section>
+
+<section class="band" id="land"><div class="in">
+  <h2>Ein ganzes Land in einem Schritt</h2>
+  <p class="lead">Niemand legt Millionen Einwohner von Hand an. Du gibst die Größe ein und wählst, wovon dein Land lebt. Vor dem Aufbau siehst du eine Vorschau.</p>
+  <div class="scroll" tabindex="0"><table class="stack"><thead><tr><th>Art des Landes</th><th>Verkauft ins Ausland</th><th>Kauft im Ausland</th></tr></thead><tbody>
+    <tr><td><strong>Ausgewogen</strong></td><td data-l="Verkauft">nichts Besonderes</td><td data-l="Kauft">nichts, alle Branchen decken den eigenen Bedarf</td></tr>
+    <tr><td><strong>Industrieland</strong></td><td data-l="Verkauft">Maschinen, Fahrzeuge, Geräte, Arzneimittel</td><td data-l="Kauft">Rohöl</td></tr>
+    <tr><td><strong>Agrarland</strong></td><td data-l="Verkauft">Getreide, Lebensmittel, Getränke, Holz</td><td data-l="Kauft">Fahrzeuge und Maschinen</td></tr>
+    <tr><td><strong>Rohstoffland</strong></td><td data-l="Verkauft">Rohöl, Erz, Treibstoff, Holz</td><td data-l="Kauft">Geräte und Fahrzeuge</td></tr></tbody></table></div>
+  <div class="keep">
+    <div><h3>Jeden Tag geschieht etwas</h3><p>Betriebe kaufen ein, produzieren und zahlen Löhne und Steuern. Haushalte kaufen ein. Preise folgen dem Vorrat.</p></div>
+    <div><h3>Spieler mischen mit</h3><p>Eine neue Firma tritt gegen die vorhandenen an und gewinnt über Preis und Vorrat Anteile. Betriebe des Staates kannst du verkaufen oder verschenken.</p></div>
+    <div><h3>Nachbarn liefern</h3><p>Stellst du eine Branche auf Einfuhr, kauft dein Land bei einem verbundenen Staat. Liefert niemand, springt eine teurere heimische Reserve ein.</p></div>
+  </div>
+  <figure class="shot">{{bild:land|Seite Land und Branchen von Navaria: rund 240.000 Einwohner, 108.000 Beschäftigte, Versorgung Alles da. Darunter eine Tabelle der Branchen mit Beschäftigten, Vorrat und Preis.}}<figcaption>Navaria nach sechs Wochen, ausgewogen aufgebaut. Niemand hat eingegriffen.</figcaption></figure>
+  <p class="note" style="margin-top:26px">Möglich sind 100 bis 2 Milliarden Einwohner. Gerechnet wird mit Summen, nicht mit einzelnen Menschen.</p>
+</div></section>
+
+<section class="band rose" id="handel"><div class="in">
+  <h2>Von der Bestellung bis zum Eingang</h2>
+  <p class="lead">Ein Kauf über die Grenze hat klare Schritte. Käufer und Verkäufer sehen immer denselben Stand.</p>
+  <ol class="chain five"><li><b>Bestellt</b>Navaria bestellt 500 Kisten Bier.</li><li><b>Bestätigt</b>Die Brauerei sagt zu oder macht ein anderes Angebot.</li><li><b>Rechnung</b>Navaria überweist oder meldet die Zahlung.</li><li><b>In Lieferung</b>Die Brauerei verschickt alles oder einen Teil.</li><li><b>Abgeschlossen</b>Navaria bestätigt den Eingang oder reklamiert.</li></ol>
+  <p style="margin-top:30px">Die Rechnung ist ein eigener Vorgang. Verkäufer entscheiden, ob sie vor oder nach der Zahlung liefern.</p>
+</div></section>
+
+<section class="band eco" id="geld"><div class="in">
+  <h2>Banken, Zoll und Börse</h2>
+  <p class="lead">Jeder Staat führt seine eigenen Bücher. Kein Staat bucht in einem anderen, und jeder prüft selbst nach, bevor er etwas bucht.</p>
+  <div class="three wide3">
+    <div><h3>Währung und Banken</h3><p>Deine Zentralbank führt Währung, Geldmenge und Wechselkurse. Banken eröffnen Konten, vergeben Kredite mit Tilgungsplan und überweisen ins Ausland.</p></div>
+    <div><h3>Grenzen für Schulden</h3><p>Zwischen Banken verschiedener Staaten gilt ein Verrechnungslimit. Offene Beträge gleichen sie untereinander aus.</p></div>
+    <div><h3>Steuern und Zoll</h3><p>Das Finanzamt legt Sätze fest. Gegen einzelne Staaten oder Waren kann es Sanktionen verhängen.</p></div>
+    <div><h3>Börse</h3><p>Firmen geben Aktien und Anleihen aus und zahlen Dividenden. Aufträge stehen im Orderbuch, bis sie ausgeführt sind, ablaufen oder gestrichen werden.</p></div>
+    <div><h3>Nur gedeckte Aufträge</h3><p>Geld oder Wertpapiere sind bis zur Ausführung vorgemerkt. Niemand kauft mit Geld, das er nicht hat.</p></div>
+    <div><h3>Eigene Programme</h3><p>Eine Brauerei kann Bestellungen selbst annehmen, brauen und verschicken. <a href="hilfe/brauerei.html">Das Beispiel ist eine einzige Datei.</a></p></div>
+  </div>
+</div></section>

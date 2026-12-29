@@ -2,7 +2,7 @@
   "id": "galerie",
   "title": "Bausteine",
   "version": "1.0.0",
-  "requires": "1.0.0",
+  "requires": "0.9.0",
   "description": "Entwicklungsseite mit allen Bausteinen der Oberfläche. Wird nicht ausgeliefert.",
   "class": "Gallery",
   "namespace": "MuLink\\Standalone\\Gallery",

@@ -15,7 +15,7 @@
 
 	<requiredpackages>
 		<requiredpackage minversion="6.2.7">com.woltlab.wcf</requiredpackage>
-		<requiredpackage minversion="1.0.0">com.tinsever.wcf.mulink</requiredpackage>
+		<requiredpackage minversion="0.9.0">com.tinsever.wcf.mulink</requiredpackage>
 	</requiredpackages>
 
 	<excludedpackages>

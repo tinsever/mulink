@@ -97,7 +97,7 @@ final class Modules
         if (isset($this->modules[$id])) {
             throw new \RuntimeException("Das Modul {$id} ist doppelt vorhanden.");
         }
-        if (\version_compare(Version::NUMBER, (string)($manifest['requires'] ?? '1.0.0'), '<')) {
+        if (\version_compare(Version::NUMBER, (string)($manifest['requires'] ?? '0.9.0'), '<')) {
             throw new \RuntimeException("Das Modul braucht µLink {$manifest['requires']} oder neuer.");
         }
         $path = \dirname($file);

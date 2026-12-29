@@ -1,0 +1,102 @@
+<!-- {"titel": "Das µLink-Protokoll", "text": "So funktioniert das offene Protokoll hinter µLink. Jede Software kann mitmachen, ganz ohne Plugin.", "bereich": "protokoll"} -->
+<div class="say">
+    <h1>Mitmachen geht auch ohne unsere Software</h1>
+    <div><p>µLink ist zuerst ein offenes Protokoll: eine Absprache, wie Staaten miteinander reden. Das WoltLab-Paket und die eigenständige Anwendung sind nur zwei Programme, die es sprechen. Deins kann das auch.</p></div>
+  </div>
+  <div class="mail">
+    <div class="sheet"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3l11 8 13-3 6 12 13 4-1 14 8 11-8 11 1 14-13 4-6 12-13-3-11 8-11-8-13 3-6-12-13-4 1-14-8-11 8-11-1-14 13-4 6-12 13 3z" fill="#ff5436"/><circle cx="50" cy="49" r="29" fill="none" stroke="#c93a1f" stroke-width="4"/><text x="50" y="62" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700" font-size="36" fill="#fff">N</text></svg>
+      <h2>Eine Nachricht</h2>
+      <dl><div><dt>Von</dt><dd>Navaria</dd></div><div><dt>An</dt><dd>Brauland</dd></div><div><dt>Art</dt><dd>Schritt in einem Vorgang</dd></div><div><dt>Nummer</dt><dd>0d9f8a34, nur einmal vergeben</dd></div><div><dt>Gilt bis</dt><dd>14. Februar 2027</dd></div><div><dt>Inhalt</dt><dd>Clara Degen beantragt ein Visum.</dd></div><div><dt>Unterschrift</dt><dd>vom Staat Navaria</dd></div></dl></div>
+    <div class="sheet back"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3l11 8 13-3 6 12 13 4-1 14 8 11-8 11 1 14-13 4-6 12-13-3-11 8-11-8-13 3-6-12-13-4 1-14-8-11 8-11-1-14 13-4 6-12 13 3z" fill="#2446e0"/><circle cx="50" cy="49" r="29" fill="none" stroke="#1833b0" stroke-width="4"/><text x="50" y="62" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700" font-size="36" fill="#fff">B</text></svg>
+      <h2>Die Quittung</h2>
+      <dl><div><dt>Zu</dt><dd>Nachricht 0d9f8a34</dd></div><div><dt>Ergebnis</dt><dd>angenommen</dd></div><div><dt>Unterschrift</dt><dd>vom Staat Brauland</dd></div></dl></div>
+  </div>
+<!-- inhalt -->
+<section class="band sun" id="wege"><div class="in">
+  <h2>Drei Wege ins Netz</h2>
+  <p class="lead">Für andere Staaten macht es keinen Unterschied, welchen du wählst. Sie sehen nur einen Staat, der sich an die Regeln hält.</p>
+  <div class="pick">
+    <div><h3>Fertiges Programm</h3><p>Du installierst das WoltLab-Paket oder die eigenständige Anwendung und bedienst alles im Browser.</p><p class="you"><strong>Du programmierst:</strong> nichts.</p></div>
+    <div><h3>Eigenes Programm daneben</h3><p>Ein fertiges Programm übernimmt das Netz. Dein Bot oder deine Spielsoftware handelt über eine einfache Schnittstelle, etwa für eine Brauerei.</p><p class="you"><strong>Du programmierst:</strong> nur deine Spielregeln, in jeder Sprache. <a href="hilfe/brauerei.html">Beispiel Brauerei</a>, <a href="hilfe/buergerportal.html">Beispiel Bürgerportal</a></p></div>
+    <div><h3>Ganz eigene Software</h3><p>Dein Server spricht das Protokoll selbst. Du brauchst dafür weder PHP noch WoltLab noch Code von uns, nur die Spezifikation.</p><p class="you"><strong>Du programmierst:</strong> den Pflichtkern und das, was dein Staat können soll.</p></div>
+  </div>
+  <p style="margin-top:30px">Der dritte Weg ist erprobt: Eine zweite Spielwelt in Node.js entstand allein aus der Spezifikation und teilt keinen Code mit unseren Programmen. <a href="hilfe/spielwelt-node.html">Zur Spielwelt in Node.js</a></p>
+</div></section>
+
+<section class="band" id="ablauf"><div class="in">
+  <h2>Vom ersten Kontakt bis zum Beleg</h2>
+  <p class="lead">Das Protokoll nutzt bekannte Technik: HTTPS für den Transport, JSON für die Inhalte und Ed25519 für die Unterschriften. Dafür gibt es in vielen Sprachen fertige Bibliotheken.</p>
+
+  <div class="part"><div><h3>Ein Staat weist sich aus</h3><p>Jeder Staat erzeugt eigene Schlüssel. Aus dem ersten ergibt sich seine Kennung. Sie bleibt für immer gleich, auch wenn der Staat umzieht oder sich umbenennt.</p><p>An einer festen Adresse legt der Server eine kleine Datei ab. Darin stehen das unterschriebene Profil, die Adresse für Nachrichten und eine Liste dessen, was der Staat kann.</p></div>
+  <figure><pre><code>GET https://navaria.example/.well-known/mulink.json
+
+{
+  "mulink": "1.0",
+  "states": [{
+    "id": "mn_z5cr7snipq6…",
+    "address": "navaria.example",
+    "name": "Navaria",
+    "default": true,
+    "profile": "eyJhbGciOiJFZERTQSIs…"
+  }]
+}</code></pre><figcaption>Gekürzt. Das Profil ist unterschrieben und enthält die Adresse für Nachrichten.</figcaption></figure></div>
+
+  <div class="part"><div><h3>Zwei Staaten verbinden sich</h3><p>Navaria kennt nur die Adresse von Brauland. Es lädt dessen Profil, prüft die Unterschrift und schickt eine Anfrage. Brauland ruft das Profil von Navaria ebenfalls selbst ab.</p><p>Erst wenn der Betreiber in Brauland zustimmt, sind beide verbunden. Kein dritter Server ist beteiligt.</p></div>
+  <dl class="caps talk"><div><dt>Navaria</dt><dd>fragt eine Verbindung an <code>link.request</code></dd></div><div><dt>Brauland</dt><dd>bestätigt den Eingang und fragt seinen Betreiber</dd></div><div><dt>Brauland</dt><dd>nimmt die Anfrage an <code>link.accept</code></dd></div><div><dt>Navaria</dt><dd>bestätigt. Beide sind verbunden.</dd></div></dl></div>
+
+  <div class="part"><div><h3>Nachrichten gehen direkt in den Posteingang</h3><p>Jede Nachricht ist unterschrieben und wird per HTTPS an den anderen Server geschickt. Der prüft Absender, Unterschrift und Frist.</p><p>Danach antwortet er mit einer unterschriebenen Quittung. Mit ihr kann Navaria belegen, dass die Nachricht angekommen ist.</p></div>
+  <figure><pre><code>POST https://brauland.example/mulink/inbox
+
+{
+  "mulink": "1.0",
+  "id": "0d9f8a34-6b1c-…",
+  "type": "case.step",
+  "from": "mn_z5cr7snipq6…",
+  "to": "mn_ug3h5x6kn36…",
+  "time": "2027-01-15T12:00:00Z",
+  "expires": "2027-02-14T12:00:00Z",
+  "body": { "step": "eyJhbGciOiJFZERTQSIs…" }
+}</code></pre><figcaption>Lesbar dargestellt und gekürzt. Übertragen wird die unterschriebene Fassung in einer Zeile.</figcaption></figure></div>
+
+  <div class="part full"><div><h3>Ein Vorgang ist ein gemeinsames Protokoll</h3><p>Ein Visum, ein Vertrag oder eine Bestellung besteht aus Schritten. Ein Staat nummeriert sie, beim Visum ist das der Staat der Visastelle. Jeder Eintrag enthält die Prüfsumme des vorigen. Ändert jemand nachträglich etwas, passt die Kette nicht mehr.</p></div>
+  <ol class="chain"><li><b>Eingereicht</b>Clara stellt den Antrag. Navaria unterschreibt.</li><li><b>Rückfrage</b>Die Visastelle fragt nach. Brauland unterschreibt.</li><li><b>Eingereicht</b>Clara antwortet. Navaria unterschreibt.</li><li><b>Erteilt</b>Die Visastelle entscheidet. Brauland unterschreibt.</li></ol>
+  <p>Beide Staaten haben die ganze Kette und rechnen jeden Schritt selbst nach. Brauland kann also weder einen Schritt von Clara erfinden noch einen falschen Stand behaupten. Welche Schritte erlaubt sind, steht in einer JSON-Datei. Eigene Vorgangsarten kannst du selbst beschreiben. <a href="spezifikation/dateien.html#vorgangsarten">Alle Vorgangsarten als Datei</a></p></div>
+
+  <div class="part"><div><h3>Am Ende bleibt ein Beleg</h3><p>Die Kette lässt sich als Datei speichern, zusammen mit den öffentlichen Schlüsseln. Damit kann jeder den Vorgang nachprüfen, auch wenn beide Server längst abgeschaltet sind.</p></div>
+  <div><h3 style="font-size:20px">Was ein Beleg nicht zeigt</h3><p>Er nennt die Figur, aber nicht den Menschen dahinter. Er sagt auch nicht, ob es seitdem neuere Schritte gibt. Und eine Unterschrift beweist nur, wer etwas erklärt hat. Ob es stimmt, beweist sie nicht.</p></div></div>
+</div></section>
+
+<section class="band eco" id="ausfall"><div class="in">
+  <h2>Wenn ein Server nicht antwortet</h2>
+  <p class="lead">Kleine Server fallen aus. Das ist eingeplant. Der Absender schickt dieselbe Nachricht noch einmal und wartet dabei immer länger. In der Regel versucht er es 30 Tage lang.</p>
+  <ol class="tries" aria-label="Wartezeiten zwischen den Versuchen"><li>30 Sek.</li><li>2 Min.</li><li>10 Min.</li><li>30 Min.</li><li>1 Std.</li><li>3 Std.</li><li>6 Std.</li><li>12 Std.</li><li>dann alle 12 Std.</li></ol>
+  <div class="three">
+    <div><h3>Nichts geschieht doppelt</h3><p>Jede Nachricht hat eine eigene Nummer. Kommt sie ein zweites Mal an, tut der Empfänger nichts und schickt dieselbe Quittung noch einmal.</p></div>
+    <div><h3>Schweigen heißt nicht Nein</h3><p>Ohne Quittung ist offen, ob die Nachricht ankam. Die Software darf dann nicht behaupten, es sei nichts geschehen.</p></div>
+    <div><h3>Keine Post an Fremde</h3><p>Gehört die Adresse eines Partners plötzlich jemand anderem, stimmt die Kennung nicht mehr. Dann wird nichts verschickt, und der Betreiber wird gewarnt.</p></div>
+  </div>
+</div></section>
+
+<section class="band rose" id="kern"><div class="in">
+  <h2>Klein anfangen ist erlaubt</h2>
+  <p class="lead">Wer nur den Pflichtkern beherrscht, ist schon ein vollwertiges Mitglied. Alles Weitere ist freiwillig. Dein Staat sagt im Profil, was er kann.</p>
+  <div class="core">
+    <div class="way"><h3>Das muss jeder können</h3><ul><li>sich mit Profil und Schlüsseln ausweisen</li><li>andere Staaten finden und prüfen</li><li>Nachrichten genau einmal verarbeiten und quittieren</li><li>eigene Nachrichten zustellen und wiederholen</li><li>Verbindungen anfragen, annehmen, ablehnen und beenden</li><li>Änderungen am eigenen Profil mitteilen und fremde übernehmen</li></ul></div>
+    <div class="way"><h3>Das kommt nach Wunsch dazu</h3><dl class="caps"><div><dt>Post</dt><dd>Briefe empfangen und verschicken</dd></div><div><dt>Ereignisse</dt><dd>Nachrichten veröffentlichen und abonnieren</dd></div><div><dt>Vorgänge</dt><dd>Visum, Vertrag, Bestellung und weitere, jede Art einzeln wählbar</dd></div><div><dt>Nachweise</dt><dd>Pässe und Lizenzen, mit Prüfung und Widerruf</dd></div><div><dt>Anmeldung</dt><dd>Figuren melden sich bei fremden Diensten an</dd></div></dl></div>
+  </div>
+</div></section>
+
+<section class="band" id="bauen"><div class="in qa">
+  <div><h2>Eigene Software bauen</h2><p class="lead">Zu fast jedem Schritt gibt es Beispiele mit echten Unterschriften. Damit vergleichst du dein Ergebnis.</p><p class="onward"><a class="btn dark-btn" href="spezifikation/index.html">Zur Spezifikation</a></p></div>
+  <div>
+    <ol class="build" style="margin-top:0"><li>Kennungen und Adressen umsetzen.</li><li>Eine Unterschrift erzeugen und mit dem Beispiel vergleichen.</li><li>Schlüssel anderer Staaten prüfen, auch absichtlich fehlerhafte.</li><li>Das eigene Profil ausliefern.</li><li>Den Posteingang bauen.</li><li>Den Versand mit Wiederholung bauen und sich mit einem zweiten Staat verbinden.</li><li>Post und Ereignisse ergänzen. Sie sind einfacher als Vorgänge.</li><li>Vorgänge auswerten und einen Beispielbeleg nachrechnen.</li></ol>
+    <h3 style="margin-top:36px">Prüfen, ob alles passt</h3>
+    <p style="margin-top:10px">Der Kompatibilitätstest tritt selbst als Staat auf und spricht mit deinem Server. Jede Prüfung nennt die Stelle in der Spezifikation, aus der sie stammt. Er braucht nur Node.js ab Version 22. <a href="hilfe/kompatibilitaetstest.html">Anleitung zum Test</a></p>
+    <pre><code>node conformance/pruefen.mjs beispiele
+node conformance/pruefen.mjs server 127.0.0.1:8080</code></pre>
+    <h3 style="margin-top:36px">Was dein Server braucht</h3>
+    <p style="margin-top:10px">Eine Adresse mit HTTPS, eine genaue Uhr und einen Ort, an dem er Nachrichten und Schlüssel dauerhaft speichert. Zum Ausprobieren auf dem eigenen Rechner geht es auch ohne HTTPS.</p>
+    <h3 style="margin-top:36px">Bleibt das so?</h3>
+    <p style="margin-top:10px">Alle Versionen 1.x verstehen sich untereinander. Neues kommt nur als freiwilliger Zusatz dazu. Die Spezifikation ist gemeinfrei: Du darfst sie ohne Nachfrage nutzen, ändern und weitergeben.</p>
+  </div>
+</div></section>

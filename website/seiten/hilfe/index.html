@@ -1,0 +1,56 @@
+<!-- {"titel":"Hilfe zu µLink","text":"Anleitungen für Spieler, Betreiber und Entwickler, mit Suche über die ganze Dokumentation.","bereich":"hilfe"} -->
+<div class="find"><h1>Wobei brauchst du Hilfe?</h1>
+<form id="form" role="search"><label for="q">Alle Anleitungen und die Spezifikation durchsuchen</label><input id="q" type="search" autocomplete="off" placeholder="zum Beispiel Visum, Sicherung oder Cronjob"></form></div>
+<!-- inhalt -->
+<section class="band hits" id="treffer" hidden aria-live="polite"><div class="in"><h2 id="anzahl"></h2><ol id="liste"></ol></div></section>
+<section class="band"><div class="in">
+  <div class="shelf">
+    <div><h2>Mitspielen</h2><p>Du hast eine Figur und möchtest loslegen.</p>{{liste:Mitspielen}}
+      <ul class="links"><li><a href="spieler.html#figuren">Eine Figur anlegen</a></li><li><a href="spieler.html#anträge-und-andere-vorgänge">Einen Antrag stellen</a></li><li><a href="spieler.html#visa-ausweise-und-andere-nachweise">Einen Nachweis zeigen</a></li></ul></div>
+    <div><h2>Staat betreiben</h2><p>Du kümmerst sich um Technik oder Spielleitung.</p>{{liste:Staat betreiben}}
+      <ul class="links"><li><a href="betreiber.html#mit-anderen-staaten-verbinden">Mit einem Staat verbinden</a></li><li><a href="betreiber.html#sichern-und-wiederherstellen">Sichern und wiederherstellen</a></li><li><a href="betreiber.html#wenn-etwas-nicht-ankommt">Wenn etwas nicht ankommt</a></li></ul></div>
+    <div><h2>Entwickeln</h2><p>Du möchtest etwas anschließen oder selbst bauen.</p>{{liste:Entwickeln}}
+      <ul class="links"><li><a href="../spezifikation/index.html">Spezifikation</a><span>Alle Regeln des Protokolls in zwölf Kapiteln</span></li></ul></div>
+  </div>
+</div></section>
+<script>
+{
+  const q = document.getElementById('q'), box = document.getElementById('treffer'), list = document.getElementById('liste'), count = document.getElementById('anzahl');
+  let data;
+  const load = () => data ??= fetch('../suche.json').then((r) => r.json());
+  const mark = (el, text, words) => {
+    const low = text.toLowerCase(); let at = 0;
+    while (at < text.length) {
+      let next = -1, len = 0;
+      for (const w of words) { const i = low.indexOf(w, at); if (i >= 0 && (next < 0 || i < next)) { next = i; len = w.length; } }
+      if (next < 0) break;
+      el.append(text.slice(at, next)); const m = document.createElement('mark'); m.textContent = text.slice(next, next + len); el.append(m); at = next + len;
+    }
+    el.append(text.slice(at));
+  };
+  const run = async () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+    if (!words.length) { box.hidden = true; return; }
+    let rows;
+    try { rows = await load(); } catch { data = undefined; box.hidden = false; count.textContent = 'Die Suche ist gerade nicht erreichbar.'; list.replaceChildren(); return; }
+    const hits = rows.map((r) => {
+      const h = `${r.h} ${r.s}`.toLowerCase(), x = r.x.toLowerCase(); let score = r.u.startsWith('hilfe') ? 2 : 0;
+      for (const w of words) { if (h.includes(w)) score += 8; else if (x.includes(w)) score += 1; else return null; }
+      return { r, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+    box.hidden = false;
+    count.textContent = hits.length ? `${hits.length} Treffer` : `Nichts gefunden für „${q.value.trim()}“`;
+    list.replaceChildren(...hits.slice(0, 20).map(({ r }) => {
+      const li = document.createElement('li'), a = document.createElement('a'), where = document.createElement('span'), p = document.createElement('p');
+      a.href = '../' + r.u; a.textContent = r.h || r.s; where.textContent = r.s;
+      const at = r.x.toLowerCase().indexOf(words.find((w) => r.x.toLowerCase().includes(w)) ?? '');
+      const i = at < 60 ? 0 : r.x.indexOf(' ', at - 60) + 1, end = r.x.length > i + 190 ? r.x.lastIndexOf(' ', i + 190) : r.x.length;
+      mark(p, (i ? '… ' : '') + r.x.slice(i, end) + (end < r.x.length ? ' …' : ''), words);
+      li.append(a, where, p); return li;
+    }));
+  };
+  q.addEventListener('focus', () => load().catch(() => { data = undefined; }), { once: true });
+  q.addEventListener('input', run);
+  document.getElementById('form').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+}
+</script>

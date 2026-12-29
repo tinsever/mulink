@@ -6,6 +6,8 @@
 
 Es gibt keine Zentrale. Zwei Staaten verbinden sich direkt. Alles Wichtige ist unterschrieben und bleibt prüfbar, auch wenn einer der Server oder dieses Projekt verschwindet.
 
+**[Website](https://tinsever.github.io/mulink/)** · **[Herunterladen](https://github.com/tinsever/mulink/releases/latest)** · Version 0.9.0 ist eine Beta.
+
 ## Was möchtest du tun?
 
 | Ziel | Einstieg |
@@ -39,6 +41,10 @@ Die fertigen Dateien liegen in `dist/`. Zum Bauen brauchst du PHP ab 8.1.2, Comp
 
 Willst du erst einmal nur schauen, geht das ohne Webspace: [Auf dem eigenen Rechner ausprobieren](docs/INSTALLATION.md#auf-dem-eigenen-rechner-ausprobieren).
 
+## Website
+
+`node scripts/website/bauen.mjs` baut sie nach `dist/website`, `node scripts/website-dev.mjs` zeigt sie lokal und lädt nach Änderungen neu. Themenseiten liegen in `website/`, Hilfe und Spezifikation kommen aus den Originaldateien. Nach jeder Änderung auf `main` erscheint sie von selbst.
+
 ## Prüfen
 
 [docs/PRUEFEN.md](docs/PRUEFEN.md) nennt jeden Prüfbefehl, die getesteten Versionen und bekannte Grenzen.
@@ -49,4 +55,4 @@ Fehler, Ideen und Änderungen sind willkommen. Wie das geht, steht in [CONTRIBUT
 
 ## Lizenz
 
-Programme: [MIT](LICENSE). Spezifikation, Schemas, Beispiele und Vorgangsarten: gemeinfrei nach [CC0 1.0](spec/LICENSE). Mitgelieferte Schriften, Symbole und Bibliotheken behalten ihre eigenen Lizenzen, sie liegen in `app/assets/lizenzen` und bei den Bibliotheken.
+Programme: [MIT](LICENSE). Spezifikation, Schemas, Beispiele und Vorgangsarten: gemeinfrei nach [CC0 1.0](spec/LICENSE). Mitgelieferte Schriften, Zeichen und Bibliotheken behalten ihre eigenen Lizenzen, siehe [NOTICE.md](NOTICE.md).

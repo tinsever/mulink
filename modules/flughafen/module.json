@@ -1,8 +1,8 @@
 {
   "id": "flughafen",
   "title": "Flughafen",
-  "version": "1.0.0",
-  "requires": "1.0.0",
+  "version": "0.9.0",
+  "requires": "0.9.0",
   "description": "Flüge zwischen Staaten. Der Abflughafen meldet einen Flug an, der Zielflughafen genehmigt die Landung und meldet die Ankunft. Beide zeigen den Flug auf ihrer Tafel.",
   "class": "Flughafen",
   "namespace": "MuLink\\Flughafen",

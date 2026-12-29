@@ -2,7 +2,7 @@
   "id": "staedte",
   "title": "Städtepartnerschaften",
   "version": "1.0.0",
-  "requires": "1.0.0",
+  "requires": "0.9.0",
   "description": "Städte und Gemeinden schließen Partnerschaften mit Orten in anderen Staaten.",
   "class": "Staedte",
   "namespace": "Example\\Staedte",

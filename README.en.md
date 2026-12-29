@@ -4,6 +4,8 @@
 
 There is no central service. States connect directly. Everything important is signed and stays verifiable, even if a server or this project disappears.
 
+[Website (German)](https://tinsever.github.io/mulink/) · [Downloads](https://github.com/tinsever/mulink/releases/latest) · Version 0.9.0 is a beta.
+
 - **Specification** (`spec/`): open protocol with schemas and examples, public domain (CC0)
 - **Standalone application** (`app/`): runs on ordinary PHP web hosting
 - **WoltLab packages** (`woltlab/`): for WoltLab Suite 6.2 forums

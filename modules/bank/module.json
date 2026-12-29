@@ -1,8 +1,8 @@
 {
   "id": "bank",
   "title": "Bank",
-  "version": "1.0.0",
-  "requires": "1.0.0",
+  "version": "0.9.0",
+  "requires": "0.9.0",
   "description": "Banken, Konten, Währungen und Wechselkurse, dazu Überweisungen und Verrechnung mit Banken anderer Staaten. Die Konten führt µLink oder eine eigene Bank-App.",
   "class": "Bank",
   "namespace": "MuLink\\Bank",
